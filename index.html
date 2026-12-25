@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#236b55">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ben.svg" type="image/svg+xml">
+  <title>Ben — vodič za brigu o psu</title>
+  <style>
+    :root { --green:#236b55; --cream:#fbf8f1; --ink:#20312b; --card:white; }
+    * { box-sizing:border-box }
+    body { margin:0; font:16px system-ui,sans-serif; background:var(--cream); color:var(--ink) }
+    header { background:var(--green); color:white; padding:22px 18px }
+    header h1 { margin:0 0 4px }
+    main { max-width:760px; margin:auto; padding:16px }
+    nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px }
+    button, input, select { font:inherit }
+    nav button, .action { border:0; border-radius:12px; padding:11px 14px; cursor:pointer }
+    nav button { background:#e5eee8; color:var(--ink) }
+    nav button[aria-selected="true"], .action { background:var(--green); color:white }
+    section.panel { display:none; background:var(--card); padding:18px; border-radius:16px;
+      box-shadow:0 2px 12px #20312b12 }
+    section.panel.active { display:block }
+    h2 { margin-top:0 }
+    label { display:block; margin:12px 0 }
+    input[type="text"], input[type="number"], select {
+      width:100%; padding:10px; border:1px solid #aab8b0; border-radius:9px
+    }
+    .notice { padding:12px; border-radius:10px; background:#fff3d6 }
+    .result { margin-top:14px; padding:14px; border-radius:10px; background:#e5eee8 }
+    .urgent { background:#ffe1dc; color:#702219 }
+    small, footer { color:#52635b }
+    footer { margin:18px 0; font-size:.9rem }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🐾 Ben</h1>
+  <div>Praktični vodič za brigu o psu</div>
+</header>
+
+<main>
+  <nav aria-label="Glavni izbornik">
+    <button aria-selected="true" data-tab="simptomi">Simptomi</button>
+    <button aria-selected="false" data-tab="profil">Profil psa</button>
+    <button aria-selected="false" data-tab="prehrana">Prehrana</button>
+    <button aria-selected="false" data-tab="njega">Njega</button>
+    <button aria-selected="false" data-tab="oprema">Oprema</button>
+  </nav>
+
+  <section id="simptomi" class="panel active">
+    <h2>Što primjećujete?</h2>
+    <p class="notice">Ben ne postavlja dijagnozu i ne zamjenjuje veterinara.
+      Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.</p>
+    <form id="symptomForm">
+      <label><input type="checkbox" name="serious"> Otežano disanje ili gušenje</label>
+      <label><input type="checkbox" name="serious"> Kolaps, gubitak svijesti ili napadaj</label>
+      <label><input type="checkbox" name="serious"> Jako krvarenje ili ozbiljna ozljeda</label>
+      <label><input type="checkbox" name="symptom"> Povraćanje ili proljev</label>
+      <label><input type="checkbox" name="symptom"> Promjena apetita ili žeđi</label>
+      <label><input type="checkbox" name="symptom"> Šepanje ili neuobičajena bol</label>
+      <label for="details">Dodatne napomene (po želji)</label>
+      <input id="details" type="text" placeholder="Što ste primijetili i kada?">
+      <p><button class="action" type="submit">Prikaži sljedeći korak</button></p>
+    </form>
+    <div id="symptomResult" class="result" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="profil" class="panel">
+    <h2>Profil psa</h2>
+    <label>Ime<input id="dogName" type="text" placeholder="Ime psa"></label>
+    <label>Pasmina<input id="breed" type="text" placeholder="Npr. bostonski terijer"></label>
+    <label>Dob (godine)<input id="age" type="number" min="0" max="40"></label>
+    <label>Težina (kg)<input id="weight" type="number" min="0" step="0.1"></label>
+    <button class="action" id="saveProfile">Spremi profil na ovom uređaju</button>
+    <p id="saveMessage" aria-live="polite"></p>
+    <small>Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.</small>
+  </section>
+
+  <section id="prehrana" class="panel">
+    <h2>Prehrana</h2>
+    <p>Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa.
+      Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe
+      ili posebne prehrambene potrebe.</p>
+    <p class="notice">Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.</p>
+  </section>
+
+  <section id="njega" class="panel">
+    <h2>Higijena i njega</h2>
+    <ul>
+      <li>Redovito provjeravaj uši, šape, kožu i dlaku.</li>
+      <li>Njegu zubi i noktiju prilagodi psu; pitaj veterinara ako nisi siguran.</li>
+      <li>Kupanje i četkanje ovise o tipu dlake i potrebama psa.</li>
+    </ul>
+  </section>
+
+  <section id="oprema" class="panel">
+    <h2>Osnovna oprema</h2>
+    <ul>
+      <li>Ogrlica ili oprsnica odgovarajuće veličine i povodac.</li>
+      <li>Posude za vodu i hranu te ležaj.</li>
+      <li>Četka primjerena tipu dlake i vrećice za izmet.</li>
+      <li>Provjeri da oprema dobro pristaje i da nije oštećena.</li>
+    </ul>
+  </section>
+
+  <footer>Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.</footer>
+</main>
+
+<script>
+  document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("nav button").forEach(b =>
+        b.setAttribute("aria-selected", String(b === button)));
+      document.querySelectorAll(".panel").forEach(panel =>
+        panel.classList.toggle("active", panel.id === button.dataset.tab));
+    });
+  });
+
+  document.getElementById("symptomForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = new FormData(event.target);
+    const serious = form.getAll("serious").length > 0;
+    const hasSymptoms = form.getAll("symptom").length > 0;
+    const result = document.getElementById("symptomResult");
+    result.hidden = false;
+    result.className = "result" + (serious ? " urgent" : "");
+    result.textContent = serious
+      ? "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa."
+      : hasSymptoms
+        ? "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije."
+        : "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.";
+  });
+
+  const fields = ["dogName", "breed", "age", "weight"];
+  const saved = JSON.parse(localStorage.getItem("ben-dog-profile") || "{}");
+  fields.forEach(id => { document.getElementById(id).value = saved[id] || ""; });
+  document.getElementById("saveProfile").addEventListener("click", () => {
+    const profile = {};
+    fields.forEach(id => profile[id] = document.getElementById(id).value);
+    localStorage.setItem("ben-dog-profile", JSON.stringify(profile));
+    document.getElementById("saveMessage").textContent = "Profil je spremljen na ovom uređaju.";
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () =>
+      navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+  }
+</script>
+</body>
+</html>
