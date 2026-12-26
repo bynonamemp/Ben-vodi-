@@ -1,1240 +1,797 @@
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
   <title>Ben — briga o psu</title>
 
   <style>
     :root {
-      --app-blue: #eaf6ff;
-      --blue: #4a90c2;
-      --blue-dark: #3277a8;
-      --blue-soft: #d7edfc;
-      --border: #bfd8e8;
-      --text: #263746;
-      --muted: #536b7b;
-      --white: #ffffff;
+      --bg: #f5f1e8;
+      --card: #fffdf8;
+      --ink: #26332b;
+      --muted: #68746c;
+      --green: #375e46;
+      --green-dark: #284735;
+      --green-soft: #e6eee5;
+      --orange: #d8884d;
+      --border: #e5e0d5;
+      --shadow: 0 12px 35px rgba(38, 51, 43, 0.08);
+      --radius: 20px;
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      background: var(--app-blue);
-      color: var(--text);
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.55;
     }
 
-    h1 { color: var(--blue-dark); }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0;
-    }
-
-    button, select, input, textarea {
+    button, input, select, textarea {
       font: inherit;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
     }
 
-    button {
-      cursor: pointer;
-      background: var(--blue);
+    a { color: var(--green-dark); }
+
+    .page {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--green);
       color: white;
-      border: none;
+      font-size: 25px;
     }
 
-    button:hover { background: var(--blue-dark); }
+    h1, h2, h3, p { margin-top: 0; }
 
-    nav button {
-      background: var(--blue-soft);
-      color: var(--text);
+    h1 {
+      margin-bottom: 2px;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.15;
     }
 
-    nav button.active {
-      background: var(--blue);
-      color: white;
+    .subtitle, .muted { color: var(--muted); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 20px;
+      align-items: start;
     }
 
-    section {
-      display: none;
-      padding: 18px;
+    .main-column, .side-column {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
     }
 
-    section.active { display: block; }
+    .card h2 {
+      margin-bottom: 6px;
+      font-size: 1.25rem;
+    }
+
+    .card-intro {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
 
     label {
-      display: block;
-      margin: 12px 0 5px;
+      font-size: 0.92rem;
+      font-weight: 650;
     }
 
     input, select, textarea {
       width: 100%;
-      box-sizing: border-box;
+      border: 1px solid #d8d4ca;
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: white;
+      color: var(--ink);
     }
 
-    textarea { min-height: 100px; }
-
-    .result {
-      margin-top: 15px;
-      line-height: 1.5;
+    input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(216, 136, 77, 0.45);
+      outline-offset: 2px;
     }
 
-    .note {
-      color: var(--muted);
-      font-size: 0.95em;
-      line-height: 1.5;
+    textarea {
+      min-height: 110px;
+      resize: vertical;
     }
 
-    .links a {
-      display: inline-block;
-      margin: 8px 8px 0 0;
+    .breed-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(190px, 0.9fr);
+      gap: 18px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--green-soft);
     }
 
-    img {
-      max-width: 220px;
+    .breed-card h3 { margin-bottom: 6px; }
+
+    .breed-photo-wrap {
+      min-height: 180px;
+      overflow: hidden;
+      border-radius: 13px;
+      background: #dce6da;
+      display: grid;
+      place-items: center;
+    }
+
+    .breed-photo {
       display: block;
-      margin-top: 12px;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
     }
 
-    .error { color: #a12d2d; }
+    .photo-message {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
-    .care-card {
-      margin-top: 14px;
-      padding: 14px;
+    .photo-credit {
+      margin: 7px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .care-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .care-list li {
+      padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f7fbff;
+      border-radius: 13px;
+      background: white;
     }
 
-    .care-card h3 { margin-top: 0; }
-    .care-card ul { padding-left: 22px; }
+    .care-list strong { display: block; margin-bottom: 2px; }
+
+    .button, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover, button:hover { background: var(--green-dark); }
+
+    .button.secondary {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--green-dark);
+    }
+
+    .button.secondary:hover { background: var(--green-soft); }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #fff4e8;
+      color: #76502d;
+      font-size: 0.9rem;
+    }
+
+    .preview {
+      display: none;
+      width: 100%;
+      max-height: 240px;
+      margin-top: 10px;
+      border-radius: 13px;
+      object-fit: cover;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .breed-card { grid-template-columns: 1fr; }
+      .breed-photo-wrap { min-height: 170px; }
+    }
+
+    @media (max-width: 480px) {
+      .page { width: min(100% - 20px, 1100px); padding-top: 18px; }
+      .card { padding: 17px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      header { align-items: flex-start; }
+    }
   </style>
 </head>
 
 <body>
-  <h1>🐾 Ben</h1>
-  <p>Informacije i alati za brigu o vašem psu.</p>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">🐾</div>
+        <div>
+          <h1>Ben — briga o psu</h1>
+          <div class="subtitle">Mali podsjetnik za svakodnevnu njegu.</div>
+        </div>
+      </div>
+    </header>
 
-  <nav aria-label="Glavni izbornik">
-    <button type="button" class="active" data-tab="profil">Profil psa</button>
-    <button type="button" data-tab="pasmine">Pasmine</button>
-    <button type="button" data-tab="oprema">Oprema i igračke</button>
-    <button type="button" data-tab="veterinar">Veterinar u blizini</button>
-    <button type="button" data-tab="simptomi">Problemi i simptomi</button>
-  </nav>
+    <main class="layout">
+      <div class="main-column">
+        <section class="card" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Profil psa</h2>
+          <p class="card-intro">Odaberi pasminu kako bi se prikazala njezina fotografija i osnovne smjernice njege.</p>
 
-  <section id="profil" class="active">
-    <h2>Profil psa</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="dogName">Ime psa</label>
+              <input id="dogName" type="text" placeholder="Npr. Ben">
+            </div>
 
-    <label for="dogName">Ime psa</label>
-    <input id="dogName" placeholder="Ime">
+            <div class="field">
+              <label for="dogAge">Dob</label>
+              <input id="dogAge" type="text" placeholder="Npr. 3 godine">
+            </div>
 
-    <label for="dogBreed">Pasmina</label>
-    <input id="dogBreed" placeholder="Pasmina">
+            <div class="field">
+              <label for="dogBreed">Pasmina</label>
+              <select id="dogBreed">
+                <option value="mixed">Mješanac</option>
+                <option value="labrador">Labradorski retriver</option>
+                <option value="golden">Zlatni retriver</option>
+                <option value="german-shepherd">Njemački ovčar</option>
+                <option value="french-bulldog">Francuski buldog</option>
+                <option value="poodle">Pudl</option>
+                <option value="beagle">Bigl</option>
+                <option value="dachshund">Jazavčar</option>
+                <option value="border-collie">Border collie</option>
+                <option value="cavalier">Kavalirski španijel kralja Charlesa</option>
+                <option value="cocker-spaniel">Engleski koker španijel</option>
+                <option value="rottweiler">Rotvajler</option>
+                <option value="shih-tzu">Shih Tzu</option>
+                <option value="siberian-husky">Sibirski haski</option>
+                <option value="yorkshire-terrier">Jorkširski terijer</option>
+                <option value="boxer">Bokser</option>
+                <option value="chihuahua">Čivava</option>
+                <option value="bernese">Bernski planinski pas</option>
+                <option value="australian-shepherd">Australski ovčar</option>
+                <option value="great-dane">Njemačka doga</option>
+              </select>
+            </div>
 
-    <label for="dogAge">Dob</label>
-    <input id="dogAge" placeholder="Npr. 3 godine">
+            <div class="field">
+              <label for="dogWeight">Težina (opcionalno)</label>
+              <input id="dogWeight" type="text" placeholder="Npr. 18 kg">
+            </div>
+          </div>
+        </section>
 
-    <label for="dogWeight">Težina</label>
-    <input id="dogWeight" placeholder="Npr. 12 kg">
+        <section class="card" aria-labelledby="breed-heading">
+          <h2 id="breed-heading">Pasmina i njega</h2>
+          <p class="card-intro">Fotografija se dohvaća s Wikipedije kad odabereš pasminu.</p>
 
-    <label for="dogNotes">Alergije i važne napomene</label>
-    <textarea id="dogNotes" placeholder="Zdravstvene napomene..."></textarea>
+          <div class="breed-card">
+            <div>
+              <h3 id="selectedBreedName">Mješanac</h3>
+              <p id="breedDescription" class="muted">Svaki je mješanac jedinstven. Njegu prilagodi njegovoj dobi, dlaci, zdravlju i navikama.</p>
+              <p id="imageStatus" class="status" aria-live="polite"></p>
+            </div>
 
-    <button type="button" id="saveProfile">Spremi profil</button>
-    <p id="profileMessage" class="result" aria-live="polite"></p>
-  </section>
+            <div>
+              <div id="breedPhotoWrap" class="breed-photo-wrap">
+                <div id="photoMessage" class="photo-message">Za mješanca se fotografija pasmine ne dohvaća.</div>
+              </div>
+              <p id="photoCredit" class="photo-credit"></p>
+            </div>
+          </div>
 
-  <section id="pasmine">
-    <h2>Pasmine pasa</h2>
+          <ul id="careList" class="care-list" aria-label="Smjernice njege"></ul>
 
-    <label for="breedSearch">Pretraži ugrađeni popis</label>
-    <input id="breedSearch" type="search" placeholder="Upiši naziv pasmine">
+          <div class="notice">
+            Ovo su opće smjernice, a ne veterinarska dijagnoza. Za savjet prilagođen psu obrati se veterinaru.
+          </div>
+        </section>
+      </div>
 
-    <label for="breedSelect">Odaberi pasminu ili mješanca</label>
-    <select id="breedSelect">
-      <option value="">Odaberi pasminu ili mješanca</option>
-    </select>
+      <aside class="side-column">
+        <section class="card" aria-labelledby="links-heading">
+          <h2 id="links-heading">Korisne poveznice</h2>
+          <p class="card-intro">Brzi prečaci za potragu za opremom i veterinarom.</p>
 
-    <label for="coatSelect">Vrsta krzna vašeg psa</label>
-    <select id="coatSelect">
-      <option value="">Još ne znam / nisam siguran</option>
-      <option value="short">Kratko i glatko</option>
-      <option value="double">Dvostruko krzno / poddlaka</option>
-      <option value="long">Dugo ili svilenkasto</option>
-      <option value="curly">Kovrčavo ili vunasto</option>
-      <option value="wire">Oštro ili žičasto</option>
-      <option value="hairless">Vrlo malo krzna / bezdlako</option>
-    </select>
+          <div class="button-row">
+            <a class="button secondary" href="https://www.google.com/search?q=oprema+za+psa" target="_blank" rel="noopener noreferrer">Oprema za psa</a>
+            <a class="button secondary" href="https://www.google.com/search?q=hrana+za+psa" target="_blank" rel="noopener noreferrer">Hrana za psa</a>
+          </div>
 
-    <div id="breedInfo" class="result" aria-live="polite"></div>
+          <div class="field" style="margin-top:18px">
+            <label for="vetLocation">Grad ili poštanski broj</label>
+            <input id="vetLocation" type="text" placeholder="Npr. Zagreb">
+          </div>
+          <div class="button-row">
+            <button type="button" id="vetButton">Pronađi veterinara</button>
+          </div>
+        </section>
 
-    <p class="note">
-      Popis pasmina ugrađen je u ovu datoteku i radi bez internetskog dohvata.
-      Ovo je početni izbor, a ne potpuni FCI katalog; spremljeni podaci mogu
-      s vremenom zastarjeti. Njega krzna temelji se na vrsti krzna koju odabereš,
-      ne na pretpostavci o pasmini.
-      <br>
-      <a href="https://www.fci.be/en/Nomenclature/Default.aspx"
-         target="_blank" rel="noopener">
-        Provjeri službeni FCI katalog
-      </a>
-      ·
-      <a href="https://www.fci.be/en/Nomenclature/provisoire.aspx"
-         target="_blank" rel="noopener">
-        Provjeri FCI popis privremeno priznatih pasmina
-      </a>
-    </p>
-  </section>
+        <section class="card" aria-labelledby="symptoms-heading">
+          <h2 id="symptoms-heading">Zabilježi simptome</h2>
+          <p class="card-intro">Opiši što primjećuješ. Obrazac ostaje na ovom uređaju i ne šalje podatke automatski.</p>
 
-  <section id="oprema">
-    <h2>Oprema i igračke za pse</h2>
+          <form id="symptomForm">
+            <div class="field">
+              <label for="symptoms">Opis simptoma</label>
+              <textarea id="symptoms" required placeholder="Kada su simptomi počeli? Što primjećuješ?"></textarea>
+            </div>
 
-    <label for="countrySelect">Odaberi državu</label>
-    <select id="countrySelect">
-      <option value="HR">Hrvatska</option>
-      <option value="DE">Njemačka</option>
-      <option value="BE" selected>Belgija</option>
-      <option value="NL">Nizozemska</option>
-    </select>
+            <div class="field" style="margin-top:14px">
+              <label for="symptomPhoto">Fotografija (opcionalno)</label>
+              <input id="symptomPhoto" type="file" accept="image/*">
+            </div>
 
-    <div id="shopLinks" class="links result"></div>
-  </section>
+            <img id="symptomPreview" class="preview" alt="Pregled odabrane fotografije simptoma">
 
-  <section id="veterinar">
-    <h2>Veterinar u blizini</h2>
-    <p>Dozvoli pristup lokaciji kako bi se otvorile ambulante u blizini.</p>
+            <div class="button-row">
+              <button type="submit">Spremi bilješku</button>
+            </div>
+            <p id="formStatus" class="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </aside>
+    </main>
 
-    <button type="button" id="findVet">Pronađi veterinare</button>
-    <p id="vetMessage" class="result" aria-live="polite"></p>
-  </section>
-
-  <section id="simptomi">
-    <h2>Problemi i simptomi</h2>
-
-    <label for="symptomPhoto">Dodaj fotografiju</label>
-    <input id="symptomPhoto" type="file" accept="image/*" capture="environment">
-    <img id="photoPreview" alt="Pregled odabrane fotografije" hidden>
-
-    <label for="symptomText">Opiši što primjećuješ</label>
-    <textarea id="symptomText"
-      placeholder="Npr. od jutros povraća i ne želi piti..."></textarea>
-
-    <button type="button" id="checkSymptoms">Prikaži upute</button>
-    <div id="symptomResult" class="result" aria-live="polite"></div>
-
-    <p class="note">
-      Ovaj obrazac ne postavlja dijagnozu i ne analizira fotografiju.
-      Za hitne ili ozbiljne simptome odmah nazovi veterinara.
-    </p>
-  </section>
+    <footer>
+      Popis pasmina u ovoj demonstracijskoj verziji je početni izbor, a ne potpuni FCI katalog.
+    </footer>
+  </div>
 
   <script>
-    // Izbornik odjeljaka
-    const navButtons = document.querySelectorAll("nav button");
-    const sections = document.querySelectorAll("section");
+    const breeds = {
+      mixed: {
+        name: "Mješanac",
+        description: "Svaki je mješanac jedinstven. Njegu prilagodi njegovoj dobi, dlaci, zdravlju i navikama.",
+        wiki: null,
+        care: [
+          ["Dlaka", "Četkaj prema duljini i tipu dlake; redovito provjeravaj kožu i uši."],
+          ["Kretanje", "Prilagodi šetnje kondiciji, dobi i energiji psa."],
+          ["Zdravlje", "Redoviti pregledi, cijepljenja i zaštita od parazita važni su za svakog psa."]
+        ]
+      },
+      labrador: {
+        name: "Labradorski retriver",
+        description: "Aktivna i društvena pasmina kojoj obično trebaju redovito kretanje i mentalna stimulacija.",
+        wiki: "Labrador Retriever",
+        care: [
+          ["Dlaka", "Kratka dlaka se linja; četkaj je redovito, osobito u sezoni linjanja."],
+          ["Kretanje", "Planiraj svakodnevne šetnje, igru i aktivnosti njuha."],
+          ["Prehrana", "Prati tjelesnu kondiciju i količinu hrane; individualne potrebe provjeri s veterinarom."]
+        ]
+      },
+      golden: {
+        name: "Zlatni retriver",
+        description: "Društven pas kojem trebaju kontakt s obitelji, kretanje i redovito održavanje dlake.",
+        wiki: "Golden Retriever",
+        care: [
+          ["Dlaka", "Redovito četkanje pomaže ukloniti otpalu dlaku i čvorove."],
+          ["Kretanje", "Uključi šetnje, igru i aktivnosti koje psu daju zadatak."],
+          ["Njega", "Povremeno provjeri uši, šape, zube i stanje kože."]
+        ]
+      },
+      "german-shepherd": {
+        name: "Njemački ovčar",
+        description: "Snažan, aktivan pas kojem su važni dosljedno učenje i svakodnevno zaposlenje.",
+        wiki: "German Shepherd",
+        care: [
+          ["Dlaka", "Četkaj često; pas može obilno linjati."],
+          ["Kretanje", "Osiguraj svakodnevno kretanje i mentalne zadatke."],
+          ["Trening", "Koristi dosljedan trening temeljen na nagrađivanju."]
+        ]
+      },
+      "french-bulldog": {
+        name: "Francuski buldog",
+        description: "Kompaktna pasmina kojoj treba pažljivo pratiti disanje, tjelesnu težinu i podnošenje vrućine.",
+        wiki: "French Bulldog",
+        care: [
+          ["Vrućina", "Izbjegavaj napor po vrućem vremenu i osiguraj hlad i vodu."],
+          ["Njega", "Redovito pregledaj kožne nabore i nježno ih održavaj čistima i suhima."],
+          ["Zdravlje", "Kod otežanog disanja ili nagle promjene stanja odmah kontaktiraj veterinara."]
+        ]
+      },
+      poodle: {
+        name: "Pudl",
+        description: "Inteligentan pas; kovrčava dlaka traži redovitu njegu i održavanje.",
+        wiki: "Poodle",
+        care: [
+          ["Dlaka", "Često četkanje i redovito šišanje pomažu spriječiti čvorove."],
+          ["Kretanje", "Uključi šetnje, igru i učenje novih zadataka."],
+          ["Njega", "Provjeri uši, zube i kandže kao dio redovite rutine."]
+        ]
+      },
+      beagle: {
+        name: "Bigl",
+        description: "Znatiželjan gonič s izraženim njuhom; šetnje je najbolje planirati na sigurnom povodniku.",
+        wiki: "Beagle",
+        care: [
+          ["Kretanje", "Omogući sigurne šetnje i istraživanje mirisa."],
+          ["Uši", "Redovito provjeravaj uši i pitaj veterinara kako ih pravilno njegovati."],
+          ["Mentalna aktivnost", "Igre njuha i kratki treninzi mogu biti korisni."]
+        ]
+      },
+      dachshund: {
+        name: "Jazavčar",
+        description: "Duguljasta pasmina kojoj je korisno održavati zdravu težinu i paziti na skakanje s visine.",
+        wiki: "Dachshund",
+        care: [
+          ["Kretanje", "Redovite, umjerene šetnje pomažu održavanju kondicije."],
+          ["Sigurnost", "Pazi na skakanje s namještaja i stepenice; za savjet pitaj veterinara."],
+          ["Težina", "Prati tjelesnu kondiciju i prilagodi obroke prema preporuci stručnjaka."]
+        ]
+      },
+      "border-collie": {
+        name: "Border collie",
+        description: "Vrlo aktivan i učenju sklon pas kojem su potrebni kretanje i mentalni izazovi.",
+        wiki: "Border Collie",
+        care: [
+          ["Aktivnost", "Svakodnevno kombiniraj kretanje i zadatke za razmišljanje."],
+          ["Trening", "Kratki, dosljedni treninzi i igre mogu pomoći usmjeriti energiju."],
+          ["Dlaka", "Četkaj redovito, osobito ako je dlaka duža."]
+        ]
+      },
+      cavalier: {
+        name: "Kavalirski španijel kralja Charlesa",
+        description: "Mali druželjubivi pas kojem trebaju nježna njega i redoviti veterinarski pregledi.",
+        wiki: "Cavalier King Charles Spaniel",
+        care: [
+          ["Dlaka", "Redovito četkaj dužu dlaku i provjeravaj područja iza ušiju."],
+          ["Uši", "Provjeravaj uši i održavaj ih prema uputi veterinara."],
+          ["Zdravlje", "Dogovaraj redovite preglede i savjetuj se s veterinarom o praćenju zdravlja."]
+        ]
+      },
+      "cocker-spaniel": {
+        name: "Engleski koker španijel",
+        description: "Veseo pas kojemu su potrebni kretanje i redovita njega ušiju i dlake.",
+        wiki: "English Cocker Spaniel",
+        care: [
+          ["Dlaka", "Redovito četkaj i dogovori šišanje prema tipu dlake."],
+          ["Uši", "Duge uši provjeravaj redovito i njeguj prema uputi veterinara."],
+          ["Kretanje", "Svakodnevne šetnje i igra podržavaju dobru kondiciju."]
+        ]
+      },
+      rottweiler: {
+        name: "Rotvajler",
+        description: "Snažan pas kojemu odgovaraju dosljedan odgoj, socijalizacija i primjerena aktivnost.",
+        wiki: "Rottweiler",
+        care: [
+          ["Trening", "Radi dosljedno, mirno i uz nagrađivanje poželjnog ponašanja."],
+          ["Kretanje", "Prilagodi aktivnost dobi, zdravlju i kondiciji psa."],
+          ["Njega", "Povremeno četkanje i redoviti pregledi dio su osnovne rutine."]
+        ]
+      },
+      "shih-tzu": {
+        name: "Shih Tzu",
+        description: "Mali pas s dugom dlakom koja traži redovito četkanje i održavanje.",
+        wiki: "Shih Tzu",
+        care: [
+          ["Dlaka", "Četkaj često kako bi se smanjilo stvaranje čvorova; šišanje prilagodi potrebama psa."],
+          ["Oči", "Područje oko očiju održavaj nježno i pitaj veterinara za savjet kod iritacije."],
+          ["Kretanje", "Kraće šetnje i igra mogu se prilagoditi dobi i kondiciji."]
+        ]
+      },
+      "siberian-husky": {
+        name: "Sibirski haski",
+        description: "Aktivan pas s gustom dlakom; treba mu sigurno kretanje i pažnja tijekom vrućina.",
+        wiki: "Siberian Husky",
+        care: [
+          ["Dlaka", "Gusta dlaka traži redovito četkanje, naročito tijekom linjanja."],
+          ["Aktivnost", "Planiraj kretanje i aktivnosti primjerene kondiciji psa."],
+          ["Vrućina", "Osiguraj hlad i vodu te izbjegavaj napor tijekom najtoplijeg dijela dana."]
+        ]
+      },
+      "yorkshire-terrier": {
+        name: "Jorkširski terijer",
+        description: "Malena pasmina kojoj treba nježna njega dlake i pažljivo rukovanje.",
+        wiki: "Yorkshire Terrier",
+        care: [
+          ["Dlaka", "Dugu dlaku redovito češljaj i održavaj bez čvorova."],
+          ["Zubi", "Pitaj veterinara za rutinu njege zuba prilagođenu psu."],
+          ["Sigurnost", "Zbog male veličine pazi na grubu igru i skokove s visine."]
+        ]
+      },
+      boxer: {
+        name: "Bokser",
+        description: "Razigran i energičan pas; prati njegovo disanje i podnošenje vrućine tijekom aktivnosti.",
+        wiki: "Boxer (dog)",
+        care: [
+          ["Kretanje", "Omogući svakodnevnu igru i aktivnost prilagođenu kondiciji."],
+          ["Vrućina", "Osiguraj vodu i hlad te izbjegavaj intenzivan napor po vrućini."],
+          ["Njega", "Kratka dlaka traži jednostavno četkanje i redovite preglede kože."]
+        ]
+      },
+      chihuahua: {
+        name: "Čivava",
+        description: "Vrlo malen pas kojemu treba nježno rukovanje i sigurna, primjerena aktivnost.",
+        wiki: "Chihuahua (dog)",
+        care: [
+          ["Sigurnost", "Pazi na ozljede zbog male veličine i izbjegavaj grubo rukovanje."],
+          ["Toplina", "U hladnijem vremenu može joj trebati zaštita od hladnoće."],
+          ["Zubi", "O njezi zuba i redovitim pregledima posavjetuj se s veterinarom."]
+        ]
+      },
+      bernese: {
+        name: "Bernski planinski pas",
+        description: "Velik pas kojemu trebaju primjerena aktivnost, njega guste dlake i pažljivo praćenje zdravlja.",
+        wiki: "Bernese Mountain Dog",
+        care: [
+          ["Dlaka", "Gustu dlaku četkaj redovito, posebno tijekom linjanja."],
+          ["Kretanje", "Aktivnost prilagodi dobi, veličini i zdravstvenom stanju."],
+          ["Zdravlje", "Redovito razgovaraj s veterinarom o preventivnim pregledima."]
+        ]
+      },
+      "australian-shepherd": {
+        name: "Australski ovčar",
+        description: "Aktivan i inteligentan pas kojem trebaju kretanje, učenje i zanimacija.",
+        wiki: "Australian Shepherd",
+        care: [
+          ["Aktivnost", "Kombiniraj šetnje, igru i mentalne zadatke."],
+          ["Dlaka", "Četkaj redovito i provjeravaj ima li čvorova ili nečistoće."],
+          ["Trening", "Koristi kratke, dosljedne treninge s pozitivnim poticajima."]
+        ]
+      },
+      "great-dane": {
+        name: "Njemačka doga",
+        description: "Vrlo velik pas kojemu su važni primjerena aktivnost, udoban odmor i veterinarsko praćenje.",
+        wiki: "Great Dane",
+        care: [
+          ["Kretanje", "Aktivnost prilagodi dobi i tjelesnom razvoju psa."],
+          ["Odmor", "Osiguraj dovoljno prostora i udobno mjesto za odmor."],
+          ["Zdravlje", "Za individualne savjete o prehrani i zdravlju razgovaraj s veterinarom."]
+        ]
+      }
+    };
 
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        navButtons.forEach(item => item.classList.remove("active"));
-        sections.forEach(section => section.classList.remove("active"));
+    const breedSelect = document.getElementById("dogBreed");
+    const breedName = document.getElementById("selectedBreedName");
+    const breedDescription = document.getElementById("breedDescription");
+    const careList = document.getElementById("careList");
+    const photoWrap = document.getElementById("breedPhotoWrap");
+    const photoCredit = document.getElementById("photoCredit");
+    const imageStatus = document.getElementById("imageStatus");
 
-        button.classList.add("active");
-        document.getElementById(button.dataset.tab).classList.add("active");
+    let imageRequestId = 0;
+
+    function renderCareInfo() {
+      const breed = breeds[breedSelect.value] || breeds.mixed;
+
+      breedName.textContent = breed.name;
+      breedDescription.textContent = breed.description;
+      careList.replaceChildren();
+
+      breed.care.forEach(([title, text]) => {
+        const item = document.createElement("li");
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        item.append(strong, document.createTextNode(text));
+        careList.appendChild(item);
       });
-    });
 
-    // Profil psa: spremanje i učitavanje na ovom uređaju
-    const profileFields = [
-      "dogName",
-      "dogBreed",
-      "dogAge",
-      "dogWeight",
-      "dogNotes"
-    ];
-
-    const profileMessage = document.getElementById("profileMessage");
-    let savedProfile = {};
-
-    try {
-      savedProfile = JSON.parse(localStorage.getItem("benDogProfile") || "{}");
-      if (!savedProfile || typeof savedProfile !== "object") savedProfile = {};
-    } catch {
-      savedProfile = {};
+      showBreedImage(breed);
     }
 
-    profileFields.forEach(id => {
-      document.getElementById(id).value = savedProfile[id] || "";
-    });
+    function showPhotoMessage(message) {
+      photoWrap.replaceChildren();
+      const messageElement = document.createElement("div");
+      messageElement.className = "photo-message";
+      messageElement.textContent = message;
+      photoWrap.appendChild(messageElement);
+      photoCredit.textContent = "";
+    }
 
-    document.getElementById("saveProfile").addEventListener("click", () => {
-      const profile = {};
+    async function showBreedImage(breed) {
+      const thisRequest = ++imageRequestId;
+      imageStatus.textContent = "";
 
-      profileFields.forEach(id => {
-        profile[id] = document.getElementById(id).value.trim();
+      if (!breed.wiki) {
+        showPhotoMessage("Za mješanca se fotografija pasmine ne dohvaća.");
+        return;
+      }
+
+      showPhotoMessage("Učitavam fotografiju pasmine…");
+      imageStatus.textContent = "Tražim fotografiju…";
+
+      const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: breed.wiki + " dog",
+        gsrnamespace: "0",
+        gsrlimit: "8",
+        prop: "pageimages|info",
+        inprop: "url",
+        piprop: "thumbnail",
+        pithumbsize: "900",
+        format: "json",
+        origin: "*"
       });
 
       try {
-        localStorage.setItem("benDogProfile", JSON.stringify(profile));
-        profileMessage.textContent = "Profil je spremljen na ovom uređaju.";
-      } catch {
-        profileMessage.textContent =
-          "Profil nije spremljen. Provjeri postavke preglednika.";
-      }
-    });
+        const response = await fetch("https://en.wikipedia.org/w/api.php?" + params.toString());
 
-    // Ugrađeni početni popis pasmina.
-    // Status i FCI brojevi su informativni; ova zbirka nije potpuni katalog.
-    const breedData = [
-      { name: "Australian Shepherd", number: "342", group: 1, status: "final" },
-      { name: "Australian Cattle Dog", number: "287", group: 1, status: "final" },
-      { name: "Beagle", number: "161", group: 6, status: "final" },
-      { name: "Bernese Mountain Dog", number: "45", group: 2, status: "final" },
-      { name: "Border Collie", number: "297", group: 1, status: "final" },
-      { name: "Boxer", number: "144", group: 2, status: "final" },
-      { name: "Cane Corso", number: "343", group: 2, status: "final" },
-      { name: "Chihuahua", number: "218", group: 9, status: "final" },
-      { name: "Continental Bulldog", number: "369", group: 2, status: "final" },
-      { name: "Dachshund", number: "148", group: 4, status: "final" },
-      { name: "Dalmatian", number: "153", group: 6, status: "final" },
-      { name: "French Bulldog", number: "101", group: 9, status: "final" },
-      { name: "German Shepherd Dog", number: "166", group: 1, status: "final" },
-      { name: "Golden Retriever", number: "111", group: 8, status: "final" },
-      { name: "Great Dane", number: "235", group: 2, status: "final" },
-      { name: "Labrador Retriever", number: "122", group: 8, status: "final" },
-      { name: "Poodle", number: "172", group: 9, status: "final" },
-      { name: "Rottweiler", number: "147", group: 2, status: "final" },
-      { name: "Shiba", number: "257", group: 5, status: "final" },
-      { name: "Siberian Husky", number: "270", group: 5, status: "final" },
-      { name: "Yorkshire Terrier", number: "86", group: 3, status: "final" },
+        if (!response.ok) throw new Error("Wikipedia API request failed");
 
-      { name: "Macedonian Shepherd Dog Karaman", number: "378", group: "", status: "provisional" },
-      { name: "Colombian Fino Hound", number: "376", group: "", status: "provisional" },
-      { name: "Appennine Hound", number: "375", group: "", status: "provisional" },
-      { name: "Tatra Hound", number: "377", group: "", status: "provisional" },
-      { name: "Brazilian Campeiro Bulldog", number: "374", group: "", status: "provisional" },
-      { name: "Romanian Raven Shepherd Dog", number: "373", group: "", status: "provisional" },
-      { name: "Kazakh Tazy", number: "372", group: "", status: "provisional" },
-      { name: "Andalusian Terrier (Sherry Terrier)", number: "371", group: "", status: "provisional" },
-      { name: "Valencian Terrier", number: "370", group: "", status: "provisional" },
-      { name: "Transmontano Mastiff", number: "368", group: "", status: "provisional" },
-      { name: "Estonian Hound", number: "366", group: "", status: "provisional" },
-      { name: "Miniature American Shepherd", number: "367", group: "", status: "provisional" },
-      { name: "Yakutian Laika", number: "365", group: "", status: "provisional" },
-      { name: "Bohemian Shepherd Dog", number: "364", group: "", status: "provisional" },
-      { name: "Prague Ratter", number: "363", group: "", status: "provisional" },
-      { name: "Kintamani-Bali Dog", number: "362", group: "", status: "provisional" },
-      { name: "Segugio Maremmano", number: "361", group: "", status: "provisional" },
-      { name: "Lancashire Heeler", number: "360", group: "", status: "provisional" },
-      { name: "Australian Stumpy Tail Cattle Dog", number: "351", group: "", status: "provisional" }
-    ];
+        const data = await response.json();
 
-    const breedSelect = document.getElementById("breedSelect");
-    const breedSearch = document.getElementById("breedSearch");
-    const breedInfo = document.getElementById("breedInfo");
-    const coatSelect = document.getElementById("coatSelect");
+        if (thisRequest !== imageRequestId) return;
 
-    function renderBreedOptions(filter = "") {
-      const selectedBefore = breedSelect.value;
-      const query = filter.trim().toLocaleLowerCase("hr");
-      breedSelect.replaceChildren();
-      breedSelect.add(new Option("Odaberi pasminu ili mješanca", ""));
+        const pages = Object.values(data.query?.pages || {});
+        const page = pages.find(item => item.thumbnail?.source && item.fullurl);
 
-      const finalGroup = document.createElement("optgroup");
-      finalGroup.label = "FCI — konačno priznate pasmine";
+        if (!page) {
+          showPhotoMessage("Fotografija za ovu pasminu trenutačno nije dostupna.");
+          imageStatus.textContent = "Slika nije pronađena.";
+          return;
+        }
 
-      const provisionalGroup = document.createElement("optgroup");
-      provisionalGroup.label = "FCI — privremeno priznate pasmine";
+        const img = document.createElement("img");
+        img.className = "breed-photo";
+        img.alt = "Fotografija: " + breed.name;
+        img.loading = "lazy";
+        img.src = page.thumbnail.source;
 
-      breedData
-        .filter(breed => breed.name.toLocaleLowerCase("hr").includes(query))
-        .sort((a, b) => a.name.localeCompare(b.name, "hr"))
-        .forEach(breed => {
-          const value = `${breed.status}|${breed.number}`;
-          const label = breed.group
-            ? `${breed.name} (FCI ${breed.number}, skupina ${breed.group})`
-            : `${breed.name} (FCI ${breed.number})`;
+        img.addEventListener("error", () => {
+          if (thisRequest !== imageRequestId) return;
+          showPhotoMessage("Fotografija se nije mogla učitati.");
+          imageStatus.textContent = "Slika nije dostupna.";
+        }, { once: true });
 
-          const option = new Option(label, value);
-          (breed.status === "final" ? finalGroup : provisionalGroup)
-            .appendChild(option);
-        });
+        photoWrap.replaceChildren(img);
 
-      const mixedGroup = document.createElement("optgroup");
-      mixedGroup.label = "Ostalo";
-      mixedGroup.appendChild(new Option("Mješanac", "mixed"));
+        const creditLink = document.createElement("a");
+        creditLink.href = page.fullurl;
+        creditLink.target = "_blank";
+        creditLink.rel = "noopener noreferrer";
+        creditLink.textContent = "Izvor fotografije / članak: " + page.title;
 
-      if (finalGroup.children.length) breedSelect.appendChild(finalGroup);
-      if (provisionalGroup.children.length) breedSelect.appendChild(provisionalGroup);
-      breedSelect.appendChild(mixedGroup);
-
-      if ([...breedSelect.options].some(option => option.value === selectedBefore)) {
-        breedSelect.value = selectedBefore;
+        photoCredit.replaceChildren(creditLink);
+        imageStatus.textContent = "";
+      } catch (error) {
+        if (thisRequest !== imageRequestId) return;
+        showPhotoMessage("Slika trenutačno nije dostupna. Provjeri internetsku vezu i pokušaj ponovno.");
+        imageStatus.textContent = "Nije uspjelo dohvaćanje fotografije.";
       }
     }
 
-    function renderCareInfo() {
-      const selected = breedSelect.value;
-      breedInfo.replaceChildren();
+    breedSelect.addEventListener("change", renderCareInfo);
 
-      if (!selected) return;
+    document.getElementById("vetButton").addEventListener("click", () => {
+      const location = document.getElementById("vetLocation").value.trim();
 
-      const card = document.createElement("div");
-      card.className = "care-card";
-
-      if (selected === "mixed") {
-        const heading = document.createElement("h3");
-        heading.textContent = "Mješanac — njega prema stvarnom krznu i psu";
-        card.appendChild(heading);
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent =
-          "Izgled i potrebe mogu se razlikovati među mješancima. " +
-          "Odaberi vrstu krzna izbornikom iznad. Zdravstvene preporuke " +
-          "prilagodi dobi, građi, povijesti i veterinarskom pregledu psa.";
-        card.appendChild(paragraph);
-      } else {
-        const [status, number] = selected.split("|");
-        const breed = breedData.find(item =>
-          item.status === status && item.number === number
-        );
-        if (!breed) return;
-
-        const heading = document.createElement("h3");
-        heading.textContent = breed.name;
-        card.appendChild(heading);
-
-        const statusText = document.createElement("p");
-        statusText.textContent = breed.group
-          ? `FCI status: konačno priznata pasmina. FCI broj ${breed.number}, skupina ${breed.group}.`
-          : `FCI status: privremeno priznata pasmina. FCI broj ${breed.number}.`;
-        card.appendChild(statusText);
-
-        const limitation = document.createElement("p");
-        limitation.textContent =
-          "Ova aplikacija ne sadrži provjerenu zdravstvenu karticu za ovu pasminu. " +
-          "Ne pripisuje joj određene bolesti niti daje pasminski specifične medicinske preporuke.";
-        card.appendChild(limitation);
-      }
-
-      const coatHeading = document.createElement("h4");
-      coatHeading.textContent = "Njega krzna";
-      card.appendChild(coatHeading);
-
-      const coatText = document.createElement("p");
-      const coatAdvice = {
-        "": "Odaberi vrstu krzna izbornikom iznad. Ako nisi siguran, groomer ili veterinar može pomoći utvrditi tip i stanje krzna.",
-        short: "Kratko krzno obično se održava povremenim četkanjem i redovitim pregledom kože. Učestalost prilagodi linjanju, prljavštini i osjetljivosti kože.",
-        double: "Kod dvostrukog krzna nježno četkaj i poddlaku, osobito tijekom linjanja. Ne šišaj automatski do kože; za šišanje ili zapetljanu poddlaku zatraži savjet groomera.",
-        long: "Dugo ili svilenkasto krzno nježno češljaj dovoljno često da se ne stvaraju čvorovi. Provjeravaj područja iza ušiju, pazuha i nogu; bolno zapetljanu dlaku prepusti stručnjaku.",
-        curly: "Kovrčavo ili vunasto krzno redovito raščešljavaj do kože kako bi se spriječili čvorovi. Raspored šišanja ovisi o rastu i stanju krzna.",
-        wire: "Oštro ili žičasto krzno redovito pregledaj i četkaj. Posebni postupci poput trimanja ovise o tipu krzna; groomer može pokazati prikladan način njege.",
-        hairless: "Kožu redovito pregledaj zbog crvenila, suhoće ili iritacije. Koristi samo proizvode namijenjene psima i pitaj veterinara prije primjene krema."
-      };
-      coatText.textContent = coatAdvice[coatSelect.value] || coatAdvice[""];
-      card.appendChild(coatText);
-
-      const healthHeading = document.createElement("h4");
-      healthHeading.textContent = "Opće smjernice za zdravlje";
-      card.appendChild(healthHeading);
-
-      const healthList = document.createElement("ul");
-      [
-        "Dogovori redovite veterinarske preglede i s veterinarom uskladi cijepljenje te zaštitu od parazita.",
-        "Prati težinu, apetit, kretanje, zube, uši, kožu i promjene u ponašanju.",
-        "Pitaj veterinara koje preventivne pretrage imaju smisla za baš ovog psa, njegovu dob i povijest.",
-        "Ako se pojavi hitan simptom ili se stanje brzo pogoršava, odmah nazovi veterinarsku ambulantu."
-      ].forEach(text => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        healthList.appendChild(item);
-      });
-      card.appendChild(healthList);
-
-      const disclaimer = document.createElement("p");
-      disclaimer.className = "note";
-      disclaimer.textContent =
-        "Ovo su opće informacije, ne dijagnoza ni zamjena za veterinara. " +
-        "Pasmina sama po sebi ne određuje zdravstveno stanje pojedinog psa.";
-      card.appendChild(disclaimer);
-
-      breedInfo.appendChild(card);
-    }
-
-    breedSelect.addEventListener("change", () => {
-      const selected = breedSelect.value;
-
-      if (selected === "mixed") {
-        document.getElementById("dogBreed").value = "Mješanac";
-      } else if (selected) {
-        const [status, number] = selected.split("|");
-        const breed = breedData.find(item =>
-          item.status === status && item.number === number
-        );
-        if (breed) document.getElementById("dogBreed").value = breed.name;
-      }
-
-      renderCareInfo();
-    });
-
-    breedSearch.addEventListener("input", () => {
-      renderBreedOptions(breedSearch.value);
-      renderCareInfo();
-    });
-
-    coatSelect.addEventListener("change", renderCareInfo);
-    renderBreedOptions();
-
-    // Veze za pretraživanje trgovina po državi
-    const shopSearch = {
-      HR: "oprema i igračke za pse Hrvatska",
-      DE: "Hundezubehör Hundespielzeug Deutschland",
-      BE: "honden accessoires speelgoed België",
-      NL: "honden accessoires speelgoed Nederland"
-    };
-
-    function updateShopLinks() {
-      const country = document.getElementById("countrySelect").value;
-      const query = encodeURIComponent(shopSearch[country]);
-      const link = document.createElement("a");
-
-      link.href = `https://www.google.com/search?q=${query}`;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Pronađi trgovine u odabranoj državi";
-
-      document.getElementById("shopLinks").replaceChildren(link);
-    }
-
-    document.getElementById("countrySelect")
-      .addEventListener("change", updateShopLinks);
-
-    updateShopLinks();
-
-    // Veterinari: koristi lokaciju ili ponudi opću Google Maps pretragu
-    document.getElementById("findVet").addEventListener("click", () => {
-      const message = document.getElementById("vetMessage");
-
-      function showGeneralSearch() {
-        message.replaceChildren();
-        message.append("Lokacija nije dostupna. ");
-
-        const link = document.createElement("a");
-        link.href = "https://www.google.com/maps/search/veterinar/";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Pretraži veterinare na Google Mapsu";
-
-        message.appendChild(link);
-      }
-
-      if (!navigator.geolocation) {
-        showGeneralSearch();
+      if (!location) {
+        document.getElementById("vetLocation").focus();
         return;
       }
 
-      message.textContent = "Dohvaćam lokaciju…";
-
-      navigator.geolocation.getCurrentPosition(
-        position => {
-          const { latitude, longitude } = position.coords;
-          const mapsUrl =
-            `https://www.google.com/maps/search/veterinar/@${latitude},${longitude},14z`;
-
-          message.replaceChildren();
-
-          const link = document.createElement("a");
-          link.href = mapsUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "Otvori veterinare u blizini na Google Mapsu";
-
-          message.appendChild(link);
-        },
-        showGeneralSearch,
-        { timeout: 10000 }
+      const query = encodeURIComponent("veterinar " + location);
+      window.open(
+        "https://www.google.com/maps/search/" + query,
+        "_blank",
+        "noopener,noreferrer"
       );
     });
 
-    // Pregled odabrane fotografije
     const symptomPhoto = document.getElementById("symptomPhoto");
-    const photoPreview = document.getElementById("photoPreview");
+    const symptomPreview = document.getElementById("symptomPreview");
     let previewUrl = null;
 
-    symptomPhoto.addEventListener("change", event => {
-      const file = event.target.files[0];
-      const symptomResult = document.getElementById("symptomResult");
+    symptomPhoto.addEventListener("change", () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+      symptomPreview.style.display = "none";
+      symptomPreview.removeAttribute("src");
 
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-      }
-
-      if (!file) {
-        photoPreview.hidden = true;
-        photoPreview.removeAttribute("src");
-        return;
-      }
+      const file = symptomPhoto.files && symptomPhoto.files[0];
+      if (!file) return;
 
       if (!file.type.startsWith("image/")) {
-        photoPreview.hidden = true;
-        photoPreview.removeAttribute("src");
-        symptomResult.textContent = "Odabrana datoteka nije fotografija.";
+        document.getElementById("formStatus").textContent = "Odabrana datoteka nije fotografija.";
         symptomPhoto.value = "";
         return;
       }
 
       previewUrl = URL.createObjectURL(file);
-      photoPreview.src = previewUrl;
-      photoPreview.hidden = false;
+      symptomPreview.src = previewUrl;
+      symptomPreview.style.display = "block";
+      document.getElementById("formStatus").textContent = "";
     });
 
-    // Obrazac ne analizira simptome ni fotografije i ne postavlja dijagnozu
-    document.getElementById("checkSymptoms").addEventListener("click", () => {
-      const description =
-        document.getElementById("symptomText").value.trim();
-      const hasPhoto = symptomPhoto.files.length > 0;
-      const result = document.getElementById("symptomResult");
+    document.getElementById("symptomForm").addEventListener("submit", event => {
+      event.preventDefault();
 
-      if (!description && !hasPhoto) {
-        result.textContent =
-          "Dodaj fotografiju ili opiši što primjećuješ.";
-        return;
-      }
+      const text = document.getElementById("symptoms").value.trim();
+      if (!text) return;
 
-      result.textContent =
-        "Unos je zaprimljen. Ova verzija aplikacije ne može analizirati " +
-        "simptome ni fotografije niti postaviti dijagnozu. Obrati se veterinaru; " +
-        "ako je stanje hitno ili se brzo pogoršava, odmah nazovi veterinarsku ambulantu.";
-    });
-  </script>
-</body>
-</html> html>
-<html lang="hr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ben — briga o psu</title>
-
-  <style>
-    :root {
-      --app-blue: #eaf6ff;
-      --blue: #4a90c2;
-      --blue-dark: #3277a8;
-      --blue-soft: #d7edfc;
-      --border: #bfd8e8;
-      --text: #263746;
-      --muted: #536b7b;
-      --white: #ffffff;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      background: var(--app-blue);
-      color: var(--text);
-    }
-
-    h1 { color: var(--blue-dark); }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0;
-    }
-
-    button, select, input, textarea {
-      font: inherit;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    button {
-      cursor: pointer;
-      background: var(--blue);
-      color: white;
-      border: none;
-    }
-
-    button:hover { background: var(--blue-dark); }
-
-    nav button {
-      background: var(--blue-soft);
-      color: var(--text);
-    }
-
-    nav button.active {
-      background: var(--blue);
-      color: white;
-    }
-
-    section {
-      display: none;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--white);
-    }
-
-    section.active { display: block; }
-
-    label {
-      display: block;
-      margin: 12px 0 5px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    textarea { min-height: 100px; }
-
-    .result {
-      margin-top: 15px;
-      line-height: 1.5;
-    }
-
-    .note {
-      color: var(--muted);
-      font-size: 0.95em;
-      line-height: 1.5;
-    }
-
-    .links a {
-      display: inline-block;
-      margin: 8px 8px 0 0;
-    }
-
-    img {
-      max-width: 220px;
-      display: block;
-      margin-top: 12px;
-    }
-
-    .error { color: #a12d2d; }
-
-    .care-card {
-      margin-top: 14px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f7fbff;
-    }
-
-    .care-card h3 { margin-top: 0; }
-    .care-card ul { padding-left: 22px; }
-  </style>
-</head>
-
-<body>
-  <h1>🐾 Ben</h1>
-  <p>Informacije i alati za brigu o vašem psu.</p>
-
-  <nav aria-label="Glavni izbornik">
-    <button type="button" class="active" data-tab="profil">Profil psa</button>
-    <button type="button" data-tab="pasmine">Pasmine</button>
-    <button type="button" data-tab="oprema">Oprema i igračke</button>
-    <button type="button" data-tab="veterinar">Veterinar u blizini</button>
-    <button type="button" data-tab="simptomi">Problemi i simptomi</button>
-  </nav>
-
-  <section id="profil" class="active">
-    <h2>Profil psa</h2>
-
-    <label for="dogName">Ime psa</label>
-    <input id="dogName" placeholder="Ime">
-
-    <label for="dogBreed">Pasmina</label>
-    <input id="dogBreed" placeholder="Pasmina">
-
-    <label for="dogAge">Dob</label>
-    <input id="dogAge" placeholder="Npr. 3 godine">
-
-    <label for="dogWeight">Težina</label>
-    <input id="dogWeight" placeholder="Npr. 12 kg">
-
-    <label for="dogNotes">Alergije i važne napomene</label>
-    <textarea id="dogNotes" placeholder="Zdravstvene napomene..."></textarea>
-
-    <button type="button" id="saveProfile">Spremi profil</button>
-    <p id="profileMessage" class="result" aria-live="polite"></p>
-  </section>
-
-  <section id="pasmine">
-    <h2>Pasmine pasa</h2>
-
-    <label for="breedSearch">Pretraži ugrađeni popis</label>
-    <input id="breedSearch" type="search" placeholder="Upiši naziv pasmine">
-
-    <label for="breedSelect">Odaberi pasminu ili mješanca</label>
-    <select id="breedSelect">
-      <option value="">Odaberi pasminu ili mješanca</option>
-    </select>
-
-    <label for="coatSelect">Vrsta krzna vašeg psa</label>
-    <select id="coatSelect">
-      <option value="">Još ne znam / nisam siguran</option>
-      <option value="short">Kratko i glatko</option>
-      <option value="double">Dvostruko krzno / poddlaka</option>
-      <option value="long">Dugo ili svilenkasto</option>
-      <option value="curly">Kovrčavo ili vunasto</option>
-      <option value="wire">Oštro ili žičasto</option>
-      <option value="hairless">Vrlo malo krzna / bezdlako</option>
-    </select>
-
-    <div id="breedInfo" class="result" aria-live="polite"></div>
-
-    <p class="note">
-      Popis pasmina ugrađen je u ovu datoteku i radi bez internetskog dohvata.
-      Ovo je početni izbor, a ne potpuni FCI katalog; spremljeni podaci mogu
-      s vremenom zastarjeti. Njega krzna temelji se na vrsti krzna koju odabereš,
-      ne na pretpostavci o pasmini.
-      <br>
-      <a href="https://www.fci.be/en/Nomenclature/Default.aspx"
-         target="_blank" rel="noopener">
-        Provjeri službeni FCI katalog
-      </a>
-      ·
-      <a href="https://www.fci.be/en/Nomenclature/provisoire.aspx"
-         target="_blank" rel="noopener">
-        Provjeri FCI popis privremeno priznatih pasmina
-      </a>
-    </p>
-  </section>
-
-  <section id="oprema">
-    <h2>Oprema i igračke za pse</h2>
-
-    <label for="countrySelect">Odaberi državu</label>
-    <select id="countrySelect">
-      <option value="HR">Hrvatska</option>
-      <option value="DE">Njemačka</option>
-      <option value="BE" selected>Belgija</option>
-      <option value="NL">Nizozemska</option>
-    </select>
-
-    <div id="shopLinks" class="links result"></div>
-  </section>
-
-  <section id="veterinar">
-    <h2>Veterinar u blizini</h2>
-    <p>Dozvoli pristup lokaciji kako bi se otvorile ambulante u blizini.</p>
-
-    <button type="button" id="findVet">Pronađi veterinare</button>
-    <p id="vetMessage" class="result" aria-live="polite"></p>
-  </section>
-
-  <section id="simptomi">
-    <h2>Problemi i simptomi</h2>
-
-    <label for="symptomPhoto">Dodaj fotografiju</label>
-    <input id="symptomPhoto" type="file" accept="image/*" capture="environment">
-    <img id="photoPreview" alt="Pregled odabrane fotografije" hidden>
-
-    <label for="symptomText">Opiši što primjećuješ</label>
-    <textarea id="symptomText"
-      placeholder="Npr. od jutros povraća i ne želi piti..."></textarea>
-
-    <button type="button" id="checkSymptoms">Prikaži upute</button>
-    <div id="symptomResult" class="result" aria-live="polite"></div>
-
-    <p class="note">
-      Ovaj obrazac ne postavlja dijagnozu i ne analizira fotografiju.
-      Za hitne ili ozbiljne simptome odmah nazovi veterinara.
-    </p>
-  </section>
-
-  <script>
-    // Izbornik odjeljaka
-    const navButtons = document.querySelectorAll("nav button");
-    const sections = document.querySelectorAll("section");
-
-    navButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        navButtons.forEach(item => item.classList.remove("active"));
-        sections.forEach(section => section.classList.remove("active"));
-
-        button.classList.add("active");
-        document.getElementById(button.dataset.tab).classList.add("active");
-      });
+      document.getElementById("formStatus").textContent =
+        "Bilješka je prikazana samo u ovom obrascu; nije poslana veterinaru.";
     });
 
-    // Profil psa: spremanje i učitavanje na ovom uređaju
-    const profileFields = [
-      "dogName",
-      "dogBreed",
-      "dogAge",
-      "dogWeight",
-      "dogNotes"
-    ];
-
-    const profileMessage = document.getElementById("profileMessage");
-    let savedProfile = {};
-
-    try {
-      savedProfile = JSON.parse(localStorage.getItem("benDogProfile") || "{}");
-      if (!savedProfile || typeof savedProfile !== "object") savedProfile = {};
-    } catch {
-      savedProfile = {};
-    }
-
-    profileFields.forEach(id => {
-      document.getElementById(id).value = savedProfile[id] || "";
-    });
-
-    document.getElementById("saveProfile").addEventListener("click", () => {
-      const profile = {};
-
-      profileFields.forEach(id => {
-        profile[id] = document.getElementById(id).value.trim();
-      });
-
-      try {
-        localStorage.setItem("benDogProfile", JSON.stringify(profile));
-        profileMessage.textContent = "Profil je spremljen na ovom uređaju.";
-      } catch {
-        profileMessage.textContent =
-          "Profil nije spremljen. Provjeri postavke preglednika.";
-      }
-    });
-
-    // Ugrađeni početni popis pasmina.
-    // Status i FCI brojevi su informativni; ova zbirka nije potpuni katalog.
-    const breedData = [
-      { name: "Australian Shepherd", number: "342", group: 1, status: "final" },
-      { name: "Australian Cattle Dog", number: "287", group: 1, status: "final" },
-      { name: "Beagle", number: "161", group: 6, status: "final" },
-      { name: "Bernese Mountain Dog", number: "45", group: 2, status: "final" },
-      { name: "Border Collie", number: "297", group: 1, status: "final" },
-      { name: "Boxer", number: "144", group: 2, status: "final" },
-      { name: "Cane Corso", number: "343", group: 2, status: "final" },
-      { name: "Chihuahua", number: "218", group: 9, status: "final" },
-      { name: "Dachshund", number: "148", group: 4, status: "final" },
-      { name: "Dalmatian", number: "153", group: 6, status: "final" },
-      { name: "French Bulldog", number: "101", group: 9, status: "final" },
-      { name: "German Shepherd Dog", number: "166", group: 1, status: "final" },
-      { name: "Golden Retriever", number: "111", group: 8, status: "final" },
-      { name: "Great Dane", number: "235", group: 2, status: "final" },
-      { name: "Labrador Retriever", number: "122", group: 8, status: "final" },
-      { name: "Poodle", number: "172", group: 9, status: "final" },
-      { name: "Rottweiler", number: "147", group: 2, status: "final" },
-      { name: "Shiba", number: "257", group: 5, status: "final" },
-      { name: "Siberian Husky", number: "270", group: 5, status: "final" },
-      { name: "Yorkshire Terrier", number: "86", group: 3, status: "final" },
-
-      { name: "Macedonian Shepherd Dog Karaman", number: "378", group: "", status: "provisional" },
-      { name: "Colombian Fino Hound", number: "376", group: "", status: "provisional" },
-      { name: "Appennine Hound", number: "375", group: "", status: "provisional" },
-      { name: "Tatra Hound", number: "377", group: "", status: "provisional" },
-      { name: "Brazilian Campeiro Bulldog", number: "374", group: "", status: "provisional" },
-      { name: "Romanian Raven Shepherd Dog", number: "373", group: "", status: "provisional" },
-      { name: "Kazakh Tazy", number: "372", group: "", status: "provisional" },
-      { name: "Andalusian Terrier (Sherry Terrier)", number: "371", group: "", status: "provisional" },
-      { name: "Valencian Terrier", number: "370", group: "", status: "provisional" },
-      { name: "Transmontano Mastiff", number: "368", group: "", status: "provisional" },
-      { name: "Estonian Hound", number: "366", group: "", status: "provisional" },
-      { name: "Miniature American Shepherd", number: "367", group: "", status: "provisional" },
-      { name: "Yakutian Laika", number: "365", group: "", status: "provisional" },
-      { name: "Bohemian Shepherd Dog", number: "364", group: "", status: "provisional" },
-      { name: "Prague Ratter", number: "363", group: "", status: "provisional" },
-      { name: "Kintamani-Bali Dog", number: "362", group: "", status: "provisional" },
-      { name: "Segugio Maremmano", number: "361", group: "", status: "provisional" },
-      { name: "Lancashire Heeler", number: "360", group: "", status: "provisional" },
-      { name: "Australian Stumpy Tail Cattle Dog", number: "351", group: "", status: "provisional" }
-    ];
-
-    const breedSelect = document.getElementById("breedSelect");
-    const breedSearch = document.getElementById("breedSearch");
-    const breedInfo = document.getElementById("breedInfo");
-    const coatSelect = document.getElementById("coatSelect");
-
-    function renderBreedOptions(filter = "") {
-      const selectedBefore = breedSelect.value;
-      const query = filter.trim().toLocaleLowerCase("hr");
-      breedSelect.replaceChildren();
-      breedSelect.add(new Option("Odaberi pasminu ili mješanca", ""));
-
-      const finalGroup = document.createElement("optgroup");
-      finalGroup.label = "FCI — konačno priznate pasmine";
-
-      const provisionalGroup = document.createElement("optgroup");
-      provisionalGroup.label = "FCI — privremeno priznate pasmine";
-
-      breedData
-        .filter(breed => breed.name.toLocaleLowerCase("hr").includes(query))
-        .sort((a, b) => a.name.localeCompare(b.name, "hr"))
-        .forEach(breed => {
-          const value = `${breed.status}|${breed.number}`;
-          const label = breed.group
-            ? `${breed.name} (FCI ${breed.number}, skupina ${breed.group})`
-            : `${breed.name} (FCI ${breed.number})`;
-
-          const option = new Option(label, value);
-          (breed.status === "final" ? finalGroup : provisionalGroup)
-            .appendChild(option);
-        });
-
-      const mixedGroup = document.createElement("optgroup");
-      mixedGroup.label = "Ostalo";
-      mixedGroup.appendChild(new Option("Mješanac", "mixed"));
-
-      if (finalGroup.children.length) breedSelect.appendChild(finalGroup);
-      if (provisionalGroup.children.length) breedSelect.appendChild(provisionalGroup);
-      breedSelect.appendChild(mixedGroup);
-
-      if ([...breedSelect.options].some(option => option.value === selectedBefore)) {
-        breedSelect.value = selectedBefore;
-      }
-    }
-
-    function renderCareInfo() {
-      const selected = breedSelect.value;
-      breedInfo.replaceChildren();
-
-      if (!selected) return;
-
-      const card = document.createElement("div");
-      card.className = "care-card";
-
-      if (selected === "mixed") {
-        const heading = document.createElement("h3");
-        heading.textContent = "Mješanac — njega prema stvarnom krznu i psu";
-        card.appendChild(heading);
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent =
-          "Izgled i potrebe mogu se razlikovati među mješancima. " +
-          "Odaberi vrstu krzna izbornikom iznad. Zdravstvene preporuke " +
-          "prilagodi dobi, građi, povijesti i veterinarskom pregledu psa.";
-        card.appendChild(paragraph);
-      } else {
-        const [status, number] = selected.split("|");
-        const breed = breedData.find(item =>
-          item.status === status && item.number === number
-        );
-        if (!breed) return;
-
-        const heading = document.createElement("h3");
-        heading.textContent = breed.name;
-        card.appendChild(heading);
-
-        const statusText = document.createElement("p");
-        statusText.textContent = breed.group
-          ? `FCI status: konačno priznata pasmina. FCI broj ${breed.number}, skupina ${breed.group}.`
-          : `FCI status: privremeno priznata pasmina. FCI broj ${breed.number}.`;
-        card.appendChild(statusText);
-
-        const limitation = document.createElement("p");
-        limitation.textContent =
-          "Ova aplikacija ne sadrži provjerenu zdravstvenu karticu za ovu pasminu. " +
-          "Ne pripisuje joj određene bolesti niti daje pasminski specifične medicinske preporuke.";
-        card.appendChild(limitation);
-      }
-
-      const coatHeading = document.createElement("h4");
-      coatHeading.textContent = "Njega krzna";
-      card.appendChild(coatHeading);
-
-      const coatText = document.createElement("p");
-      const coatAdvice = {
-        "": "Odaberi vrstu krzna izbornikom iznad. Ako nisi siguran, groomer ili veterinar može pomoći utvrditi tip i stanje krzna.",
-        short: "Kratko krzno obično se održava povremenim četkanjem i redovitim pregledom kože. Učestalost prilagodi linjanju, prljavštini i osjetljivosti kože.",
-        double: "Kod dvostrukog krzna nježno četkaj i poddlaku, osobito tijekom linjanja. Ne šišaj automatski do kože; za šišanje ili zapetljanu poddlaku zatraži savjet groomera.",
-        long: "Dugo ili svilenkasto krzno nježno češljaj dovoljno često da se ne stvaraju čvorovi. Provjeravaj područja iza ušiju, pazuha i nogu; bolno zapetljanu dlaku prepusti stručnjaku.",
-        curly: "Kovrčavo ili vunasto krzno redovito raščešljavaj do kože kako bi se spriječili čvorovi. Raspored šišanja ovisi o rastu i stanju krzna.",
-        wire: "Oštro ili žičasto krzno redovito pregledaj i četkaj. Posebni postupci poput trimanja ovise o tipu krzna; groomer može pokazati prikladan način njege.",
-        hairless: "Kožu redovito pregledaj zbog crvenila, suhoće ili iritacije. Koristi samo proizvode namijenjene psima i pitaj veterinara prije primjene krema."
-      };
-      coatText.textContent = coatAdvice[coatSelect.value] || coatAdvice[""];
-      card.appendChild(coatText);
-
-      const healthHeading = document.createElement("h4");
-      healthHeading.textContent = "Opće smjernice za zdravlje";
-      card.appendChild(healthHeading);
-
-      const healthList = document.createElement("ul");
-      [
-        "Dogovori redovite veterinarske preglede i s veterinarom uskladi cijepljenje te zaštitu od parazita.",
-        "Prati težinu, apetit, kretanje, zube, uši, kožu i promjene u ponašanju.",
-        "Pitaj veterinara koje preventivne pretrage imaju smisla za baš ovog psa, njegovu dob i povijest.",
-        "Ako se pojavi hitan simptom ili se stanje brzo pogoršava, odmah nazovi veterinarsku ambulantu."
-      ].forEach(text => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        healthList.appendChild(item);
-      });
-      card.appendChild(healthList);
-
-      const disclaimer = document.createElement("p");
-      disclaimer.className = "note";
-      disclaimer.textContent =
-        "Ovo su opće informacije, ne dijagnoza ni zamjena za veterinara. " +
-        "Pasmina sama po sebi ne određuje zdravstveno stanje pojedinog psa.";
-      card.appendChild(disclaimer);
-
-      breedInfo.appendChild(card);
-    }
-
-    breedSelect.addEventListener("change", () => {
-      const selected = breedSelect.value;
-
-      if (selected === "mixed") {
-        document.getElementById("dogBreed").value = "Mješanac";
-      } else if (selected) {
-        const [status, number] = selected.split("|");
-        const breed = breedData.find(item =>
-          item.status === status && item.number === number
-        );
-        if (breed) document.getElementById("dogBreed").value = breed.name;
-      }
-
-      renderCareInfo();
-    });
-
-    breedSearch.addEventListener("input", () => {
-      renderBreedOptions(breedSearch.value);
-      renderCareInfo();
-    });
-
-    coatSelect.addEventListener("change", renderCareInfo);
-    renderBreedOptions();
-
-    // Veze za pretraživanje trgovina po državi
-    const shopSearch = {
-      HR: "oprema i igračke za pse Hrvatska",
-      DE: "Hundezubehör Hundespielzeug Deutschland",
-      BE: "honden accessoires speelgoed België",
-      NL: "honden accessoires speelgoed Nederland"
-    };
-
-    function updateShopLinks() {
-      const country = document.getElementById("countrySelect").value;
-      const query = encodeURIComponent(shopSearch[country]);
-      const link = document.createElement("a");
-
-      link.href = `https://www.google.com/search?q=${query}`;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Pronađi trgovine u odabranoj državi";
-
-      document.getElementById("shopLinks").replaceChildren(link);
-    }
-
-    document.getElementById("countrySelect")
-      .addEventListener("change", updateShopLinks);
-
-    updateShopLinks();
-
-    // Veterinari: koristi lokaciju ili ponudi opću Google Maps pretragu
-    document.getElementById("findVet").addEventListener("click", () => {
-      const message = document.getElementById("vetMessage");
-
-      function showGeneralSearch() {
-        message.replaceChildren();
-        message.append("Lokacija nije dostupna. ");
-
-        const link = document.createElement("a");
-        link.href = "https://www.google.com/maps/search/veterinar/";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "Pretraži veterinare na Google Mapsu";
-
-        message.appendChild(link);
-      }
-
-      if (!navigator.geolocation) {
-        showGeneralSearch();
-        return;
-      }
-
-      message.textContent = "Dohvaćam lokaciju…";
-
-      navigator.geolocation.getCurrentPosition(
-        position => {
-          const { latitude, longitude } = position.coords;
-          const mapsUrl =
-            `https://www.google.com/maps/search/veterinar/@${latitude},${longitude},14z`;
-
-          message.replaceChildren();
-
-          const link = document.createElement("a");
-          link.href = mapsUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "Otvori veterinare u blizini na Google Mapsu";
-
-          message.appendChild(link);
-        },
-        showGeneralSearch,
-        { timeout: 10000 }
-      );
-    });
-
-    // Pregled odabrane fotografije
-    const symptomPhoto = document.getElementById("symptomPhoto");
-    const photoPreview = document.getElementById("photoPreview");
-    let previewUrl = null;
-
-    symptomPhoto.addEventListener("change", event => {
-      const file = event.target.files[0];
-      const symptomResult = document.getElementById("symptomResult");
-
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-        previewUrl = null;
-      }
-
-      if (!file) {
-        photoPreview.hidden = true;
-        photoPreview.removeAttribute("src");
-        return;
-      }
-
-      if (!file.type.startsWith("image/")) {
-        photoPreview.hidden = true;
-        photoPreview.removeAttribute("src");
-        symptomResult.textContent = "Odabrana datoteka nije fotografija.";
-        symptomPhoto.value = "";
-        return;
-      }
-
-      previewUrl = URL.createObjectURL(file);
-      photoPreview.src = previewUrl;
-      photoPreview.hidden = false;
-    });
-
-    // Obrazac ne analizira simptome ni fotografije i ne postavlja dijagnozu
-    document.getElementById("checkSymptoms").addEventListener("click", () => {
-      const description =
-        document.getElementById("symptomText").value.trim();
-      const hasPhoto = symptomPhoto.files.length > 0;
-      const result = document.getElementById("symptomResult");
-
-      if (!description && !hasPhoto) {
-        result.textContent =
-          "Dodaj fotografiju ili opiši što primjećuješ.";
-        return;
-      }
-
-      result.textContent =
-        "Unos je zaprimljen. Ova verzija aplikacije ne može analizirati " +
-        "simptome ni fotografije niti postaviti dijagnozu. Obrati se veterinaru; " +
-        "ako je stanje hitno ili se brzo pogoršava, odmah nazovi veterinarsku ambulantu.";
-    });
+    renderCareInfo();
   </script>
 </body>
 </html>
