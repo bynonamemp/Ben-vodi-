@@ -283,6 +283,8 @@
       "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Wählen Sie aus, was Ihnen aufgefallen ist. Wenn Sie sich Sorgen um Ihren Hund machen, rufen Sie einen Tierarzt an."
   }
 };
+
+function applyBenLanguage(language) {
   function applyBenLanguage(language) {
     const translations = benTranslations[language] || {};
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
