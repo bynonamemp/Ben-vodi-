@@ -1,7 +1,16 @@
-const CACHE_NAME = "ben-v2";
-const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./20200508_142901.jpg"
-];
+{
+  "name": "Ben — vodič za brigu o psu",
+  "short_name": "Ben",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#236b55",
+  "lang": "hr",
+  "icons": [
+    {
+      "src": "./20200508_142901.jpg",
+      "type": "image/jpeg"
+    }
+  ]
+}
