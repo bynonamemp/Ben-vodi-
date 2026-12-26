@@ -3,149 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7f3">
-  <title>Ben — pomoć za vašeg psa</title>
-
+  <title>Šapica — vodič za pse</title>
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #f5f7f3;
+      --card: #ffffff;
+      --text: #24332d;
+      --muted: #63716a;
+      --green: #247653;
+      --green-dark: #18583d;
+      --line: #dce5de;
+      --soft: #eaf4ed;
+      --warning: #fff4dc;
+      --warning-border: #e9bb55;
+      --shadow: 0 10px 28px rgba(29, 60, 43, .08);
     }
+
+    body.dark {
+      --bg: #17211c;
+      --card: #222f28;
+      --text: #edf4ef;
+      --muted: #bac8bf;
+      --green: #79c99b;
+      --green-dark: #a4e0bc;
+      --line: #3d4b43;
+      --soft: #293b31;
+      --warning: #443a25;
+      --warning-border: #bc963e;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .18);
+    }
+
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body.ben-light {
-      background: #f4f7f3;
-      color: #17231c;
+    header {
+      padding: 30px 20px 22px;
+      text-align: center;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
     }
 
-    body.ben-dark {
-      background: #141b17;
-      color: #eef5ef;
-    }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
+    header p { margin: 8px 0 0; color: var(--muted); }
 
-    .ben-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    .ben-card {
-      padding: 22px;
-      margin: 16px 0;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 5px 22px #10201012;
-    }
-
-    body.ben-dark .ben-card {
-      background: #202a24;
-      box-shadow: 0 5px 22px #0004;
-    }
-
-    .ben-top,
-    .ben-row,
-    .ben-actions {
+    .topbar {
       display: flex;
-      gap: 12px;
+      justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
     }
 
-    .ben-top {
-      justify-content: space-between;
+    .topbar select, .topbar button { width: auto; margin: 0; }
+
+    main {
+      width: min(1050px, 100%);
+      margin: auto;
+      padding: 12px 18px 50px;
     }
 
-    .ben-row > label {
-      flex: 1 1 180px;
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin: 14px 0 24px;
     }
 
-    .ben-actions {
-      margin-top: 16px;
-    }
-
-    .ben-wrap h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.7rem, 5vw, 2.3rem);
-    }
-
-    .ben-wrap h2 {
-      margin: 0 0 14px;
-      font-size: 1.2rem;
-    }
-
-    .ben-wrap p {
-      line-height: 1.5;
-    }
-
-    .ben-wrap label {
-      display: block;
-      margin: 12px 0;
-      font-weight: 600;
-    }
-
-    .ben-wrap input,
-    .ben-wrap textarea,
-    .ben-wrap select {
-      display: block;
-      width: 100%;
-      margin-top: 6px;
-      padding: 11px 12px;
-      border: 1px solid #aab8ad;
-      border-radius: 10px;
-      font: inherit;
-      background: #fff;
-      color: #17231c;
-    }
-
-    body.ben-dark .ben-wrap input,
-    body.ben-dark .ben-wrap textarea,
-    body.ben-dark .ben-wrap select {
-      background: #17201a;
-      color: #eef5ef;
-      border-color: #64756a;
-    }
-
-    .ben-wrap textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
-
-    .ben-wrap button,
-    .ben-wrap .ben-file {
-      display: inline-block;
+    button, .button-link {
       border: 0;
-      border-radius: 10px;
-      padding: 11px 15px;
-      background: #256b43;
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: var(--green);
       color: #fff;
       font: inherit;
       font-weight: 700;
-      cursor: pointer;
+      text-align: center;
       text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
     }
 
-    .ben-wrap button:hover,
-    .ben-wrap .ben-file:hover {
-      filter: brightness(1.08);
+    button:hover, .button-link:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
     }
 
-    .ben-wrap button:disabled {
-      opacity: 0.6;
-      cursor: wait;
+    .nav button {
+      min-height: 62px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
     }
 
-    .ben-wrap .ben-secondary {
-      background: #52635a;
+    .nav button.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
     }
 
-    .ben-small {
-      min-width: 135px;
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      box-shadow: var(--shadow);
     }
 
-    .ben-photo-preview {
+    .panel.active { display: block; }
+
+    h2 { margin-top: 0; }
+    h3 { margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+    .note {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--text);
+      margin: 14px 0;
+    }
+
+    .warning {
+      padding: 14px 16px;
+      border: 1px solid var(--warning-border);
+      border-radius: 12px;
+      background: var(--warning);
+      margin: 14px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--card);
+    }
+
+    label {
+      display: block;
+      font-weight: 650;
+      margin: 12px 0 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    form button { margin-top: 15px; }
+
+    .result { margin-top: 16px; }
+    .dog-photo {
       display: block;
       max-width: 100%;
       max-height: 300px;
@@ -153,488 +180,388 @@
       border-radius: 12px;
     }
 
-    .ben-result {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      line-height: 1.6;
+    footer {
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
     }
 
-    .ben-note {
-      font-size: 0.92rem;
-      opacity: 0.85;
-    }
-
-    .ben-error {
-      color: #b42318;
-      font-weight: 700;
-    }
-
-    .ben-hidden {
-      display: none !important;
+    @media (max-width: 500px) {
+      .topbar { flex-wrap: wrap; }
+      main { padding-inline: 12px; }
     }
   </style>
 </head>
 
-<body class="ben-light">
-  <div id="app">
-    <main class="ben-wrap">
-      <section class="ben-card">
-        <h1>Ben</h1>
-        <p>Učitavam aplikaciju… Ako se ovaj tekst ne promijeni, provjerite kod ili konzolu preglednika.</p>
-      </section>
-    </main>
-  </div>
+<body>
+  <header>
+    <h1>🐾 Šapica</h1>
+    <p>Mali vodič za sretniji i zdraviji život tvog psa</p>
+    <div class="topbar">
+      <label for="country" style="margin:0">Država za kupnju:</label>
+      <select id="country" aria-label="Odaberi državu">
+        <option value="hr">Hrvatska</option>
+        <option value="de">Njemačka</option>
+        <option value="bg">Bugarska</option>
+        <option value="nl">Nizozemska</option>
+      </select>
+      <button id="themeButton" type="button">🌙 Tamna tema</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <button class="active" data-panel="profile">🐶 Profil psa</button>
+      <button data-panel="breeds">🐕 Pasmine</button>
+      <button data-panel="shops">🦴 Oprema i igračke</button>
+      <button data-panel="vet">📍 Veterinar u blizini</button>
+      <button data-panel="symptoms">🩺 Problemi / simptomi</button>
+    </nav>
+
+    <section id="profile" class="panel active">
+      <h2>Profil psa korisnika</h2>
+      <p class="muted">Unesi osnovne podatke o svom psu. Podaci se spremaju samo u ovom pregledniku.</p>
+
+      <form id="profileForm">
+        <div class="grid">
+          <div>
+            <label for="dogName">Ime psa</label>
+            <input id="dogName" required placeholder="Npr. Luna">
+          </div>
+          <div>
+            <label for="dogBreed">Pasmina ili mješanac</label>
+            <input id="dogBreed" placeholder="Npr. labrador">
+          </div>
+          <div>
+            <label for="dogAge">Dob</label>
+            <input id="dogAge" placeholder="Npr. 3 godine">
+          </div>
+          <div>
+            <label for="dogWeight">Težina (kg)</label>
+            <input id="dogWeight" type="number" min="0" step="0.1" placeholder="Npr. 12">
+          </div>
+          <div>
+            <label for="dogCity">Grad ili mjesto</label>
+            <input id="dogCity" placeholder="Npr. Split">
+          </div>
+          <div>
+            <label for="dogNotes">Napomene</label>
+            <input id="dogNotes" placeholder="Alergije, posebne potrebe...">
+          </div>
+        </div>
+        <button type="submit">Spremi profil</button>
+      </form>
+      <div id="profileResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="breeds" class="panel">
+      <h2>Pasmine pasa</h2>
+      <p>Odaberi pasminu za osnovne informacije i savjete za njegu.</p>
+
+      <label for="breedSelect">Odaberi pasminu</label>
+      <select id="breedSelect">
+        <option value="">— Odaberi —</option>
+      </select>
+      <div id="breedResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <section id="shops" class="panel">
+      <h2>Oprema i igračke za pse</h2>
+      <p class="muted">Odaberi državu na vrhu stranice kako bi se prikazale trgovine za to tržište.</p>
+      <div id="shopList" class="grid"></div>
+      <div class="note">Prije kupnje provjeri cijenu, dostavu, dostupnost i prikladnost proizvoda za veličinu i dob psa.</div>
+    </section>
+
+    <section id="vet" class="panel">
+      <h2>Veterinar u blizini</h2>
+      <p>Omogući lokaciju uređaja pa otvori pretragu veterinara na karti.</p>
+
+      <button id="findVet" type="button">📍 Pronađi veterinare blizu mene</button>
+      <div id="vetResult" class="result" aria-live="polite"></div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+      <h3>Navigacija do odabranog veterinara</h3>
+      <p class="muted">Upiši naziv ili adresu klinike koju si odabrao/la na karti.</p>
+      <label for="vetDestination">Naziv ili adresa veterinara</label>
+      <input id="vetDestination" placeholder="Npr. Veterinarska ambulanta, Ilica 10, Zagreb">
+      <button id="navigateVet" type="button" style="margin-top:12px">Otvori navigaciju</button>
+    </section>
+
+    <section id="symptoms" class="panel">
+      <h2>Problemi / simptomi</h2>
+      <div class="warning">
+        <strong>Važno:</strong> Ovaj obrazac nije veterinar i ne postavlja dijagnozu.
+        Ako pas teško diše, kolabira, ima napadaj, jako krvari ili je možda pojeo otrov,
+        odmah nazovi veterinara ili hitnu veterinarsku ambulantu.
+      </div>
+
+      <form id="symptomForm">
+        <label for="symptomText">Opiši što primjećuješ</label>
+        <textarea id="symptomText" placeholder="Npr. od jutros povraća i ne želi piti..." required></textarea>
+
+        <label for="symptomPhoto">Dodaj fotografiju (nije obavezno)</label>
+        <input id="symptomPhoto" type="file" accept="image/*" capture="environment">
+        <img id="photoPreview" class="dog-photo" alt="Pregled odabrane fotografije" hidden>
+
+        <button type="submit">Pokaži opće upute</button>
+      </form>
+      <div id="symptomResult" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>Šapica — prototip. Informacije nisu zamjena za pregled veterinara.</footer>
 
   <script>
-    (() => {
-      "use strict";
+    const panels = document.querySelectorAll(".panel");
+    const navButtons = document.querySelectorAll(".nav button");
 
-      const API_URL = "https://ben-api.bynoname-mp.workers.dev/analyze";
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        navButtons.forEach(item => item.classList.remove("active"));
+        panels.forEach(panel => panel.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.panel).classList.add("active");
+        if (button.dataset.panel === "shops") renderShops();
+      });
+    });
 
-      const KEYS = {
-        language: "ben_language",
-        theme: "ben_theme",
-        profile: "ben_profile"
-      };
+    // Tamna tema
+    const themeButton = document.getElementById("themeButton");
+    if (localStorage.getItem("shapicaTheme") === "dark") {
+      document.body.classList.add("dark");
+      themeButton.textContent = "☀️ Svijetla tema";
+    }
+    themeButton.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const dark = document.body.classList.contains("dark");
+      localStorage.setItem("shapicaTheme", dark ? "dark" : "light");
+      themeButton.textContent = dark ? "☀️ Svijetla tema" : "🌙 Tamna tema";
+    });
 
-      const text = {
-        hr: {
-          title: "Ben — pomoć za vašeg psa",
-          subtitle: "Opišite što primjećujete ili dodajte fotografiju.",
-          language: "Jezik",
-          theme: "Tema",
-          light: "Svijetla",
-          dark: "Tamna",
-          profile: "Profil psa",
-          name: "Ime psa",
-          breed: "Pasmina",
-          age: "Dob",
-          location: "Grad ili mjesto",
-          description: "Što vas brine?",
-          descriptionPlaceholder: "Opišite simptome, kada su počeli i što ste primijetili…",
-          photo: "Odaberi fotografiju",
-          noPhoto: "Fotografija nije odabrana",
-          analyze: "Pošalji na analizu",
-          analyzing: "Analiziram…",
-          result: "Odgovor",
-          disclaimer: "Ovo je informativna procjena, ne dijagnoza. Ako je pas ozbiljno loše, odmah kontaktirajte veterinara.",
-          vet: "Pronađi veterinara",
-          shop: "Pronađi trgovinu za kućne ljubimce",
-          error: "Nešto nije uspjelo. Provjerite internetsku vezu i pokušajte ponovno.",
-          needInput: "Upišite opis ili odaberite fotografiju.",
-          photoError: "Fotografiju nije moguće učitati.",
-          saved: "Profil se sprema automatski."
-        },
+    // Profil psa
+    const profileForm = document.getElementById("profileForm");
+    const profileResult = document.getElementById("profileResult");
+    const profileFields = ["dogName", "dogBreed", "dogAge", "dogWeight", "dogCity", "dogNotes"];
 
-        en: {
-          title: "Ben — help for your dog",
-          subtitle: "Describe what you’ve noticed or add a photo.",
-          language: "Language",
-          theme: "Theme",
-          light: "Light",
-          dark: "Dark",
-          profile: "Dog profile",
-          name: "Dog’s name",
-          breed: "Breed",
-          age: "Age",
-          location: "City or town",
-          description: "What’s worrying you?",
-          descriptionPlaceholder: "Describe the symptoms, when they started, and what you noticed…",
-          photo: "Choose a photo",
-          noPhoto: "No photo selected",
-          analyze: "Analyze",
-          analyzing: "Analyzing…",
-          result: "Response",
-          disclaimer: "This is informational guidance, not a diagnosis. If your dog is seriously unwell, contact a veterinarian immediately.",
-          vet: "Find a veterinarian",
-          shop: "Find a pet store",
-          error: "Something went wrong. Check your internet connection and try again.",
-          needInput: "Enter a description or choose a photo.",
-          photoError: "The photo could not be loaded.",
-          saved: "Your profile is saved automatically."
-        },
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("shapicaDogProfile") || "{}");
+        profileFields.forEach(id => {
+          if (saved[id]) document.getElementById(id).value = saved[id];
+        });
+      } catch (_) {}
+    }
 
-        de: {
-          title: "Ben — Hilfe für Ihren Hund",
-          subtitle: "Beschreiben Sie Ihre Beobachtungen oder fügen Sie ein Foto hinzu.",
-          language: "Sprache",
-          theme: "Design",
-          light: "Hell",
-          dark: "Dunkel",
-          profile: "Hundeprofil",
-          name: "Name des Hundes",
-          breed: "Rasse",
-          age: "Alter",
-          location: "Stadt oder Ort",
-          description: "Was macht Ihnen Sorgen?",
-          descriptionPlaceholder: "Beschreiben Sie die Symptome, ihren Beginn und Ihre Beobachtungen …",
-          photo: "Foto auswählen",
-          noPhoto: "Kein Foto ausgewählt",
-          analyze: "Analyse starten",
-          analyzing: "Analyse läuft …",
-          result: "Antwort",
-          disclaimer: "Dies ist eine unverbindliche Einschätzung, keine Diagnose. Wenn es Ihrem Hund ernsthaft schlecht geht, wenden Sie sich sofort an einen Tierarzt.",
-          vet: "Tierarzt finden",
-          shop: "Tierhandlung finden",
-          error: "Etwas ist schiefgelaufen. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.",
-          needInput: "Geben Sie eine Beschreibung ein oder wählen Sie ein Foto aus.",
-          photoError: "Das Foto konnte nicht geladen werden.",
-          saved: "Ihr Profil wird automatisch gespeichert."
-        }
-      };
+    loadProfile();
 
-      const app = document.getElementById("app");
+    profileForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = {};
+      profileFields.forEach(id => data[id] = document.getElementById(id).value.trim());
+      localStorage.setItem("shapicaDogProfile", JSON.stringify(data));
+      profileResult.innerHTML = '<div class="note">Profil je spremljen na ovom uređaju. 🐾</div>';
+    });
 
-      function readStorage(key, fallback) {
-        try {
-          const value = localStorage.getItem(key);
-          return value === null ? fallback : value;
-        } catch {
-          return fallback;
-        }
+    // Osnovne informacije o pasminama
+    const breeds = {
+      "Labrador retriver": {
+        about: "Prijateljski, aktivan i često vrlo društven pas. Potrebe pojedinog psa ovise o dobi i zdravlju.",
+        care: "Svakodnevne šetnje, igra i trening; redovito četkanje; održavaj zdravu tjelesnu težinu. Prati upute veterinara za prehranu i preventivne preglede."
+      },
+      "Njemački ovčar": {
+        about: "Inteligentan, snažan i radni pas kojem obično trebaju aktivnost i zadaci.",
+        care: "Kombiniraj šetnje s mentalnim aktivnostima i treningom. Četkaj redovito, a prehranu i opterećenje prilagodi dobi i zdravstvenom stanju."
+      },
+      "Francuski buldog": {
+        about: "Mala, mišićava pasmina kratke njuške. Neki psi mogu biti osjetljivi na vrućinu i napor.",
+        care: "Izbjegavaj naporne aktivnosti po vrućini, održavaj psa na zdravoj težini i prati disanje. Za poteškoće s disanjem kontaktiraj veterinara."
+      },
+      "Pudla": {
+        about: "Vrlo inteligentna pasmina koja dolazi u više veličina.",
+        care: "Potrebna je redovita njega dlake i mentalna stimulacija. Šetnje i igra neka odgovaraju veličini, dobi i kondiciji psa."
+      },
+      "Zlatni retriver": {
+        about: "Društven i aktivan pas koji obično voli igru i rad s ljudima.",
+        care: "Planiraj redovitu aktivnost, četkanje i trening. Pazi na težinu i dogovori preventivne preglede s veterinarom."
+      },
+      "Bigl": {
+        about: "Mirisni gonič, često znatiželjan i sklon praćenju mirisa.",
+        care: "Šetaj na sigurnom povodcu ili ograđenom prostoru; koristi igre njuha. Pazi na težinu i redovito provjeravaj uši."
+      },
+      "Čivava": {
+        about: "Vrlo mali pas s velikom osobnošću; potrebe se razlikuju od psa do psa.",
+        care: "Pažljivo rukuj zbog male veličine, osiguraj sigurne šetnje i primjerenu zaštitu od hladnoće. Njegu zubi dogovori s veterinarom."
+      },
+      "Mješanac": {
+        about: "Mješanci se međusobno jako razlikuju po građi, ponašanju i potrebama.",
+        care: "Njegu prilagodi konkretnom psu: dobi, veličini, dlaci, aktivnosti i zdravstvenom stanju. Veterinar može pomoći s individualnim planom."
+      }
+    };
+
+    const breedSelect = document.getElementById("breedSelect");
+    Object.keys(breeds).forEach(name => {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      breedSelect.appendChild(option);
+    });
+
+    breedSelect.addEventListener("change", () => {
+      const breed = breeds[breedSelect.value];
+      const box = document.getElementById("breedResult");
+      if (!breed) { box.innerHTML = ""; return; }
+      box.innerHTML = `
+        <div class="tile">
+          <h3>${breedSelect.value}</h3>
+          <p><strong>O pasmini:</strong> ${breed.about}</p>
+          <p><strong>Osnovna njega:</strong> ${breed.care}</p>
+          <p class="muted">Ovo su opće informacije, ne individualni zdravstveni savjet.</p>
+        </div>`;
+    });
+
+    // Trgovine po državi
+    const shops = {
+      hr: [
+        { name: "Pet centar", url: "https://www.pet-centar.hr/", text: "Hrana, oprema i proizvodi za pse." },
+        { name: "Pet Home Shop", url: "https://www.pethomeshop.hr/", text: "Hrvatska internetska trgovina za kućne ljubimce." }
+      ],
+      de: [
+        { name: "zooplus Njemačka", url: "https://www.zooplus.de/", text: "Internetska trgovina za hranu i opremu za kućne ljubimce." },
+        { name: "Fressnapf", url: "https://www.fressnapf.de/", text: "Ponuda hrane i opreme za kućne ljubimce." }
+      ],
+      bg: [
+        { name: "zooplus Bugarska", url: "https://www.zooplus.bg/", text: "Provjeri ponudu i dostavu za Bugarsku." },
+        { name: "Pretraga trgovina u Bugarskoj", url: "https://www.google.com/search?q=dog+shop+online+Bulgaria", text: "Otvori pretragu lokalnih trgovina." }
+      ],
+      nl: [
+        { name: "zooplus Nizozemska", url: "https://www.zooplus.nl/", text: "Internetska trgovina za kućne ljubimce." },
+        { name: "Smart for Pets", url: "https://smartforpets.nl/", text: "Nizozemska internetska trgovina s opremom za pse." }
+      ]
+    };
+
+    function renderShops() {
+      const country = document.getElementById("country").value;
+      const list = document.getElementById("shopList");
+      list.innerHTML = "";
+      shops[country].forEach(shop => {
+        const card = document.createElement("article");
+        card.className = "tile";
+        card.innerHTML = `
+          <h3>${shop.name}</h3>
+          <p>${shop.text}</p>
+          <a class="button-link" href="${shop.url}" target="_blank" rel="noopener noreferrer">Otvori trgovinu</a>`;
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("country").addEventListener("change", renderShops);
+    renderShops();
+
+    // Veterinar u blizini i navigacija
+    let currentLocation = null;
+
+    document.getElementById("findVet").addEventListener("click", () => {
+      const result = document.getElementById("vetResult");
+      if (!navigator.geolocation) {
+        result.textContent = "Ovaj preglednik ne podržava lokaciju. Upiši grad ili adresu u Google Maps.";
+        return;
       }
 
-      function readProfile() {
-        try {
-          return JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
-        } catch {
-          return {};
-        }
-      }
+      result.textContent = "Tražim lokaciju… Ako preglednik pita, dopusti pristup lokaciji.";
 
-      let language = readStorage(KEYS.language, "hr");
-      if (!text[language]) language = "hr";
-
-      let theme = readStorage(KEYS.theme, "light");
-      if (theme !== "dark") theme = "light";
-
-      let profile = readProfile();
-      let imageDataUrl = "";
-      let imageName = "";
-
-      function saveProfile() {
-        const name = document.getElementById("ben-name");
-        const breed = document.getElementById("ben-breed");
-        const age = document.getElementById("ben-age");
-        const location = document.getElementById("ben-location");
-
-        if (!name || !breed || !age || !location) return;
-
-        profile = {
-          name: name.value.trim(),
-          breed: breed.value.trim(),
-          age: age.value.trim(),
-          location: location.value.trim()
+      navigator.geolocation.getCurrentPosition(position => {
+        currentLocation = {
+          lat: position.coords.latitude,
+          lon: position.coords.longitude
         };
 
-        try {
-          localStorage.setItem(KEYS.profile, JSON.stringify(profile));
-        } catch {
-          // Aplikacija i dalje radi ako je localStorage nedostupan.
-        }
+        const query = encodeURIComponent(
+          `veterinarian near ${currentLocation.lat},${currentLocation.lon}`
+        );
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${query}`;
+
+        result.innerHTML = `
+          <div class="note">
+            Lokacija je pronađena.
+            <p><a class="button-link" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
+              Prikaži veterinare na karti
+            </a></p>
+            Odaberi kliniku na karti, zatim upiši njezin naziv ili adresu u polje za navigaciju.
+          </div>`;
+      }, () => {
+        result.textContent = "Nije moguće dohvatiti lokaciju. Provjeri dopuštenja preglednika ili upiši grad/adresu na karti.";
+      }, { enableHighAccuracy: true, timeout: 12000 });
+    });
+
+    document.getElementById("navigateVet").addEventListener("click", () => {
+      const destination = document.getElementById("vetDestination").value.trim();
+      if (!destination) {
+        alert("Upiši naziv ili adresu veterinara.");
+        return;
       }
 
-      function render() {
-        const t = text[language];
+      const params = new URLSearchParams({ api: "1", destination });
 
-        document.documentElement.lang = language;
-        document.title = t.title;
-        document.body.classList.toggle("ben-dark", theme === "dark");
-        document.body.classList.toggle("ben-light", theme !== "dark");
-
-        app.innerHTML = `
-          <main class="ben-wrap">
-            <header class="ben-top">
-              <div>
-                <h1>${t.title}</h1>
-                <p>${t.subtitle}</p>
-              </div>
-
-              <div class="ben-row">
-                <label class="ben-small">
-                  ${t.language}
-                  <select id="ben-language">
-                    <option value="hr">Hrvatski</option>
-                    <option value="en">English</option>
-                    <option value="de">Deutsch</option>
-                  </select>
-                </label>
-
-                <label class="ben-small">
-                  ${t.theme}
-                  <select id="ben-theme">
-                    <option value="light">${t.light}</option>
-                    <option value="dark">${t.dark}</option>
-                  </select>
-                </label>
-              </div>
-            </header>
-
-            <section class="ben-card">
-              <h2>${t.profile}</h2>
-
-              <div class="ben-row">
-                <label>
-                  ${t.name}
-                  <input id="ben-name" autocomplete="off">
-                </label>
-
-                <label>
-                  ${t.breed}
-                  <input id="ben-breed" autocomplete="off">
-                </label>
-              </div>
-
-              <div class="ben-row">
-                <label>
-                  ${t.age}
-                  <input id="ben-age" autocomplete="off">
-                </label>
-
-                <label>
-                  ${t.location}
-                  <input id="ben-location" autocomplete="off">
-                </label>
-              </div>
-
-              <p class="ben-note">${t.saved}</p>
-            </section>
-
-            <form id="ben-form" class="ben-card">
-              <label for="ben-description">${t.description}</label>
-              <textarea
-                id="ben-description"
-                placeholder="${t.descriptionPlaceholder}"
-              ></textarea>
-
-              <label class="ben-file" for="ben-image">${t.photo}</label>
-              <input
-                class="ben-hidden"
-                id="ben-image"
-                type="file"
-                accept="image/*"
-              >
-
-              <span id="ben-filename" class="ben-note">${t.noPhoto}</span>
-              <img
-                id="ben-preview"
-                class="ben-photo-preview ben-hidden"
-                alt="Fotografija psa"
-              >
-
-              <div class="ben-actions">
-                <button id="ben-submit" type="submit">${t.analyze}</button>
-              </div>
-
-              <p class="ben-note">${t.disclaimer}</p>
-            </form>
-
-            <section
-              id="ben-result-card"
-              class="ben-card ben-hidden"
-              aria-live="polite"
-            >
-              <h2>${t.result}</h2>
-              <div id="ben-result" class="ben-result"></div>
-
-              <div class="ben-actions">
-                <button id="ben-vet" type="button" class="ben-secondary">
-                  ${t.vet}
-                </button>
-
-                <button id="ben-shop" type="button" class="ben-secondary">
-                  ${t.shop}
-                </button>
-              </div>
-            </section>
-          </main>
-        `;
-
-        document.getElementById("ben-language").value = language;
-        document.getElementById("ben-theme").value = theme;
-        document.getElementById("ben-name").value = profile.name || "";
-        document.getElementById("ben-breed").value = profile.breed || "";
-        document.getElementById("ben-age").value = profile.age || "";
-        document.getElementById("ben-location").value = profile.location || "";
-
-        if (imageName) {
-          document.getElementById("ben-filename").textContent = imageName;
-        }
-
-        document.getElementById("ben-language").addEventListener("change", event => {
-          language = event.target.value;
-
-          try {
-            localStorage.setItem(KEYS.language, language);
-          } catch {
-            // Nastavi bez spremanja postavke.
-          }
-
-          render();
-        });
-
-        document.getElementById("ben-theme").addEventListener("change", event => {
-          theme = event.target.value;
-
-          try {
-            localStorage.setItem(KEYS.theme, theme);
-          } catch {
-            // Nastavi bez spremanja postavke.
-          }
-
-          render();
-        });
-
-        ["ben-name", "ben-breed", "ben-age", "ben-location"].forEach(id => {
-          document.getElementById(id).addEventListener("input", saveProfile);
-        });
-
-        document.getElementById("ben-image").addEventListener("change", handleImage);
-        document.getElementById("ben-form").addEventListener("submit", analyze);
-
-        document.getElementById("ben-vet").addEventListener("click", () => {
-          openSearch("veterinarian");
-        });
-
-        document.getElementById("ben-shop").addEventListener("click", () => {
-          openSearch("pet store");
-        });
+      if (currentLocation) {
+        params.set("origin", `${currentLocation.lat},${currentLocation.lon}`);
       }
+      params.set("travelmode", "driving");
 
-      function handleImage(event) {
-        const file = event.target.files && event.target.files[0];
-        const filename = document.getElementById("ben-filename");
-        const preview = document.getElementById("ben-preview");
+      window.open(
+        `https://www.google.com/maps/dir/?${params.toString()}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    });
 
-        imageDataUrl = "";
-        imageName = "";
+    // Fotografija: samo pregled u ovoj verziji — nema AI analize slike.
+    const photoInput = document.getElementById("symptomPhoto");
+    const photoPreview = document.getElementById("photoPreview");
 
-        if (!file) {
-          filename.textContent = text[language].noPhoto;
-          preview.removeAttribute("src");
-          preview.classList.add("ben-hidden");
-          return;
-        }
-
-        imageName = file.name;
-        filename.textContent = file.name;
-
-        const reader = new FileReader();
-
-        reader.onload = () => {
-          imageDataUrl = typeof reader.result === "string" ? reader.result : "";
-
-          if (imageDataUrl) {
-            preview.src = imageDataUrl;
-            preview.classList.remove("ben-hidden");
-          }
-        };
-
-        reader.onerror = () => {
-          imageDataUrl = "";
-          filename.textContent = text[language].photoError;
-          preview.classList.add("ben-hidden");
-        };
-
-        reader.readAsDataURL(file);
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) {
+        photoPreview.hidden = true;
+        photoPreview.removeAttribute("src");
+        return;
       }
+      photoPreview.src = URL.createObjectURL(file);
+      photoPreview.hidden = false;
+    });
 
-      async function analyze(event) {
-        event.preventDefault();
+    // Jednostavna upozorenja po ključnim riječima; ovo nije dijagnostika.
+    document.getElementById("symptomForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const text = document.getElementById("symptomText").value.toLowerCase();
+      const result = document.getElementById("symptomResult");
 
-        const t = text[language];
-        const description = document.getElementById("ben-description").value.trim();
-        const resultCard = document.getElementById("ben-result-card");
-        const result = document.getElementById("ben-result");
-        const button = document.getElementById("ben-submit");
+      const urgentWords = [
+        "teško diše", "ne može disati", "kolab", "onesvijest",
+        "napadaj", "grč", "jako krvari", "pojeo otrov", "otrov",
+        "udario auto", "ne može ustati", "plave desni"
+      ];
 
-        saveProfile();
+      const shouldUrgent = urgentWords.some(word => text.includes(word));
 
-        if (!description && !imageDataUrl) {
-          resultCard.classList.remove("ben-hidden");
-          result.classList.add("ben-error");
-          result.textContent = t.needInput;
-          return;
-        }
-
-        resultCard.classList.remove("ben-hidden");
-        result.classList.remove("ben-error");
-        result.textContent = t.analyzing;
-        button.disabled = true;
-        button.textContent = t.analyzing;
-
-        try {
-          const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              language,
-              description,
-              profile,
-              imageDataUrl
-            })
-          });
-
-          const raw = await response.text();
-          let data;
-
-          try {
-            data = JSON.parse(raw);
-          } catch {
-            data = raw;
-          }
-
-          if (!response.ok) {
-            throw new Error(
-              typeof data === "string" ? data : JSON.stringify(data)
-            );
-          }
-
-          result.textContent = formatResponse(data);
-        } catch (error) {
-          result.classList.add("ben-error");
-          result.textContent =
-            `${t.error}\n${error && error.message ? error.message : ""}`;
-        } finally {
-          button.disabled = false;
-          button.textContent = t.analyze;
-        }
+      if (shouldUrgent) {
+        result.innerHTML = `
+          <div class="warning">
+            <strong>Potraži hitnu pomoć veterinara odmah.</strong>
+            Opis sadrži znak koji može zahtijevati brzu procjenu.
+            Nazovi veterinarsku ambulantu prije dolaska ako možeš.
+          </div>`;
+      } else {
+        result.innerHTML = `
+          <div class="note">
+            Ovaj prototip ne može prepoznati uzrok simptoma.
+            Zabilježi kada je problem počeo, koliko se često javlja i sve promjene
+            u jelu, piću ili ponašanju; kontaktiraj veterinara radi savjeta.
+            Ako se stanje pogorša ili se pojavi otežano disanje, kolaps, napadaj,
+            jako krvarenje ili sumnja na otrov, traži hitnu pomoć.
+          </div>`;
       }
-
-      function formatResponse(data) {
-        if (typeof data === "string") return data;
-        if (data === null || data === undefined) return "";
-
-        if (typeof data === "object") {
-          for (const key of [
-            "analysis",
-            "result",
-            "message",
-            "answer",
-            "advice",
-            "text"
-          ]) {
-            if (typeof data[key] === "string") return data[key];
-          }
-
-          return JSON.stringify(data, null, 2);
-        }
-
-        return String(data);
-      }
-
-      function openSearch(kind) {
-        const place = document.getElementById("ben-location").value.trim();
-        const query = `${kind} ${place}`.trim();
-        const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-
-      render();
-    })();
+    });
   </script>
 </body>
 </html>
