@@ -140,7 +140,6 @@
 
 <script>
   document.querySelectorAll("nav button").forEach(button => {
-    <button aria-selected="false" data-tab="veterinar">Veterinar u blizini</button>
     button.addEventListener("click", () => {
       document.querySelectorAll("nav button").forEach(b =>
         b.setAttribute("aria-selected", String(b === button)));
