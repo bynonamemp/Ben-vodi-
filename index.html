@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moj pas</title>
+  <title>BEN</title>
 
   <style>
     :root {
@@ -75,6 +75,11 @@
     button:hover, button:focus-visible,
     .button-link:hover, .button-link:focus-visible {
       background: var(--blue-pale);
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
     nav button.active, .primary {
@@ -168,6 +173,7 @@
     .assistant-answer {
       min-height: 2em;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
     footer {
@@ -189,7 +195,7 @@
   <header>
     <div class="header-row">
       <div>
-        <h1 data-i18n="title">🐾 Moj pas</h1>
+        <h1 data-i18n="title">🐾 BEN</h1>
         <p data-i18n="subtitle">Informacije i korisni alati za tvog psa.</p>
       </div>
 
@@ -362,7 +368,7 @@
   <script>
     const translations = {
       hr: {
-        title: "🐾 Moj pas",
+        title: "🐾 BEN",
         subtitle: "Informacije i korisni alati za tvog psa.",
         languageLabel: "Jezik",
         navProfile: "Profil psa",
@@ -417,17 +423,20 @@
         aiTitle: "AI pomoćnik",
         aiIntro: "Opiši simptome. Pomoćnik može navesti moguće uzroke i procjenu hitnosti, ali ne može potvrditi dijagnozu. Uvijek preporučuje kontakt s veterinarom.",
         askAi: "Pitaj pomoćnika",
-        aiWorking: "Procjenjujem opisane simptome…",
+        aiWorking: "Šaljem upit AI pomoćniku…",
         aiNoNotes: "Najprije upiši bilješke o tome što primjećuješ.",
         aiAssessmentPrefix: "Mogući uzroci (ovo nije potvrđena dijagnoza):\n",
         aiVetRecommendation: "Obavezno se obrati veterinaru radi procjene psa. Ako su simptomi jaki, naglo se pogoršavaju ili te stanje psa ozbiljno zabrinjava, kontaktiraj veterinarsku ambulantu odmah.",
-        aiFallback: "AI usluga nije povezana, pa ne mogu procijeniti moguće uzroke simptoma. Za stvarnu procjenu potrebno je povezati siguran poslužiteljski API. Obavezno se obrati veterinaru radi procjene psa.",
+        aiTimeout: "Zahtjev je istekao jer AI usluga nije odgovorila na vrijeme.",
+        aiNetworkError: "Nije moguće povezati se s AI uslugom. Mogući su problem s mrežom ili CORS postavkama.",
+        aiHttpError: "AI usluga je vratila HTTP pogrešku",
+        aiInvalidResponse: "AI usluga je odgovorila, ali odgovor nije valjani JSON ili ne sadrži polje reply/answer.",
         aiError: "AI usluga trenutačno nije dostupna.",
         symptomsNote: "Pomoćnik može navesti samo moguće uzroke; ne može potvrditi dijagnozu niti zamijeniti pregled. Obrati se veterinaru radi procjene psa.",
         footer: "Ova stranica služi kao opći vodič."
       },
       de: {
-        title: "🐾 Mein Hund",
+        title: "🐾 BEN",
         subtitle: "Informationen und nützliche Werkzeuge für deinen Hund.",
         languageLabel: "Sprache",
         navProfile: "Hundeprofil",
@@ -482,17 +491,20 @@
         aiTitle: "KI-Assistent",
         aiIntro: "Beschreibe die Symptome. Der Assistent kann mögliche Ursachen und die Dringlichkeit einschätzen, aber keine Diagnose bestätigen. Er empfiehlt immer, einen Tierarzt zu kontaktieren.",
         askAi: "Assistent fragen",
-        aiWorking: "Beschriebene Symptome werden eingeschätzt…",
+        aiWorking: "Anfrage wird an den KI-Assistenten gesendet…",
         aiNoNotes: "Gib zuerst Notizen zu deinen Beobachtungen ein.",
         aiAssessmentPrefix: "Mögliche Ursachen (keine bestätigte Diagnose):\n",
         aiVetRecommendation: "Wende dich unbedingt an einen Tierarzt, damit dein Hund untersucht werden kann. Bei starken oder plötzlich schlimmer werdenden Symptomen oder wenn du sehr besorgt bist, kontaktiere sofort eine Tierarztpraxis.",
-        aiFallback: "Der KI-Dienst ist nicht verbunden, daher kann ich mögliche Ursachen nicht einschätzen. Für eine echte Einschätzung muss eine sichere Server-API verbunden werden. Wende dich unbedingt an einen Tierarzt, damit dein Hund untersucht werden kann.",
+        aiTimeout: "Die Anfrage wurde abgebrochen, weil der KI-Dienst nicht rechtzeitig geantwortet hat.",
+        aiNetworkError: "Verbindung zum KI-Dienst nicht möglich. Möglicherweise liegt ein Netzwerk- oder CORS-Problem vor.",
+        aiHttpError: "Der KI-Dienst hat einen HTTP-Fehler zurückgegeben",
+        aiInvalidResponse: "Der KI-Dienst hat geantwortet, aber die Antwort ist kein gültiges JSON oder enthält kein Feld reply/answer.",
         aiError: "Der KI-Dienst ist derzeit nicht verfügbar.",
         symptomsNote: "Der Assistent kann nur mögliche Ursachen nennen; er kann keine Diagnose bestätigen und ersetzt keine Untersuchung. Lass deinen Hund von einem Tierarzt beurteilen.",
         footer: "Diese Seite dient als allgemeiner Leitfaden."
       },
       en: {
-        title: "🐾 My Dog",
+        title: "🐾 BEN",
         subtitle: "Information and useful tools for your dog.",
         languageLabel: "Language",
         navProfile: "Dog profile",
@@ -547,11 +559,14 @@
         aiTitle: "AI assistant",
         aiIntro: "Describe the symptoms. The assistant can suggest possible causes and assess urgency, but cannot confirm a diagnosis. It always recommends contacting a veterinarian.",
         askAi: "Ask assistant",
-        aiWorking: "Assessing the symptoms you described…",
+        aiWorking: "Sending request to the AI assistant…",
         aiNoNotes: "Enter notes about what you have observed first.",
         aiAssessmentPrefix: "Possible causes (not a confirmed diagnosis):\n",
         aiVetRecommendation: "Be sure to contact a veterinarian to have your dog assessed. If symptoms are severe, suddenly worsening, or you are very concerned, contact a veterinary clinic immediately.",
-        aiFallback: "The AI service is not connected, so I cannot assess possible causes. A secure server API must be connected for an actual assessment. Be sure to contact a veterinarian to have your dog assessed.",
+        aiTimeout: "The request timed out because the AI service did not respond in time.",
+        aiNetworkError: "Could not connect to the AI service. There may be a network or CORS issue.",
+        aiHttpError: "The AI service returned an HTTP error",
+        aiInvalidResponse: "The AI service responded, but the response is not valid JSON or does not contain a reply/answer field.",
         aiError: "The AI service is currently unavailable.",
         symptomsNote: "The assistant can only suggest possible causes; it cannot confirm a diagnosis or replace an examination. Have a veterinarian assess your dog.",
         footer: "This page is a general guide."
@@ -749,10 +764,11 @@
       );
     });
 
-    // AI API: koristi sigurni poslužiteljski endpoint; API ključ nije u HTML-u.
+    // AI endpoint. API ključ se ne nalazi u ovom HTML-u.
     const AI_ENDPOINT = "https://ben-api.bynoname-mp.workers.dev";
+    const askAiButton = document.getElementById("askAiButton");
 
-    document.getElementById("askAiButton").addEventListener("click", async () => {
+    askAiButton.addEventListener("click", async () => {
       const notes = document.getElementById("symptomNotes").value.trim();
       const answer = document.getElementById("aiAnswer");
       const status = document.getElementById("aiStatus");
@@ -766,12 +782,10 @@
 
       status.textContent = t.aiWorking;
       answer.textContent = "";
+      askAiButton.disabled = true;
 
-      if (!AI_ENDPOINT) {
-        status.textContent = "";
-        answer.textContent = t.aiFallback;
-        return;
-      }
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
 
       try {
         const response = await fetch(AI_ENDPOINT, {
@@ -781,31 +795,62 @@
             language: currentLanguage,
             notes,
             dogProfile: Object.fromEntries(
-              profileFields.map((id) => [id, document.getElementById(id).value.trim()])
+              profileFields.map((id) => [
+                id,
+                document.getElementById(id).value.trim()
+              ])
             ),
             assistantInstructions:
               "Give possible causes and a cautious urgency assessment based only on the supplied observations. Do not claim or present a definitive diagnosis. Do not prescribe medication or treatment. Always recommend contacting a veterinarian for an assessment. If the reported signs may be urgent, clearly advise contacting a veterinary clinic immediately."
-          })
+          }),
+          signal: controller.signal
         });
 
-        if (!response.ok) throw new Error("AI endpoint error");
+        const responseText = await response.text();
 
-        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        let data;
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error("Invalid AI response");
+        }
+
         const reply = data.reply || data.answer;
 
-        if (!reply) {
-          throw new Error("Empty AI response");
+        if (typeof reply !== "string" || !reply.trim()) {
+          throw new Error("Invalid AI response");
         }
 
         answer.textContent =
           t.aiAssessmentPrefix +
-          reply +
+          reply.trim() +
           "\n\n" +
           t.aiVetRecommendation;
         status.textContent = "";
-      } catch {
+      } catch (error) {
+        let message;
+
+        if (error.name === "AbortError") {
+          message = t.aiTimeout;
+        } else if (error.message === "Invalid AI response") {
+          message = t.aiInvalidResponse;
+        } else if (error.message.startsWith("HTTP ")) {
+          message = `${t.aiHttpError}: ${error.message.slice(5)}.`;
+        } else if (error instanceof TypeError) {
+          message = t.aiNetworkError;
+        } else {
+          message = t.aiError;
+        }
+
+        answer.textContent = message + "\n\n" + t.aiVetRecommendation;
         status.textContent = "";
-        answer.textContent = t.aiError + "\n\n" + t.aiVetRecommendation;
+      } finally {
+        clearTimeout(timeoutId);
+        askAiButton.disabled = false;
       }
     });
 
