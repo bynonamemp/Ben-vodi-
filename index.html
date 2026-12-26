@@ -1,855 +1,229 @@
-<!doctype html>
-<html lang="hr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e8">
-  <meta name="description" content="Ben — vodič za brigu o psu.">
-  <title>Ben — vodič za brigu o psu</title>
-
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./ben.svg" type="image/svg+xml">
-
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #20342c;
-      --muted: #607168;
-      --paper: #f5f1e8;
-      --card: #fffdf8;
-      --green: #286347;
-      --green-dark: #1d4c35;
-      --line: #d9e0d8;
-      --red: #9b2c24;
-      --red-bg: #fff0ed;
-      --input-bg: #fff;
-      --result-bg: #f8faf6;
-      --shadow: 0 12px 36px rgba(32, 52, 44, .08);
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --ink: #e8efe9;
-      --muted: #b1c0b5;
-      --paper: #17211c;
-      --card: #202d26;
-      --green: #76bd91;
-      --green-dark: #91d2a8;
-      --line: #3b4c42;
-      --red: #ffb4a9;
-      --red-bg: #3a2422;
-      --input-bg: #18221c;
-      --result-bg: #1a261f;
-      --shadow: 0 12px 36px rgba(0, 0, 0, .2);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    [hidden] { display: none !important; }
-
-    main {
-      width: min(760px, calc(100% - 28px));
-      margin: 28px auto 60px;
-    }
-
-    header, section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      padding: 22px;
-      margin-bottom: 16px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .logo {
-      width: 62px;
-      height: 62px;
-      flex: 0 0 62px;
-    }
-
-    h1, h2, p { margin-top: 0; }
-    h1 { margin-bottom: 2px; font-size: clamp(1.8rem, 6vw, 2.5rem); }
-    h2 { margin-bottom: 12px; font-size: 1.18rem; }
-    .subtitle, .help, .fine { color: var(--muted); }
-    .subtitle { margin-bottom: 0; }
-
-    label {
-      display: block;
-      font-weight: 650;
-      margin-bottom: 6px;
-    }
-
-    input, select, textarea, button { font: inherit; }
-
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 11px 12px;
-      color: var(--ink);
-      background: var(--input-bg);
-    }
-
-    textarea {
-      min-height: 135px;
-      resize: vertical;
-    }
-
-    input:focus, select:focus, textarea:focus, button:focus-visible {
-      outline: 3px solid #9dccad;
-      outline-offset: 2px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .field { margin-bottom: 14px; }
-    .help { font-size: .91rem; margin: 5px 0 0; }
-
-    .welcome {
-      padding: clamp(22px, 6vw, 38px);
-    }
-
-    .welcome h2 {
-      font-size: clamp(1.4rem, 5vw, 1.8rem);
-    }
-
-    .welcome-copy {
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-
-    .welcome-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .urgent-list {
-      display: grid;
-      gap: 9px;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    .check-row input {
-      width: 19px;
-      height: 19px;
-      margin: 2px 0 0;
-      flex: 0 0 auto;
-      accent-color: var(--green);
-    }
-
-    .urgent-box {
-      display: none;
-      border: 2px solid #d66b5d;
-      border-radius: 14px;
-      background: var(--red-bg);
-      color: var(--red);
-      padding: 15px;
-      margin: 14px 0;
-      font-weight: 650;
-    }
-
-    .urgent-box.visible { display: block; }
-
-    .file-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    input[type="file"] { max-width: 100%; }
-
-    #preview {
-      display: none;
-      width: min(220px, 100%);
-      max-height: 190px;
-      object-fit: contain;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--input-bg);
-    }
-
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 18px;
-      color: #fff;
-      background: #286347;
-      font-weight: 750;
-      cursor: pointer;
-    }
-
-    :root[data-theme="dark"] button {
-      color: #142019;
-      background: #91d2a8;
-    }
-
-    button:hover { background: #1d4c35; }
-
-    :root[data-theme="dark"] button:hover {
-      background: #b0e5bf;
-    }
-
-    button:disabled { opacity: .6; cursor: wait; }
-
-    .secondary {
-      color: var(--green-dark);
-      background: var(--result-bg);
-      padding: 8px 12px;
-      border: 1px solid var(--line);
-    }
-
-    .secondary:hover {
-      color: var(--ink);
-      background: var(--line);
-    }
-
-    .consent {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-weight: 500;
-      margin: 16px 0;
-    }
-
-    .consent input {
-      width: 19px;
-      height: 19px;
-      flex: 0 0 auto;
-      margin-top: 3px;
-      accent-color: var(--green);
-    }
-
-    #status, #result {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    #status { margin: 14px 0 0; }
-
-    #result {
-      display: none;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--result-bg);
-      padding: 16px;
-    }
-
-    #result.visible { display: block; }
-    .fine { font-size: .88rem; margin: 14px 0 0; }
-
-    @media (max-width: 560px) {
-      main { margin-top: 14px; }
-      header, section { padding: 17px; border-radius: 16px; }
-      .grid, .welcome-controls { grid-template-columns: 1fr; gap: 0; }
-      .welcome-controls { gap: 12px; }
-      .logo { width: 52px; height: 52px; flex-basis: 52px; }
-    }
-  </style>
-</head>
-
-<body>
-<main>
-  <header>
-    <img class="logo" src="./ben.svg" alt="">
-    <div>
-      <h1>Ben</h1>
-      <p class="subtitle" data-t="subtitle"></p>
-    </div>
-  </header>
-
-  <section id="welcome" class="welcome">
-    <h2 data-t="welcomeTitle"></h2>
-    <p class="welcome-copy" data-t="welcomeText"></p>
-
-    <div class="welcome-controls">
-      <div>
-        <label for="language" data-t="languageLabel"></label>
-        <select id="language">
-          <option value="hr">Hrvatski</option>
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-        </select>
-      </div>
-
-      <div>
-        <label for="theme" data-t="themeLabel"></label>
-        <select id="theme">
-          <option value="light" data-t="lightTheme"></option>
-          <option value="dark" data-t="darkTheme"></option>
-        </select>
-      </div>
-    </div>
-
-    <button id="start" type="button" data-t="startButton"></button>
-  </section>
-
-  <div id="appContent" hidden>
-    <section>
-      <h2 data-t="profileTitle"></h2>
-      <p class="help" data-t="profileHelp"></p>
-
-      <div class="grid">
-        <div class="field">
-          <label for="dogName" data-t="dogName"></label>
-          <input id="dogName" type="text" maxlength="60" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="breed" data-t="breed"></label>
-          <input id="breed" type="text" maxlength="80" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="age" data-t="age"></label>
-          <input id="age" type="text" maxlength="40" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="weight" data-t="weight"></label>
-          <input id="weight" type="text" maxlength="40" autocomplete="off">
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 data-t="urgentTitle"></h2>
-      <p class="help" data-t="urgentHelp"></p>
-      <div id="urgentList" class="urgent-list"></div>
-      <div id="urgentBox" class="urgent-box" role="alert"></div>
-    </section>
-
-    <section>
-      <h2 data-t="descriptionTitle"></h2>
-      <div class="field">
-        <label for="description" data-t="descriptionLabel"></label>
-        <textarea id="description" maxlength="4000"></textarea>
-        <p class="help" data-t="descriptionHelp"></p>
-      </div>
-
-      <div class="field">
-        <label for="photo" data-t="photoLabel"></label>
-        <div class="file-row">
-          <input id="photo" type="file" accept="image/*">
-          <button id="removePhoto" class="secondary" type="button" data-t="removePhoto"></button>
-          <img id="preview" alt="">
-        </div>
-        <p class="help" data-t="photoHelp"></p>
-      </div>
-
-      <label class="consent">
-        <input id="consent" type="checkbox">
-        <span data-t="consent"></span>
-      </label>
-
-      <button id="analyze" type="button" data-t="analyzeButton"></button>
-      <p id="status" role="status" aria-live="polite"></p>
-      <div id="result" aria-live="polite"></div>
-      <p class="fine" data-t="disclaimer"></p>
-    </section>
-  </div>
-</main>
-
-<script>
-(() => {
-  "use strict";
-
-  const BEN_API_URL = "https://ben-api.bynoname-mp.workers.dev/analyze";
-
-  const STORAGE_LANG = "ben-language";
-  const STORAGE_THEME = "ben-theme";
-  const STORAGE_PROFILE = "ben-profile";
-
-  const text = {
+  const catalogText = {
     hr: {
-      subtitle: "Vodič za brigu o psu",
-      welcomeTitle: "Dobro došao u Ben",
-      welcomeText: "Prije nego što počneš, odaberi jezik i izgled aplikacije.",
-      languageLabel: "Jezik",
-      themeLabel: "Tema",
-      lightTheme: "Svijetla",
-      darkTheme: "Tamna",
-      startButton: "Počni",
-      profileTitle: "Profil psa",
-      profileHelp: "Profil ostaje spremljen samo u ovom pregledniku.",
-      dogName: "Ime psa",
-      breed: "Pasmina",
-      age: "Dob",
-      weight: "Težina",
-      urgentTitle: "Ima li pas neki od ovih hitnih znakova?",
-      urgentHelp: "Ako označiš neki znak, Ben neće pokretati analizu — odmah nazovi veterinara ili kreni u ambulantu.",
-      urgent: [
-        "Teško diše, guši se ili su mu desni plave/sive",
-        "Srušio se, ne može se razbuditi ili ima napadaj",
-        "Jako krvari ili je teško ozlijeđen",
-        "Trbuh mu je naglo napuhan, pokušava povraćati, ali ne može",
-        "Možda je pojeo otrov ili opasnu tvar",
-        "Ne može mokriti ili se napinje bez mokraće",
-        "Ima jaku bol ili se stanje brzo pogoršava"
-      ],
-      urgentNow: "Ovo može biti hitno. Nemoj čekati odgovor aplikacije. Odmah nazovi veterinara ili najbližu dežurnu veterinarsku ambulantu i slijedi njihove upute.",
-      descriptionTitle: "Opiši što se događa",
-      descriptionLabel: "Opis",
-      descriptionPlaceholder: "Kada je počelo? Što primjećuješ? Je li se nešto promijenilo u jelu, piću, ponašanju ili stolici?",
-      descriptionHelp: "Napiši samo ono što znaš. Ben ne potvrđuje dijagnozu.",
-      photoLabel: "Fotografija (nije obavezna)",
-      removePhoto: "Ukloni fotografiju",
-      photoHelp: "Fotografija se smanji prije slanja. Odaberi najviše jednu sliku.",
-      consent: "Pristajem poslati opis, odabranu fotografiju i unesene podatke o psu servisu za analizu.",
-      analyzeButton: "Procijeni opis",
-      disclaimer: "Ben daje samo opće informacije i moguće sljedeće korake; ne zamjenjuje veterinara, dijagnozu ni liječenje.",
-      needInput: "Upiši opis ili dodaj fotografiju.",
-      needConsent: "Za slanje na analizu prvo označi pristanak.",
-      analyzing: "Ben priprema procjenu…",
-      done: "Procjena je spremna.",
-      error: "Analiza nije uspjela. Provjeri vezu i Worker postavke pa pokušaj ponovno.",
-      photoError: "Fotografije nije moguće obraditi. Odaberi drugu sliku.",
-      photoTypeError: "Odaberi slikovnu datoteku.",
-      photoSizeError: "Odabrana slika je prevelika za obradu. Pokušaj s manjom fotografijom.",
-      removePhotoDone: "Fotografija je uklonjena.",
-      answerTitle: "Benova procjena"
+      homeTitle: "Što ti danas treba?",
+      homeHelp: "Odaberi temu za prijedloge prilagođene profilu psa.",
+      profileButton: "Profil psa",
+      profileHint: "Uredi podatke za osobnije prijedloge",
+      back: "Natrag na početnu",
+      optionLabel: "Odaberi što te zanima",
+      openHealth: "Otvori provjeru simptoma i hitne znakove",
+      intro: "Prijedlozi su opće smjernice. Provjeri veličinu, sastav i upute proizvođača prije kupnje.",
+      profileNote: "Za personaliziranije prijedloge popuni profil psa.",
+      categories: {
+        equipment: {
+          title: "Oprema",
+          hint: "Za šetnju, dom, put i njegu",
+          options: [
+            ["Šetnja", "Povodac odaberi prema veličini i snazi psa; oprsnicu ili ogrlicu isprobaj tako da ne stišće i da pas ne može iskliznuti. Dodaj ID oznaku i vrećice za izmet."],
+            ["Odmor kod kuće", "Biraj ležaj koji pas može udobno ispružiti i prati prema uputama. Za zdjele odaberi stabilan, lako periv materijal."],
+            ["Putovanje", "Pripremi siguran transporter ili odgovarajuće učvršćenje u automobilu, vodu i poznatu dekicu. Provjeri da oprema odgovara težini psa."],
+            ["Njega", "Četka i pribor ovise o tipu dlake. Nokte, uši i zube njeguj nježno; za bol, crvenilo ili neobičan miris obrati se veterinaru."]
+          ]
+        },
+        food: {
+          title: "Hrana",
+          hint: "Odaberi dob ili potrebu",
+          options: [
+            ["Štene", "Traži potpunu hranu označenu za rast i dob psa. Prijelaz na novu hranu radi postupno; veličina pasmine može utjecati na odabir formule."],
+            ["Odrasli pas", "Biraj potpunu hranu za odrasle pse, uz porciju prema uputama na pakiranju i tjelesnoj kondiciji. Svježa voda neka uvijek bude dostupna."],
+            ["Stariji pas", "Usporedi hranu označenu za starije pse i prati težinu, apetit i pokretljivost. Posebnu prehranu zbog bolesti dogovori s veterinarom."],
+            ["Osjetljivost ili alergija", "Nemoj nasumično izbacivati skupine hrane niti uvoditi medicinsku dijetu bez savjeta veterinara. Zapiši sastojke hrane i reakcije koje primijetiš."]
+          ]
+        },
+        breed: {
+          title: "Pasmina",
+          hint: "Njega i priprema prema pasmini",
+          options: [
+            ["Veličina i građa", "Upiši pasminu u profilu pa provjeri očekivanu odraslu veličinu. Oprema treba odgovarati stvarnim mjerama psa, ne samo nazivu pasmine."],
+            ["Dlaka i njega", "Učestalost četkanja ovisi o tipu dlake. Provjeri potrebe za četkanjem i njegom kod veterinara ili kvalificiranog groomera."],
+            ["Aktivnost", "Prilagodi šetnje i igru dobi, zdravlju i kondiciji psa. Povećavaj aktivnost postupno i prekini ako pas pokazuje bol ili iscrpljenost."],
+            ["Prije udomljenja", "Pripremi siguran prostor, zdjele, ležaj, povodac i ID oznaku. Raspitaj se o zdravstvenoj povijesti i redovnoj veterinarskoj skrbi."]
+          ]
+        },
+        toys: {
+          title: "Igračke",
+          hint: "Za igru, njuškanje i mentalni izazov",
+          options: [
+            ["Donošenje", "Biraj loptu ili igračku odgovarajuće veličine — dovoljno veliku da se ne može progutati. Igraj se pod nadzorom."],
+            ["Žvakanje", "Odaberi čvrstu igračku za pse primjerene veličine. Ako se komadi odvajaju ili je igračka oštećena, makni je."],
+            ["Njuškanje i mozgalice", "Počni jednostavnom igrom traženja poslastica ili hranilicom-puzzleom. Nadziri psa i otežavaj zadatke postupno."],
+            ["Mekana igračka", "Provjeri šavove, oči i male dijelove. Mekane igračke nisu za pse koji ih trgaju i gutaju ispunu."]
+          ]
+        },
+        stores: {
+          title: "Trgovine",
+          hint: "Gdje tražiti hranu i opremu",
+          options: [
+            ["Hrana", "Potraži specijaliziranu trgovinu za kućne ljubimce ili veterinarsku ambulantu. Usporedi sastav, dobnu oznaku, rok trajanja i veličinu pakiranja."],
+            ["Oprema", "Za oprsnicu, ogrlicu i transporter korisna je trgovina u kojoj pas može sigurno isprobati veličinu. Izmjeri psa prije odlaska."],
+            ["Lokalna trgovina", "U kartama pretraži: „pet shop + naziv mjesta” ili „trgovina za kućne ljubimce + naziv mjesta”. Provjeri radno vrijeme i dostupnost prije odlaska."],
+            ["Veterinarska ljekarna", "Za lijekove, dodatke ili posebnu prehranu prvo pitaj veterinara. Ne zamjenjuj propisani tretman proizvodom iz trgovine."]
+          ]
+        },
+        symptoms: {
+          title: "Problemi / simptomi",
+          hint: "Odaberi što primjećuješ — ovo nije dijagnoza",
+          options: [
+            ["Povraćanje ili proljev", "Zabilježi kada je počelo, koliko se često događa i je li pas mogao pojesti nešto neobično. Kontaktiraj veterinara ako se ponavlja, pas je klonuo ili ne može zadržati vodu."],
+            ["Svrbež ili kožne promjene", "Zabilježi gdje se pas češe i kada je počelo. Nemoj nanositi ljudske kreme ili lijekove bez upute veterinara; dogovori pregled ako se pogoršava."],
+            ["Kašalj ili kihanje", "Prati disanje, trajanje i moguće okidače. Otežano disanje, gušenje ili plave/sive desni su hitni znakovi — odmah nazovi veterinara."],
+            ["Šepanje ili bol", "Ograniči trčanje i skakanje te nemoj davati ljudske lijekove protiv bolova. Jaka bol, ozljeda ili nemogućnost oslanjanja zahtijevaju brz kontakt s veterinarom."],
+            ["Promjena apetita ili ponašanja", "Zapiši koliko dugo traje i promjene u jelu, piću, mokrenju i stolici. Ako pas naglo klone ili se stanje pogoršava, nazovi veterinara."],
+            ["Problemi s mokrenjem", "Napinjanje bez mokraće ili nemogućnost mokrenja mogu biti hitni — odmah kontaktiraj veterinara."]
+          ]
+        }
+      }
     },
+
     en: {
-      subtitle: "A guide to caring for your dog",
-      welcomeTitle: "Welcome to Ben",
-      welcomeText: "Choose your language and app appearance before you begin.",
-      languageLabel: "Language",
-      themeLabel: "Theme",
-      lightTheme: "Light",
-      darkTheme: "Dark",
-      startButton: "Start",
-      profileTitle: "Dog profile",
-      profileHelp: "The profile is saved only in this browser.",
-      dogName: "Dog's name",
-      breed: "Breed",
-      age: "Age",
-      weight: "Weight",
-      urgentTitle: "Does your dog have any of these emergency signs?",
-      urgentHelp: "If you select any sign, Ben will not run an analysis—call a veterinarian or go to a clinic now.",
-      urgent: [
-        "Difficulty breathing, choking, or blue/grey gums",
-        "Collapsed, cannot be woken, or having a seizure",
-        "Heavy bleeding or a serious injury",
-        "Suddenly swollen abdomen and trying to vomit without success",
-        "May have eaten poison or a dangerous substance",
-        "Unable to urinate or straining without producing urine",
-        "Severe pain or rapidly worsening condition"
-      ],
-      urgentNow: "This may be an emergency. Do not wait for the app. Call a veterinarian or the nearest emergency veterinary clinic now and follow their instructions.",
-      descriptionTitle: "Describe what is happening",
-      descriptionLabel: "Description",
-      descriptionPlaceholder: "When did it start? What have you noticed? Any change in eating, drinking, behavior, or stool?",
-      descriptionHelp: "Include only what you know. Ben cannot confirm a diagnosis.",
-      photoLabel: "Photo (optional)",
-      removePhoto: "Remove photo",
-      photoHelp: "The photo is resized before sending. Choose one image at most.",
-      consent: "I agree to send the description, selected photo, and entered dog details to the analysis service.",
-      analyzeButton: "Assess description",
-      disclaimer: "Ben provides general information and possible next steps only; it does not replace a veterinarian, diagnosis, or treatment.",
-      needInput: "Enter a description or add a photo.",
-      needConsent: "Please check consent before sending for analysis.",
-      analyzing: "Ben is preparing an assessment…",
-      done: "Assessment is ready.",
-      error: "Analysis failed. Check your connection and Worker settings, then try again.",
-      photoError: "The photo could not be processed. Choose another image.",
-      photoTypeError: "Please choose an image file.",
-      photoSizeError: "The selected image is too large to process. Try a smaller photo.",
-      removePhotoDone: "Photo removed.",
-      answerTitle: "Ben's assessment"
+      homeTitle: "What do you need today?",
+      homeHelp: "Choose a topic for suggestions tailored to your dog's profile.",
+      profileButton: "Dog profile",
+      profileHint: "Update details for more tailored suggestions",
+      back: "Back to home",
+      optionLabel: "Choose a topic",
+      openHealth: "Open symptom check and emergency signs",
+      intro: "These are general suggestions. Check sizing, ingredients, and manufacturer instructions before buying.",
+      profileNote: "Complete your dog's profile for more tailored suggestions.",
+      categories: {
+        equipment: {
+          title: "Equipment",
+          hint: "For walks, home, travel, and grooming",
+          options: [
+            ["Walks", "Choose a leash for your dog's size and strength. Fit a harness or collar so it is comfortable and secure. Add an ID tag and waste bags."],
+            ["At home", "Choose a bed your dog can stretch out on and wash as directed. Select stable, easy-to-clean bowls."],
+            ["Travel", "Prepare a secure carrier or suitable car restraint, water, and a familiar blanket. Check the equipment's weight limits."],
+            ["Grooming", "Brushes depend on coat type. Handle nails, ears, and teeth gently; ask a veterinarian about pain, redness, or unusual odor."]
+          ]
+        },
+        food: {
+          title: "Food",
+          hint: "Choose an age or need",
+          options: [
+            ["Puppy", "Look for complete food labeled for growth and your dog's age. Change foods gradually; breed size may affect which formula is suitable."],
+            ["Adult dog", "Choose complete adult food and follow portion guidance while monitoring body condition. Keep fresh water available."],
+            ["Senior dog", "Compare foods labeled for senior dogs and monitor weight, appetite, and mobility. Discuss medical diets with a veterinarian."],
+            ["Sensitivity or allergy", "Do not remove food groups or start a medical diet without veterinary advice. Keep a record of ingredients and reactions."]
+          ]
+        },
+        breed: {
+          title: "Breed",
+          hint: "Care and preparation for your dog's breed",
+          options: [
+            ["Size and build", "Enter the breed in the profile and check expected adult size. Fit equipment to your dog's actual measurements, not breed name alone."],
+            ["Coat and grooming", "Brushing needs depend on coat type. Ask a veterinarian or qualified groomer about appropriate grooming."],
+            ["Activity", "Match walks and play to your dog's age, health, and fitness. Increase activity gradually and stop if your dog seems sore or exhausted."],
+            ["Before adoption", "Prepare a safe space, bowls, bed, leash, and ID tag. Ask about health history and routine veterinary care."]
+          ]
+        },
+        toys: {
+          title: "Toys",
+          hint: "For play, sniffing, and mental enrichment",
+          options: [
+            ["Fetch", "Choose a ball or toy large enough not to be swallowed. Supervise play."],
+            ["Chewing", "Choose a durable dog toy of an appropriate size. Remove it if pieces break off or it becomes damaged."],
+            ["Sniffing and puzzles", "Start with an easy treat-finding game or puzzle feeder. Supervise and increase difficulty gradually."],
+            ["Plush toy", "Check seams and small parts. Plush toys are not suitable for dogs that tear and swallow stuffing."]
+          ]
+        },
+        stores: {
+          title: "Stores",
+          hint: "Where to look for food and equipment",
+          options: [
+            ["Food", "Try a pet-supply store or veterinary practice. Compare ingredients, age labeling, expiry date, and package size."],
+            ["Equipment", "For a harness, collar, or carrier, look for a store where your dog can safely try the fit. Measure your dog first."],
+            ["Local store", "Search maps for “pet store + your town”. Check opening hours and availability before you go."],
+            ["Veterinary pharmacy", "Ask a veterinarian before buying medicines, supplements, or special diets. Do not replace prescribed treatment with a store product."]
+          ]
+        },
+        symptoms: {
+          title: "Problems / symptoms",
+          hint: "Choose what you notice — this is not a diagnosis",
+          options: [
+            ["Vomiting or diarrhea", "Note when it began, how often it happens, and whether your dog may have eaten something unusual. Contact a veterinarian if it repeats, your dog is weak, or cannot keep water down."],
+            ["Itching or skin changes", "Note where and when the itching began. Do not use human creams or medicines without veterinary advice; arrange a check if it worsens."],
+            ["Coughing or sneezing", "Track breathing, duration, and possible triggers. Difficulty breathing, choking, or blue/grey gums are emergencies — call a veterinarian now."],
+            ["Limping or pain", "Limit running and jumping, and do not give human painkillers. Severe pain, injury, or inability to bear weight needs prompt veterinary advice."],
+            ["Appetite or behavior change", "Note how long it has lasted and any changes in eating, drinking, urination, or stool. Call a veterinarian if your dog suddenly becomes weak or worsens."],
+            ["Urination problems", "Straining without urine or inability to urinate may be an emergency — contact a veterinarian immediately."]
+          ]
+        }
+      }
     },
+
     de: {
-      subtitle: "Ein Ratgeber zur Hundepflege",
-      welcomeTitle: "Willkommen bei Ben",
-      welcomeText: "Wählen Sie vor dem Start Ihre Sprache und das Erscheinungsbild der App.",
-      languageLabel: "Sprache",
-      themeLabel: "Design",
-      lightTheme: "Hell",
-      darkTheme: "Dunkel",
-      startButton: "Starten",
-      profileTitle: "Hundeprofil",
-      profileHelp: "Das Profil wird nur in diesem Browser gespeichert.",
-      dogName: "Name des Hundes",
-      breed: "Rasse",
-      age: "Alter",
-      weight: "Gewicht",
-      urgentTitle: "Zeigt Ihr Hund eines dieser Notfallzeichen?",
-      urgentHelp: "Wenn Sie ein Zeichen auswählen, startet Ben keine Analyse — rufen Sie sofort eine Tierarztpraxis an oder fahren Sie dorthin.",
-      urgent: [
-        "Atemnot, Ersticken oder blaue/graue Schleimhäute",
-        "Zusammengebrochen, nicht weckbar oder Krampfanfall",
-        "Starke Blutung oder schwere Verletzung",
-        "Plötzlich aufgeblähter Bauch und erfolgloses Würgen",
-        "Möglicherweise Gift oder einen gefährlichen Stoff gefressen",
-        "Kann nicht urinieren oder presst ohne Urinabsatz",
-        "Starke Schmerzen oder rasche Verschlechterung"
-      ],
-      urgentNow: "Dies kann ein Notfall sein. Warten Sie nicht auf die App. Rufen Sie sofort eine Tierarztpraxis oder den nächsten tierärztlichen Notdienst an und folgen Sie den Anweisungen.",
-      descriptionTitle: "Beschreiben Sie, was passiert",
-      descriptionLabel: "Beschreibung",
-      descriptionPlaceholder: "Wann hat es begonnen? Was ist Ihnen aufgefallen? Gibt es Änderungen bei Fressen, Trinken, Verhalten oder Kot?",
-      descriptionHelp: "Schreiben Sie nur, was Sie wissen. Ben kann keine Diagnose bestätigen.",
-      photoLabel: "Foto (optional)",
-      removePhoto: "Foto entfernen",
-      photoHelp: "Das Foto wird vor dem Senden verkleinert. Wählen Sie höchstens ein Bild.",
-      consent: "Ich stimme zu, die Beschreibung, das ausgewählte Foto und die eingegebenen Hundedaten zur Analyse zu senden.",
-      analyzeButton: "Beschreibung einschätzen",
-      disclaimer: "Ben bietet nur allgemeine Informationen und mögliche nächste Schritte; es ersetzt weder Tierarzt, Diagnose noch Behandlung.",
-      needInput: "Geben Sie eine Beschreibung ein oder fügen Sie ein Foto hinzu.",
-      needConsent: "Bitte stimmen Sie dem Senden zu, bevor Sie die Analyse starten.",
-      analyzing: "Ben erstellt eine Einschätzung…",
-      done: "Die Einschätzung ist fertig.",
-      error: "Die Analyse ist fehlgeschlagen. Prüfen Sie Verbindung und Worker-Einstellungen und versuchen Sie es erneut.",
-      photoError: "Das Foto konnte nicht verarbeitet werden. Wählen Sie ein anderes Bild.",
-      photoTypeError: "Bitte wählen Sie eine Bilddatei.",
-      photoSizeError: "Das ausgewählte Bild ist zu groß. Versuchen Sie es mit einem kleineren Foto.",
-      removePhotoDone: "Foto entfernt.",
-      answerTitle: "Bens Einschätzung"
+      homeTitle: "Was brauchen Sie heute?",
+      homeHelp: "Wählen Sie ein Thema für Vorschläge passend zum Hundeprofil.",
+      profileButton: "Hundeprofil",
+      profileHint: "Daten für passendere Vorschläge ergänzen",
+      back: "Zurück zur Startseite",
+      optionLabel: "Thema auswählen",
+      openHealth: "Symptomcheck und Notfallzeichen öffnen",
+      intro: "Dies sind allgemeine Hinweise. Prüfen Sie vor dem Kauf Größe, Inhaltsstoffe und Herstellerangaben.",
+      profileNote: "Ergänzen Sie das Hundeprofil für passendere Vorschläge.",
+      categories: {
+        equipment: {
+          title: "Ausrüstung",
+          hint: "Für Spaziergang, Zuhause, Reisen und Pflege",
+          options: [
+            ["Spaziergang", "Wählen Sie eine Leine passend zu Größe und Kraft des Hundes. Geschirr oder Halsband soll bequem und sicher sitzen. Ergänzen Sie eine Marke und Kotbeutel."],
+            ["Zuhause", "Wählen Sie ein Bett, auf dem sich der Hund ausstrecken kann, und reinigen Sie es nach Anleitung. Näpfe sollten stabil und leicht zu reinigen sein."],
+            ["Reisen", "Bereiten Sie eine sichere Transportbox oder geeignete Autosicherung, Wasser und eine vertraute Decke vor. Beachten Sie die Gewichtsgrenzen."],
+            ["Pflege", "Bürsten richten sich nach dem Felltyp. Pflegen Sie Krallen, Ohren und Zähne behutsam; bei Schmerzen, Rötung oder ungewöhnlichem Geruch fragen Sie den Tierarzt."]
+          ]
+        },
+        food: {
+          title: "Futter",
+          hint: "Alter oder Bedarf auswählen",
+          options: [
+            ["Welpe", "Achten Sie auf Alleinfutter für Wachstum und das Alter des Hundes. Futterwechsel schrittweise durchführen; die Rassegröße kann bei der Auswahl eine Rolle spielen."],
+            ["Erwachsener Hund", "Wählen Sie Alleinfutter für erwachsene Hunde und beachten Sie die Fütterungsempfehlung sowie die Körperkondition. Frisches Wasser bereitstellen."],
+            ["Älterer Hund", "Vergleichen Sie Futter für ältere Hunde und beobachten Sie Gewicht, Appetit und Beweglichkeit. Medizinische Diäten mit dem Tierarzt besprechen."],
+            ["Empfindlichkeit oder Allergie", "Lassen Sie Lebensmittelgruppen nicht ohne tierärztlichen Rat weg und beginnen Sie keine medizinische Diät eigenständig. Notieren Sie Zutaten und Reaktionen."]
+          ]
+        },
+        breed: {
+          title: "Rasse",
+          hint: "Pflege und Vorbereitung passend zur Rasse",
+          options: [
+            ["Größe und Körperbau", "Tragen Sie die Rasse im Profil ein und prüfen Sie die erwartete Endgröße. Ausrüstung sollte nach den tatsächlichen Maßen des Hundes ausgewählt werden."],
+            ["Fell und Pflege", "Der Bürstenbedarf hängt vom Felltyp ab. Fragen Sie einen Tierarzt oder qualifizierten Hundefriseur nach geeigneter Pflege."],
+            ["Aktivität", "Passen Sie Spaziergänge und Spiel an Alter, Gesundheit und Kondition an. Steigern Sie langsam und pausieren Sie bei Schmerzen oder Erschöpfung."],
+            ["Vor der Adoption", "Bereiten Sie einen sicheren Platz, Näpfe, Bett, Leine und Marke vor. Fragen Sie nach Gesundheitsgeschichte und regelmäßiger tierärztlicher Versorgung."]
+          ]
+        },
+        toys: {
+          title: "Spielzeug",
+          hint: "Zum Spielen, Schnüffeln und Denken",
+          options: [
+            ["Apportieren", "Wählen Sie einen Ball oder ein Spielzeug, das nicht verschluckt werden kann. Beaufsichtigen Sie das Spiel."],
+            ["Kauen", "Wählen Sie ein robustes Hundespielzeug in passender Größe. Entfernen Sie es, wenn Teile abbrechen oder es beschädigt ist."],
+            ["Schnüffeln und Denkspiele", "Beginnen Sie mit einer einfachen Suchaufgabe oder einem Futterspielzeug. Beaufsichtigen und steigern Sie den Schwierigkeitsgrad langsam."],
+            ["Plüschspielzeug", "Prüfen Sie Nähte und Kleinteile. Plüschspielzeug eignet sich nicht für Hunde, die Füllung herausreißen und verschlucken."]
+          ]
+        },
+        stores: {
+          title: "Geschäfte",
+          hint: "Wo Sie Futter und Ausrüstung finden",
+          options: [
+            ["Futter", "Suchen Sie ein Tierfachgeschäft oder eine Tierarztpraxis auf. Vergleichen Sie Zutaten, Altersangabe, Haltbarkeit und Packungsgröße."],
+            ["Ausrüstung", "Für Geschirr, Halsband oder Transportbox ist ein Geschäft hilfreich, in dem der Hund die Passform sicher testen kann. Messen Sie ihn vorher."],
+            ["Geschäft in der Nähe", "Suchen Sie in Karten nach „Tierbedarf + Ort“. Prüfen Sie Öffnungszeiten und Verfügbarkeit vor dem Besuch."],
+            ["Tierarzt-Apotheke", "Fragen Sie vor Medikamenten, Ergänzungen oder Spezialfutter den Tierarzt. Ersetzen Sie keine verordnete Behandlung durch ein Produkt aus dem Handel."]
+          ]
+        },
+        symptoms: {
+          title: "Probleme / Symptome",
+          hint: "Wählen Sie, was Sie bemerken — dies ist keine Diagnose",
+          options: [
+            ["Erbrechen oder Durchfall", "Notieren Sie Beginn, Häufigkeit und mögliche ungewöhnliche Nahrung. Kontaktieren Sie den Tierarzt, wenn es wiederholt auftritt, der Hund schwach ist oder kein Wasser bei sich behält."],
+            ["Juckreiz oder Hautveränderung", "Notieren Sie, wo und wann der Juckreiz begann. Verwenden Sie keine menschlichen Cremes oder Medikamente ohne tierärztlichen Rat."],
+            ["Husten oder Niesen", "Beobachten Sie Atmung, Dauer und mögliche Auslöser. Atemnot, Ersticken oder blaue/graue Schleimhäute sind Notfälle — sofort den Tierarzt anrufen."],
+            ["Humpeln oder Schmerzen", "Begrenzen Sie Rennen und Springen und geben Sie keine menschlichen Schmerzmittel. Starke Schmerzen, Verletzung oder fehlende Belastbarkeit erfordern raschen tierärztlichen Rat."],
+            ["Verändertes Fressen oder Verhalten", "Notieren Sie Dauer und Veränderungen bei Fressen, Trinken, Urin oder Kot. Rufen Sie den Tierarzt, wenn der Hund plötzlich schwach wird oder sich verschlechtert."],
+            ["Probleme beim Urinieren", "Pressen ohne Urin oder Unfähigkeit zu urinieren kann ein Notfall sein — sofort den Tierarzt kontaktieren."]
+          ]
+        }
+      }
     }
   };
-
-  const $ = (id) => document.getElementById(id);
-  const languageSelect = $("language");
-  const themeSelect = $("theme");
-  const descriptionInput = $("description");
-  const photoInput = $("photo");
-  const preview = $("preview");
-  const urgentBox = $("urgentBox");
-  const resultBox = $("result");
-  const statusBox = $("status");
-
-  let selectedImageDataUrl = "";
-
-  function readStorage(key, fallback) {
-    try {
-      return localStorage.getItem(key) || fallback;
-    } catch (_) {
-      return fallback;
-    }
-  }
-
-  function saveStorage(key, value) {
-    try {
-      localStorage.setItem(key, value);
-    } catch (_) {}
-  }
-
-  let language = text[readStorage(STORAGE_LANG, "hr")]
-    ? readStorage(STORAGE_LANG, "hr")
-    : "hr";
-
-  let theme = ["light", "dark"].includes(readStorage(STORAGE_THEME, "light"))
-    ? readStorage(STORAGE_THEME, "light")
-    : "light";
-
-  function tr(key) {
-    return text[language][key];
-  }
-
-  function applyTheme() {
-    document.documentElement.dataset.theme = theme;
-    themeSelect.value = theme;
-
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    themeColor.content = theme === "dark" ? "#17211c" : "#f5f1e8";
-  }
-
-  function renderLanguage() {
-    document.documentElement.lang = language;
-    languageSelect.value = language;
-
-    document.querySelectorAll("[data-t]").forEach((element) => {
-      const key = element.getAttribute("data-t");
-      element.textContent = tr(key);
-    });
-
-    descriptionInput.placeholder = tr("descriptionPlaceholder");
-
-    const list = $("urgentList");
-    list.replaceChildren();
-
-    tr("urgent").forEach((labelText, index) => {
-      const label = document.createElement("label");
-      label.className = "check-row";
-
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.className = "urgent-check";
-      input.value = String(index);
-
-      const span = document.createElement("span");
-      span.textContent = labelText;
-
-      label.append(input, span);
-      list.append(label);
-    });
-
-    updateUrgentWarning();
-  }
-
-  function saveProfile() {
-    const profile = {
-      name: $("dogName").value.trim(),
-      breed: $("breed").value.trim(),
-      age: $("age").value.trim(),
-      weight: $("weight").value.trim()
-    };
-
-    try {
-      localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
-    } catch (_) {
-      // Aplikacija i dalje radi ako je lokalna pohrana onemogućena.
-    }
-  }
-
-  function loadProfile() {
-    try {
-      const profile = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || "{}");
-      $("dogName").value = profile.name || "";
-      $("breed").value = profile.breed || "";
-      $("age").value = profile.age || "";
-      $("weight").value = profile.weight || "";
-    } catch (_) {
-      // Zanemari neispravan ili nedostupan lokalno spremljen profil.
-    }
-  }
-
-  function updateUrgentWarning() {
-    const checked = document.querySelector(".urgent-check:checked");
-    if (checked) {
-      urgentBox.textContent = tr("urgentNow");
-      urgentBox.classList.add("visible");
-    } else {
-      urgentBox.textContent = "";
-      urgentBox.classList.remove("visible");
-    }
-  }
-
-  function loadImage(file) {
-    return new Promise((resolve, reject) => {
-      const objectUrl = URL.createObjectURL(file);
-      const image = new Image();
-
-      image.onload = () => {
-        try {
-          const maxSide = 1400;
-          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(image.width * scale));
-          canvas.height = Math.max(1, Math.round(image.height * scale));
-
-          const context = canvas.getContext("2d");
-          if (!context) throw new Error("Canvas unavailable");
-
-          context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-          let quality = 0.82;
-          let dataUrl = canvas.toDataURL("image/jpeg", quality);
-
-          while (dataUrl.length > 1_100_000 && quality > 0.42) {
-            quality -= 0.08;
-            dataUrl = canvas.toDataURL("image/jpeg", quality);
-          }
-
-          URL.revokeObjectURL(objectUrl);
-
-          if (dataUrl.length > 1_100_000) {
-            reject(new Error("too-large"));
-            return;
-          }
-
-          resolve(dataUrl);
-        } catch (error) {
-          URL.revokeObjectURL(objectUrl);
-          reject(error);
-        }
-      };
-
-      image.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error("bad-image"));
-      };
-
-      image.src = objectUrl;
-    });
-  }
-
-  languageSelect.addEventListener("change", () => {
-    language = text[languageSelect.value] ? languageSelect.value : "hr";
-    saveStorage(STORAGE_LANG, language);
-    renderLanguage();
-  });
-
-  themeSelect.addEventListener("change", () => {
-    theme = themeSelect.value === "dark" ? "dark" : "light";
-    saveStorage(STORAGE_THEME, theme);
-    applyTheme();
-  });
-
-  $("start").addEventListener("click", () => {
-    $("welcome").hidden = true;
-    $("appContent").hidden = false;
-    $("dogName").focus();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  ["dogName", "breed", "age", "weight"].forEach((id) => {
-    $(id).addEventListener("input", saveProfile);
-  });
-
-  $("urgentList").addEventListener("change", updateUrgentWarning);
-
-  photoInput.addEventListener("change", async () => {
-    selectedImageDataUrl = "";
-    preview.removeAttribute("src");
-    preview.style.display = "none";
-
-    const file = photoInput.files && photoInput.files[0];
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      statusBox.textContent = tr("photoTypeError");
-      photoInput.value = "";
-      return;
-    }
-
-    if (file.size > 15 * 1024 * 1024) {
-      statusBox.textContent = tr("photoSizeError");
-      photoInput.value = "";
-      return;
-    }
-
-    statusBox.textContent = "";
-    try {
-      selectedImageDataUrl = await loadImage(file);
-      preview.src = selectedImageDataUrl;
-      preview.style.display = "block";
-    } catch (error) {
-      statusBox.textContent = error.message === "too-large"
-        ? tr("photoSizeError")
-        : tr("photoError");
-      photoInput.value = "";
-    }
-  });
-
-  $("removePhoto").addEventListener("click", () => {
-    selectedImageDataUrl = "";
-    photoInput.value = "";
-    preview.removeAttribute("src");
-    preview.style.display = "none";
-    statusBox.textContent = tr("removePhotoDone");
-  });
-
-  $("analyze").addEventListener("click", async () => {
-    resultBox.classList.remove("visible");
-    resultBox.textContent = "";
-
-    if (document.querySelector(".urgent-check:checked")) {
-      updateUrgentWarning();
-      urgentBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-
-    const description = descriptionInput.value.trim();
-
-    if (!description && !selectedImageDataUrl) {
-      statusBox.textContent = tr("needInput");
-      return;
-    }
-
-    if (!$("consent").checked) {
-      statusBox.textContent = tr("needConsent");
-      $("consent").focus();
-      return;
-    }
-
-    const profile = {
-      name: $("dogName").value.trim(),
-      breed: $("breed").value.trim(),
-      age: $("age").value.trim(),
-      weight: $("weight").value.trim()
-    };
-
-    const button = $("analyze");
-    button.disabled = true;
-    statusBox.textContent = tr("analyzing");
-
-    try {
-      const response = await fetch(BEN_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          language,
-          description,
-          profile,
-          imageDataUrl: selectedImageDataUrl || ""
-        })
-      });
-
-      let data = {};
-      try {
-        data = await response.json();
-      } catch (_) {}
-
-      if (!response.ok) {
-        throw new Error(data.error || `HTTP ${response.status}`);
-      }
-
-      if (!data.answer || typeof data.answer !== "string") {
-        throw new Error("The Worker returned no answer.");
-      }
-
-      const title = document.createElement("strong");
-      title.textContent = `${tr("answerTitle")}\n\n`;
-      resultBox.append(title, document.createTextNode(data.answer));
-      resultBox.classList.add("visible");
-      statusBox.textContent = tr("done");
-      resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) {
-      console.error("Ben analysis error:", error);
-      statusBox.textContent = `${tr("error")}\n${error.message || ""}`;
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  loadProfile();
-  renderLanguage();
-  applyTheme();
-
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./service-worker.js").catch((error) => {
-        console.warn("Service worker registration failed:", error);
-      });
-    });
-  }
-})();
-</script>
-</body>
-</html>
