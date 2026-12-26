@@ -11,7 +11,7 @@
     {
   "src": "20200508_142901.jpg",
       "sizes": "any",
-      `"type": "image/jpeg"`
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
