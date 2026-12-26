@@ -252,26 +252,24 @@
       <h2 data-i18n="breedsTitle">Pasmine pasa i osnovna njega</h2>
       <p data-i18n="breedsIntro">Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.</p>
 
-      <p data-i18n="fciCatalogIntro">
-        Cjelovit popis FCI pasmina — konačno i privremeno priznatih — dostupan je u službenom katalogu:
+      <p data-i18n="catalogIntro">
+        Pretraži širi katalog naziva pasmina. Popis dolazi iz vanjskog izvora i nije zajamčeno sveobuhvatan popis svih pasmina na svijetu.
       </p>
-      <a class="button-link primary"
-         href="https://www.fci.be/en/Nomenclature/Default.aspx"
-         target="_blank" rel="noopener"
-         data-i18n="fciCatalogLink">Otvori službeni FCI katalog</a>
 
-      <details>
-        <summary data-i18n="fciEmbedLabel">Prikaži FCI katalog ovdje</summary>
-        <iframe
-          class="catalog-frame"
-          src="https://www.fci.be/en/Nomenclature/Default.aspx"
-          title="Službeni FCI katalog pasmina"
-          loading="lazy">
-        </iframe>
-        <p class="note" data-i18n="fciFrameNote">
-          Ako se katalog ne prikaže u ovom okviru, upotrijebi gornju poveznicu.
-        </p>
-      </details>
+      <label for="breedSearch" data-i18n="catalogSearchLabel">Pretraži pasmine</label>
+      <input
+        id="breedSearch"
+        type="search"
+        autocomplete="off"
+        data-i18n-placeholder="catalogSearchPlaceholder"
+        placeholder="Upiši naziv pasmine..."
+      >
+      <p id="catalogStatus" class="status" aria-live="polite"></p>
+      <div id="breedCatalog" class="breed-grid" aria-live="polite"></div>
+
+      <p class="note" data-i18n="catalogNote">
+        Katalog se učitava s interneta. Nazivi pasmina iz vanjskog izvora prikazuju se u izvornom obliku, a dostupnost ovisi o tom izvoru.
+      </p>
 
       <h3 data-i18n="examplesTitle">Primjeri osnovne njege</h3>
       <div id="breedCards" class="breed-grid"></div>
@@ -388,10 +386,14 @@
         saveError: "Profil nije moguće spremiti u ovom pregledniku.",
         breedsTitle: "Pasmine pasa i osnovna njega",
         breedsIntro: "Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.",
-        fciCatalogIntro: "Cjelovit popis FCI pasmina — konačno i privremeno priznatih — dostupan je u službenom katalogu:",
-        fciCatalogLink: "Otvori službeni FCI katalog",
-        fciEmbedLabel: "Prikaži FCI katalog ovdje",
-        fciFrameNote: "Ako se katalog ne prikaže u ovom okviru, upotrijebi gornju poveznicu.",
+        catalogIntro: "Pretraži širi katalog naziva pasmina. Popis dolazi iz vanjskog izvora i nije zajamčeno sveobuhvatan popis svih pasmina na svijetu.",
+        catalogSearchLabel: "Pretraži pasmine",
+        catalogSearchPlaceholder: "Upiši naziv pasmine...",
+        catalogLoading: "Učitavam katalog pasmina…",
+        catalogError: "Katalog trenutačno nije dostupan. Provjeri internetsku vezu i pokušaj ponovno.",
+        catalogEmpty: "Nema rezultata za uneseni pojam.",
+        catalogResults: "Prikazano {shown} od {total} rezultata. Prikazano je najviše 60 rezultata; upiši naziv da suziš pretragu.",
+        catalogNote: "Katalog se učitava s interneta. Nazivi pasmina iz vanjskog izvora prikazuju se u izvornom obliku, a dostupnost ovisi o tom izvoru.",
         examplesTitle: "Primjeri osnovne njege",
         careLabel: "Osnovna briga i njega:",
         foodTitle: "Trgovine hranom za pse",
@@ -456,10 +458,14 @@
         saveError: "Das Profil konnte in diesem Browser nicht gespeichert werden.",
         breedsTitle: "Hunderassen und grundlegende Pflege",
         breedsIntro: "Wähle eine Rasse für grundlegende Hinweise zu Pflege und Haltung. Jeder Hund ist individuell.",
-        fciCatalogIntro: "Die vollständige FCI-Liste — endgültig und vorläufig anerkannte Rassen — findest du im offiziellen Katalog:",
-        fciCatalogLink: "Offiziellen FCI-Katalog öffnen",
-        fciEmbedLabel: "FCI-Katalog hier anzeigen",
-        fciFrameNote: "Falls der Katalog hier nicht angezeigt wird, nutze den Link oben.",
+        catalogIntro: "Durchsuche einen erweiterten Katalog von Rassenamen. Die Liste stammt aus einer externen Quelle und ist nicht garantiert vollständig.",
+        catalogSearchLabel: "Rassen suchen",
+        catalogSearchPlaceholder: "Rassennamen eingeben...",
+        catalogLoading: "Rassenkatalog wird geladen…",
+        catalogError: "Der Katalog ist derzeit nicht verfügbar. Prüfe deine Internetverbindung und versuche es erneut.",
+        catalogEmpty: "Keine Ergebnisse für diesen Suchbegriff.",
+        catalogResults: "{shown} von {total} Ergebnissen angezeigt. Es werden höchstens 60 Ergebnisse angezeigt; gib einen Suchbegriff ein, um die Suche einzugrenzen.",
+        catalogNote: "Der Katalog wird aus dem Internet geladen. Rassennamen aus der externen Quelle werden in ihrer ursprünglichen Form angezeigt. Die Verfügbarkeit hängt von dieser Quelle ab.",
         examplesTitle: "Beispiele für grundlegende Pflege",
         careLabel: "Grundlegende Pflege:",
         foodTitle: "Geschäfte für Hundefutter",
@@ -524,10 +530,14 @@
         saveError: "The profile could not be saved in this browser.",
         breedsTitle: "Dog breeds and basic care",
         breedsIntro: "Choose a breed for basic care notes. Every dog's needs can differ.",
-        fciCatalogIntro: "The complete FCI list — definitively and provisionally recognized breeds — is available in the official catalog:",
-        fciCatalogLink: "Open official FCI catalog",
-        fciEmbedLabel: "Show FCI catalog here",
-        fciFrameNote: "If the catalog does not appear here, use the link above.",
+        catalogIntro: "Search an expanded catalog of breed names. The list comes from an external source and is not guaranteed to include every breed.",
+        catalogSearchLabel: "Search breeds",
+        catalogSearchPlaceholder: "Enter a breed name...",
+        catalogLoading: "Loading breed catalog…",
+        catalogError: "The catalog is currently unavailable. Check your internet connection and try again.",
+        catalogEmpty: "No results found for that search.",
+        catalogResults: "Showing {shown} of {total} results. A maximum of 60 results is shown; enter a name to narrow the search.",
+        catalogNote: "The catalog is loaded from the internet. Breed names from the external source are shown in their original form. Availability depends on that source.",
         examplesTitle: "Basic care examples",
         careLabel: "Basic care:",
         foodTitle: "Dog food stores",
@@ -610,6 +620,9 @@
     };
 
     let currentLanguage = "hr";
+    let catalogBreeds = [];
+    let catalogLoaded = false;
+    let catalogFailed = false;
 
     function renderBreeds() {
       const container = document.getElementById("breedCards");
@@ -630,6 +643,90 @@
       });
     }
 
+    function renderBreedCatalog() {
+      const container = document.getElementById("breedCatalog");
+      const status = document.getElementById("catalogStatus");
+      const searchInput = document.getElementById("breedSearch");
+      const t = translations[currentLanguage];
+
+      container.replaceChildren();
+
+      if (!catalogLoaded) {
+        status.textContent = catalogFailed ? t.catalogError : t.catalogLoading;
+        return;
+      }
+
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const filtered = catalogBreeds.filter((breed) =>
+        breed.searchText.toLocaleLowerCase().includes(query)
+      );
+      const results = filtered.slice(0, 60);
+
+      if (filtered.length === 0) {
+        status.textContent = t.catalogEmpty;
+        return;
+      }
+
+      status.textContent = t.catalogResults
+        .replace("{shown}", String(results.length))
+        .replace("{total}", String(filtered.length));
+
+      results.forEach((breed) => {
+        const card = document.createElement("article");
+        card.className = "breed-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = breed.name;
+
+        card.append(heading);
+        container.append(card);
+      });
+    }
+
+    async function loadBreedCatalog() {
+      const status = document.getElementById("catalogStatus");
+
+      try {
+        const response = await fetch("https://dog.ceo/api/breeds/list/all");
+
+        if (!response.ok) {
+          throw new Error("Catalog request failed");
+        }
+
+        const data = await response.json();
+
+        if (data.status !== "success" || !data.message) {
+          throw new Error("Catalog response was invalid");
+        }
+
+        catalogBreeds = [];
+
+        Object.entries(data.message).forEach(([breed, subbreeds]) => {
+          catalogBreeds.push({
+            name: breed,
+            searchText: breed
+          });
+
+          subbreeds.forEach((subbreed) => {
+            const displayName = `${subbreed} ${breed}`;
+            catalogBreeds.push({
+              name: displayName,
+              searchText: `${displayName} ${breed} ${subbreed}`
+            });
+          });
+        });
+
+        catalogBreeds.sort((a, b) => a.name.localeCompare(b.name));
+        catalogLoaded = true;
+        catalogFailed = false;
+      } catch {
+        catalogLoaded = false;
+        catalogFailed = true;
+      }
+
+      renderBreedCatalog();
+    }
+
     function setLanguage(language) {
       currentLanguage = translations[language] ? language : "hr";
       document.documentElement.lang = currentLanguage;
@@ -641,12 +738,22 @@
         }
       });
 
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.dataset.i18nPlaceholder;
+        if (translations[currentLanguage][key]) {
+          element.placeholder = translations[currentLanguage][key];
+        }
+      });
+
       renderBreeds();
+      renderBreedCatalog();
     }
 
     document.getElementById("language").addEventListener("change", (event) => {
       setLanguage(event.target.value);
     });
+
+    document.getElementById("breedSearch").addEventListener("input", renderBreedCatalog);
 
     // Glavni izbornik
     const tabButtons = document.querySelectorAll("[data-tab]");
@@ -857,6 +964,7 @@
     setLanguage("hr");
     updateShopLinks();
     updateCityVetLink();
+    loadBreedCatalog();
 
     document.getElementById("language").addEventListener("change", updateShopLinks);
   </script>
