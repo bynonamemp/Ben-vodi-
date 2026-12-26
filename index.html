@@ -17,9 +17,7 @@
       --border: #c7e8f7;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -44,19 +42,10 @@
       gap: 16px;
     }
 
-    header h1 {
-      margin: 0;
-      color: #103e58;
-    }
+    header h1 { margin: 0; color: #103e58; }
+    header p { margin: 6px 0 0; }
 
-    header p {
-      margin: 6px 0 0;
-    }
-
-    .language-control {
-      min-width: 150px;
-      text-align: left;
-    }
+    .language-control { min-width: 150px; text-align: left; }
 
     main {
       width: min(1000px, calc(100% - 28px));
@@ -70,8 +59,7 @@
       margin-bottom: 18px;
     }
 
-    button,
-    .button-link {
+    button, .button-link {
       display: inline-block;
       padding: 10px 14px;
       border: 2px solid var(--blue-dark);
@@ -84,23 +72,17 @@
       cursor: pointer;
     }
 
-    button:hover,
-    button:focus-visible,
-    .button-link:hover,
-    .button-link:focus-visible {
+    button:hover, button:focus-visible,
+    .button-link:hover, .button-link:focus-visible {
       background: var(--blue-pale);
     }
 
-    nav button.active,
-    .primary {
+    nav button.active, .primary {
       background: var(--blue-dark);
       color: var(--white);
     }
 
-    nav button.active:hover,
-    .primary:hover {
-      background: #105778;
-    }
+    nav button.active:hover, .primary:hover { background: #105778; }
 
     section {
       padding: 22px;
@@ -110,17 +92,10 @@
       box-shadow: 0 5px 16px rgb(23 107 152 / 8%);
     }
 
-    section[hidden] {
-      display: none;
-    }
+    section[hidden] { display: none; }
 
-    h2, h3 {
-      color: var(--blue-dark);
-    }
-
-    h2 {
-      margin-top: 0;
-    }
+    h2, h3 { color: var(--blue-dark); }
+    h2 { margin-top: 0; }
 
     label {
       display: block;
@@ -139,10 +114,7 @@
       font: inherit;
     }
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+    textarea { min-height: 100px; resize: vertical; }
 
     .form-grid {
       display: grid;
@@ -164,9 +136,7 @@
       background: var(--blue-light);
     }
 
-    .breed-card h3, .shop-card h3 {
-      margin-top: 0;
-    }
+    .breed-card h3, .shop-card h3 { margin-top: 0; }
 
     .note {
       margin-top: 18px;
@@ -176,9 +146,28 @@
       background: var(--blue-pale);
     }
 
-    .status {
-      min-height: 1.5em;
-      color: var(--muted);
+    .status { min-height: 1.5em; color: var(--muted); }
+
+    .catalog-frame {
+      width: 100%;
+      height: 650px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+    }
+
+    .assistant-box {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--blue-light);
+    }
+
+    .assistant-answer {
+      min-height: 2em;
+      white-space: pre-wrap;
     }
 
     footer {
@@ -188,18 +177,10 @@
     }
 
     @media (max-width: 600px) {
-      .header-row {
-        flex-direction: column;
-      }
-
-      .language-control {
-        width: 100%;
-        text-align: center;
-      }
-
-      .language-control select {
-        max-width: 220px;
-      }
+      .header-row { flex-direction: column; }
+      .language-control { width: 100%; text-align: center; }
+      .language-control select { max-width: 220px; }
+      .catalog-frame { height: 520px; }
     }
   </style>
 </head>
@@ -264,6 +245,29 @@
     <section id="breeds" class="panel" hidden>
       <h2 data-i18n="breedsTitle">Pasmine pasa i osnovna njega</h2>
       <p data-i18n="breedsIntro">Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.</p>
+
+      <p data-i18n="fciCatalogIntro">
+        Cjelovit popis FCI pasmina — konačno i privremeno priznatih — dostupan je u službenom katalogu:
+      </p>
+      <a class="button-link primary"
+         href="https://www.fci.be/en/Nomenclature/Default.aspx"
+         target="_blank" rel="noopener"
+         data-i18n="fciCatalogLink">Otvori službeni FCI katalog</a>
+
+      <details>
+        <summary data-i18n="fciEmbedLabel">Prikaži FCI katalog ovdje</summary>
+        <iframe
+          class="catalog-frame"
+          src="https://www.fci.be/en/Nomenclature/Default.aspx"
+          title="Službeni FCI katalog pasmina"
+          loading="lazy">
+        </iframe>
+        <p class="note" data-i18n="fciFrameNote">
+          Ako se katalog ne prikaže u ovom okviru, upotrijebi gornju poveznicu.
+        </p>
+      </details>
+
+      <h3 data-i18n="examplesTitle">Primjeri osnovne njege</h3>
       <div id="breedCards" class="breed-grid"></div>
     </section>
 
@@ -331,9 +335,25 @@
     <section id="symptoms" class="panel" hidden>
       <h2 data-i18n="symptomsTitle">Problemi i simptomi</h2>
       <p data-i18n="symptomsIntro">Zabilježi što primjećuješ i kada su simptomi počeli.</p>
+
       <label for="symptomNotes" data-i18n="notesLabel">Bilješke</label>
       <textarea id="symptomNotes"></textarea>
-      <p class="note" data-i18n="symptomsNote">Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.</p>
+
+      <div class="assistant-box">
+        <h3 data-i18n="aiTitle">AI pomoćnik</h3>
+        <p data-i18n="aiIntro">
+          Opiši što primjećuješ. Pomoćnik može pomoći organizirati bilješke, ali ne postavlja dijagnozu.
+        </p>
+        <button id="askAiButton" class="primary" type="button" data-i18n="askAi">
+          Pitaj pomoćnika
+        </button>
+        <p id="aiStatus" class="status" aria-live="polite"></p>
+        <div id="aiAnswer" class="assistant-answer" aria-live="polite"></div>
+      </div>
+
+      <p class="note" data-i18n="symptomsNote">
+        Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.
+      </p>
     </section>
   </main>
 
@@ -362,6 +382,11 @@
         saveError: "Profil nije moguće spremiti u ovom pregledniku.",
         breedsTitle: "Pasmine pasa i osnovna njega",
         breedsIntro: "Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.",
+        fciCatalogIntro: "Cjelovit popis FCI pasmina — konačno i privremeno priznatih — dostupan je u službenom katalogu:",
+        fciCatalogLink: "Otvori službeni FCI katalog",
+        fciEmbedLabel: "Prikaži FCI katalog ovdje",
+        fciFrameNote: "Ako se katalog ne prikaže u ovom okviru, upotrijebi gornju poveznicu.",
+        examplesTitle: "Primjeri osnovne njege",
         careLabel: "Osnovna briga i njega:",
         foodTitle: "Trgovine hranom za pse",
         foodIntro: "Otvori pretragu trgovina i hrane za pse.",
@@ -389,6 +414,13 @@
         symptomsTitle: "Problemi i simptomi",
         symptomsIntro: "Zabilježi što primjećuješ i kada su simptomi počeli.",
         notesLabel: "Bilješke",
+        aiTitle: "AI pomoćnik",
+        aiIntro: "Opiši što primjećuješ. Pomoćnik može pomoći organizirati bilješke, ali ne postavlja dijagnozu.",
+        askAi: "Pitaj pomoćnika",
+        aiWorking: "Pripremam odgovor…",
+        aiNoNotes: "Najprije upiši bilješke o tome što primjećuješ.",
+        aiFallback: "Ovo je samo zapis tvojih opažanja, ne dijagnoza. Ako si zabrinut/a za psa ili se stanje pogoršava, nazovi veterinara. Za stvarne AI odgovore potrebno je povezati siguran poslužiteljski API.",
+        aiError: "AI usluga trenutačno nije dostupna. Kontaktiraj veterinara ako si zabrinut/a za stanje psa.",
         symptomsNote: "Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.",
         footer: "Ova stranica služi kao opći vodič."
       },
@@ -413,6 +445,11 @@
         saveError: "Das Profil konnte in diesem Browser nicht gespeichert werden.",
         breedsTitle: "Hunderassen und grundlegende Pflege",
         breedsIntro: "Wähle eine Rasse für grundlegende Hinweise zu Pflege und Haltung. Jeder Hund ist individuell.",
+        fciCatalogIntro: "Die vollständige FCI-Liste — endgültig und vorläufig anerkannte Rassen — findest du im offiziellen Katalog:",
+        fciCatalogLink: "Offiziellen FCI-Katalog öffnen",
+        fciEmbedLabel: "FCI-Katalog hier anzeigen",
+        fciFrameNote: "Falls der Katalog hier nicht angezeigt wird, nutze den Link oben.",
+        examplesTitle: "Beispiele für grundlegende Pflege",
         careLabel: "Grundlegende Pflege:",
         foodTitle: "Geschäfte für Hundefutter",
         foodIntro: "Öffne eine Suche nach Geschäften und Hundefutter.",
@@ -440,6 +477,13 @@
         symptomsTitle: "Probleme und Symptome",
         symptomsIntro: "Notiere, was dir auffällt und wann die Symptome begonnen haben.",
         notesLabel: "Notizen",
+        aiTitle: "KI-Assistent",
+        aiIntro: "Beschreibe deine Beobachtungen. Der Assistent kann beim Ordnen der Notizen helfen, stellt aber keine Diagnose.",
+        askAi: "Assistent fragen",
+        aiWorking: "Antwort wird vorbereitet…",
+        aiNoNotes: "Gib zuerst Notizen zu deinen Beobachtungen ein.",
+        aiFallback: "Dies ist nur eine Zusammenfassung deiner Beobachtungen, keine Diagnose. Wenn du dir Sorgen machst oder sich der Zustand verschlechtert, ruf einen Tierarzt an. Für echte KI-Antworten muss eine sichere Server-API verbunden werden.",
+        aiError: "Der KI-Dienst ist derzeit nicht verfügbar. Wende dich bei Sorgen um deinen Hund an einen Tierarzt.",
         symptomsNote: "Diese Seite stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn du dir Sorgen um deinen Hund machst, wende dich an eine Tierarztpraxis.",
         footer: "Diese Seite dient als allgemeiner Leitfaden."
       },
@@ -464,6 +508,11 @@
         saveError: "The profile could not be saved in this browser.",
         breedsTitle: "Dog breeds and basic care",
         breedsIntro: "Choose a breed for basic care notes. Every dog's needs can differ.",
+        fciCatalogIntro: "The complete FCI list — definitively and provisionally recognized breeds — is available in the official catalog:",
+        fciCatalogLink: "Open official FCI catalog",
+        fciEmbedLabel: "Show FCI catalog here",
+        fciFrameNote: "If the catalog does not appear here, use the link above.",
+        examplesTitle: "Basic care examples",
         careLabel: "Basic care:",
         foodTitle: "Dog food stores",
         foodIntro: "Open a search for dog food and stores.",
@@ -491,6 +540,13 @@
         symptomsTitle: "Problems and symptoms",
         symptomsIntro: "Write down what you notice and when the symptoms started.",
         notesLabel: "Notes",
+        aiTitle: "AI assistant",
+        aiIntro: "Describe what you notice. The assistant can help organize notes, but it does not diagnose.",
+        askAi: "Ask assistant",
+        aiWorking: "Preparing a response…",
+        aiNoNotes: "Enter notes about what you have observed first.",
+        aiFallback: "This is only a record of your observations, not a diagnosis. If you are concerned or your dog's condition is worsening, call a veterinarian. A secure server API must be connected for real AI responses.",
+        aiError: "The AI service is currently unavailable. Contact a veterinarian if you are concerned about your dog.",
         symptomsNote: "This page does not diagnose conditions or replace a veterinarian. If you are concerned about your dog, contact a veterinary clinic.",
         footer: "This page is a general guide."
       }
@@ -536,7 +592,6 @@
 
     function renderBreeds() {
       const container = document.getElementById("breedCards");
-      const careLabel = translations[currentLanguage].careLabel;
       container.replaceChildren();
 
       breedData[currentLanguage].forEach(([name, care]) => {
@@ -686,6 +741,55 @@
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
+    });
+
+    // AI API: postavi URL svog sigurnog poslužiteljskog endpointa ako ga imaš.
+    // Nemoj stavljati API ključ izravno u ovaj HTML.
+    const AI_ENDPOINT = "";
+
+    document.getElementById("askAiButton").addEventListener("click", async () => {
+      const notes = document.getElementById("symptomNotes").value.trim();
+      const answer = document.getElementById("aiAnswer");
+      const status = document.getElementById("aiStatus");
+      const t = translations[currentLanguage];
+
+      if (!notes) {
+        answer.textContent = "";
+        status.textContent = t.aiNoNotes;
+        return;
+      }
+
+      status.textContent = t.aiWorking;
+      answer.textContent = "";
+
+      if (!AI_ENDPOINT) {
+        status.textContent = "";
+        answer.textContent = t.aiFallback + "\n\n" + notes;
+        return;
+      }
+
+      try {
+        const response = await fetch(AI_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            language: currentLanguage,
+            notes,
+            dogProfile: Object.fromEntries(
+              profileFields.map((id) => [id, document.getElementById(id).value.trim()])
+            )
+          })
+        });
+
+        if (!response.ok) throw new Error("AI endpoint error");
+
+        const data = await response.json();
+        answer.textContent = data.reply || data.answer || t.aiError;
+        status.textContent = "";
+      } catch {
+        status.textContent = t.aiError;
+        answer.textContent = "";
+      }
     });
 
     setLanguage("hr");
