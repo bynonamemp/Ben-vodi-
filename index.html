@@ -19,13 +19,21 @@
     nav button, .action { border:0; border-radius:12px; padding:11px 14px; cursor:pointer }
     nav button { background:#e5eee8; color:var(--ink) }
     nav button[aria-selected="true"], .action { background:var(--green); color:white }
-    section.panel { display:none; background:var(--card); padding:18px; border-radius:16px;
-      box-shadow:0 2px 12px #20312b12 }
+    section.panel {
+      display:none;
+      background:var(--card);
+      padding:18px;
+      border-radius:16px;
+      box-shadow:0 2px 12px #20312b12
+    }
     section.panel.active { display:block }
     h2 { margin-top:0 }
     label { display:block; margin:12px 0 }
     input[type="text"], input[type="number"], select {
-      width:100%; padding:10px; border:1px solid #aab8b0; border-radius:9px
+      width:100%;
+      padding:10px;
+      border:1px solid #aab8b0;
+      border-radius:9px
     }
     .notice { padding:12px; border-radius:10px; background:#fff3d6 }
     .result { margin-top:14px; padding:14px; border-radius:10px; background:#e5eee8 }
@@ -53,13 +61,15 @@
     <button aria-selected="false" data-tab="prehrana">Prehrana</button>
     <button aria-selected="false" data-tab="njega">Njega</button>
     <button aria-selected="false" data-tab="oprema">Oprema</button>
-  <button aria-selected="false" data-tab="veterinar">Veterinar u blizini</button>
+    <button aria-selected="false" data-tab="veterinar">Veterinar u blizini</button>
   </nav>
 
   <section id="simptomi" class="panel active">
     <h2>Što primjećujete?</h2>
-    <p class="notice">Ben ne postavlja dijagnozu i ne zamjenjuje veterinara.
-      Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.</p>
+    <p class="notice">
+      Ben ne postavlja dijagnozu i ne zamjenjuje veterinara.
+      Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.
+    </p>
     <form id="symptomForm">
       <label><input type="checkbox" name="serious"> Otežano disanje ili gušenje</label>
       <label><input type="checkbox" name="serious"> Kolaps, gubitak svijesti ili napadaj</label>
@@ -80,16 +90,18 @@
     <label>Pasmina<input id="breed" type="text" placeholder="Npr. bostonski terijer"></label>
     <label>Dob (godine)<input id="age" type="number" min="0" max="40"></label>
     <label>Težina (kg)<input id="weight" type="number" min="0" step="0.1"></label>
-    <button class="action" id="saveProfile">Spremi profil na ovom uređaju</button>
+    <button class="action" id="saveProfile" type="button">Spremi profil na ovom uređaju</button>
     <p id="saveMessage" aria-live="polite"></p>
     <small>Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.</small>
   </section>
 
   <section id="prehrana" class="panel">
     <h2>Prehrana</h2>
-    <p>Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa.
+    <p>
+      Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa.
       Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe
-      ili posebne prehrambene potrebe.</p>
+      ili posebne prehrambene potrebe.
+    </p>
     <p class="notice">Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.</p>
   </section>
 
@@ -102,72 +114,82 @@
     </ul>
   </section>
 
-<section id="oprema" class="panel">
-  <h2>Osnovna oprema</h2>
-  <ul>
-    <li>Ogrlica ili oprsnica odgovarajuće veličine i povodac.</li>
-    <li>Posude za vodu i hranu te ležaj.</li>
-    <li>Četka primjerena tipu dlake i vrećice za izmet.</li>
-    <li>Provjeri da oprema dobro pristaje i da nije oštećena.</li>
-  </ul>
+  <section id="oprema" class="panel">
+    <h2>Osnovna oprema</h2>
+    <ul>
+      <li>Ogrlica ili oprsnica odgovarajuće veličine i povodac.</li>
+      <li>Posude za vodu i hranu te ležaj.</li>
+      <li>Četka primjerena tipu dlake i vrećice za izmet.</li>
+      <li>Provjeri da oprema dobro pristaje i da nije oštećena.</li>
+    </ul>
 
-  <h3>Trgovine za opremu</h3>
+    <h3>Trgovine za opremu</h3>
 
-  <h4>Hrvatska</h4>
-  <ul>
-    <li><a href="https://www.pet-centar.hr/" target="_blank" rel="noopener">Pet centar</a></li>
-    <li><a href="https://pethomeshop.hr/" target="_blank" rel="noopener">Pet Home Shop</a></li>
-  </ul>
+    <h4>Hrvatska</h4>
+    <ul>
+      <li><a href="https://www.pet-centar.hr/" target="_blank" rel="noopener">Pet centar</a></li>
+      <li><a href="https://pethomeshop.hr/" target="_blank" rel="noopener">Pet Home Shop</a></li>
+    </ul>
 
-  <h4>Njemačka</h4>
-  <ul>
-    <li><a href="https://www.fressnapf.de/" target="_blank" rel="noopener">Fressnapf</a></li>
-  </ul>
+    <h4>Njemačka</h4>
+    <ul>
+      <li><a href="https://www.fressnapf.de/" target="_blank" rel="noopener">Fressnapf</a></li>
+    </ul>
 
-  <h4>Belgija</h4>
-  <ul>
-    <li><a href="https://www.tomandco.com/" target="_blank" rel="noopener">Tom&amp;Co</a></li>
-    <li><a href="https://www.maxizoo.be/" target="_blank" rel="noopener">Maxi Zoo</a></li>
-  </ul>
+    <h4>Belgija</h4>
+    <ul>
+      <li><a href="https://www.tomandco.com/" target="_blank" rel="noopener">Tom&amp;Co</a></li>
+      <li><a href="https://www.maxizoo.be/" target="_blank" rel="noopener">Maxi Zoo</a></li>
+    </ul>
 
-  <h4>Nizozemska</h4>
-  <ul>
-    <li><a href="https://www.petsplace.nl/" target="_blank" rel="noopener">Pets Place</a></li>
-  </ul>
-</section>
-<section id="veterinar" class="panel">
-  <h2>Veterinar u blizini</h2>
-  <p>Pretraživanje veterinarskih ambulanti zasad nije uključeno.</p>
-</section>
-  <footer>Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.</footer>
+    <h4>Nizozemska</h4>
+    <ul>
+      <li><a href="https://www.petsplace.nl/" target="_blank" rel="noopener">Pets Place</a></li>
+    </ul>
+  </section>
+
+  <section id="veterinar" class="panel">
+    <h2>Veterinar u blizini</h2>
+    <p>Pretraživanje veterinarskih ambulanti zasad nije uključeno.</p>
+  </section>
+
+  <footer>
+    Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.
+  </footer>
 </main>
+
 <script>
-  window.addEventListener("error", function (e) {
-    alert("JavaScript greška: " + e.message + "\nRedak: " + e.lineno);
+  window.addEventListener("error", function (event) {
+    alert("JavaScript greška: " + event.message + "\nRedak: " + event.lineno);
   });
 
-  window.addEventListener("unhandledrejection", function (e) {
-    alert("Greška: " + (e.reason?.message || e.reason));
+  window.addEventListener("unhandledrejection", function (event) {
+    alert("Greška: " + (event.reason?.message || event.reason));
   });
-</script>
-<script>
+
   document.querySelectorAll("nav button").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll("nav button").forEach(b =>
-        b.setAttribute("aria-selected", String(b === button)));
-      document.querySelectorAll(".panel").forEach(panel =>
-        panel.classList.toggle("active", panel.id === button.dataset.tab));
+      document.querySelectorAll("nav button").forEach(item => {
+        item.setAttribute("aria-selected", String(item === button));
+      });
+
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === button.dataset.tab);
+      });
     });
   });
 
   document.getElementById("symptomForm").addEventListener("submit", event => {
     event.preventDefault();
+
     const form = new FormData(event.target);
     const serious = form.getAll("serious").length > 0;
     const hasSymptoms = form.getAll("symptom").length > 0;
     const result = document.getElementById("symptomResult");
+
     result.hidden = false;
     result.className = "result" + (serious ? " urgent" : "");
+
     result.textContent = serious
       ? "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa."
       : hasSymptoms
@@ -175,121 +197,152 @@
         : "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.";
   });
 
-  const fields = ["dogName", "breed", "age", "weight"];
-  const saved = JSON.parse(localStorage.getItem("ben-dog-profile") || "{}");
-  fields.forEach(id => { document.getElementById(id).value = saved[id] || ""; });
+  const profileFields = ["dogName", "breed", "age", "weight"];
+  const savedProfile = JSON.parse(localStorage.getItem("ben-dog-profile") || "{}");
+
+  profileFields.forEach(id => {
+    document.getElementById(id).value = savedProfile[id] || "";
+  });
+
   document.getElementById("saveProfile").addEventListener("click", () => {
     const profile = {};
-    fields.forEach(id => profile[id] = document.getElementById(id).value);
+
+    profileFields.forEach(id => {
+      profile[id] = document.getElementById(id).value;
+    });
+
     localStorage.setItem("ben-dog-profile", JSON.stringify(profile));
-    document.getElementById("saveMessage").textContent = "Profil je spremljen na ovom uređaju.";
+    document.getElementById("saveMessage").textContent =
+      "Profil je spremljen na ovom uređaju.";
   });
 
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () =>
-      navigator.serviceWorker.register("./service-worker.js").catch(console.error));
-  }const benTranslations = {
-  en: {
-    "Praktični vodič za brigu o psu": "A practical guide to caring for your dog",
-    "Jezik / Language / Sprache": "Language",
-    "Simptomi": "Symptoms",
-    "Profil psa": "Dog profile",
-    "Prehrana": "Food",
-    "Njega": "Care",
-    "Oprema": "Equipment",
-    "Veterinar u blizini": "Veterinarian nearby",
-    "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Searching for veterinary clinics is not currently available.",
-    "Što primjećujete?": "What have you noticed?",
-    "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben does not diagnose or replace a veterinarian. If your dog is in serious distress, call a veterinarian or emergency veterinary service immediately.",
-    "Otežano disanje ili gušenje": "Difficulty breathing or choking",
-    "Kolaps, gubitak svijesti ili napadaj": "Collapse, loss of consciousness, or seizure",
-    "Jako krvarenje ili ozbiljna ozljeda": "Heavy bleeding or serious injury",
-    "Povraćanje ili proljev": "Vomiting or diarrhea",
-    "Promjena apetita ili žeđi": "Change in appetite or thirst",
-    "Šepanje ili neuobičajena bol": "Limping or unusual pain",
-    "Dodatne napomene (po želji)": "Additional notes (optional)",
-    "Prikaži sljedeći korak": "Show next step",
-    "Ime": "Name",
-    "Pasmina": "Breed",
-    "Dob (godine)": "Age (years)",
-    "Težina (kg)": "Weight (kg)",
-    "Spremi profil na ovom uređaju": "Save profile on this device",
-    "Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.": "The profile is saved only in this device's browser; there is no account or syncing.",
-    "Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa. Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe ili posebne prehrambene potrebe.": "Food choice depends on your dog's age, size, health, and activity. Introduce changes gradually and ask a veterinarian if your dog has health problems or special dietary needs.",
-    "Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.": "Do not give your dog medicines intended for people unless a veterinarian specifically instructs you to.",
-    "Higijena i njega": "Hygiene and care",
-    "Redovito provjeravaj uši, šape, kožu i dlaku.": "Regularly check your dog's ears, paws, skin, and coat.",
-    "Njegu zubi i noktiju prilagodi psu; pitaj veterinara ako nisi siguran.": "Adapt dental and nail care to your dog; ask a veterinarian if you are unsure.",
-    "Kupanje i četkanje ovise o tipu dlake i potrebama psa.": "Bathing and brushing depend on your dog's coat type and needs.",
-    "Osnovna oprema": "Basic equipment",
-    "Ogrlica ili oprsnica odgovarajuće veličine i povodac.": "A properly sized collar or harness and a leash.",
-    "Posude za vodu i hranu te ležaj.": "Bowls for water and food, and a bed.",
-    "Četka primjerena tipu dlake i vrećice za izmet.": "A brush suited to the coat type and waste bags.",
-    "Provjeri da oprema dobro pristaje i da nije oštećena.": "Check that the equipment fits well and is not damaged.",
-    "Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.": "Ben is an informational guide, not a veterinarian. For serious signs, contact veterinary help immediately.",
-    "Ime psa": "Dog's name",
-    "Npr. bostonski terijer": "e.g. Boston Terrier",
-    "Što ste primijetili i kada?": "What did you notice, and when?",
-    "Profil je spremljen na ovom uređaju.": "The profile has been saved on this device.",
-    "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Contact a veterinarian or emergency veterinary service immediately. This form cannot assess your dog's condition.",
-    "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "This form cannot determine the cause of symptoms. Monitor your dog and arrange an appointment; if the condition worsens or you are concerned, contact a veterinarian as soon as possible.",
-    "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Select what you have noticed. If you are concerned about your dog, call a veterinarian."
-  },
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("./service-worker.js")
+        .catch(console.error);
+    });
+  }
 
-  de: {
-    "Praktični vodič za brigu o psu": "Praktischer Ratgeber zur Hundepflege",
-    "Jezik / Language / Sprache": "Sprache",
-    "Simptomi": "Symptome",
-    "Profil psa": "Hundeprofil",
-    "Prehrana": "Ernährung",
-    "Njega": "Pflege",
-    "Oprema": "Ausstattung",
-    "Veterinar u blizini": "Tierarzt in der Nähe",
-    "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Die Suche nach Tierarztpraxen ist derzeit noch nicht verfügbar.",
-    "Što primjećujete?": "Was ist Ihnen aufgefallen?",
-    "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn Ihr Hund in ernsthafter Not ist, rufen Sie sofort einen Tierarzt oder tierärztlichen Notdienst an.",
-    "Otežano disanje ili gušenje": "Atemnot oder Ersticken",
-    "Kolaps, gubitak svijesti ili napadaj": "Zusammenbruch, Bewusstlosigkeit oder Krampfanfall",
-    "Jako krvarenje ili ozbiljna ozljeda": "Starke Blutung oder schwere Verletzung",
-    "Povraćanje ili proljev": "Erbrechen oder Durchfall",
-    "Promjena apetita ili žeđi": "Veränderung von Appetit oder Durst",
-    "Šepanje ili neuobičajena bol": "Hinken oder ungewöhnliche Schmerzen",
-    "Dodatne napomene (po želji)": "Zusätzliche Hinweise (optional)",
-    "Prikaži sljedeći korak": "Nächsten Schritt anzeigen",
-    "Ime": "Name",
-    "Pasmina": "Rasse",
-    "Dob (godine)": "Alter (Jahre)",
-    "Težina (kg)": "Gewicht (kg)",
-    "Spremi profil na ovom uređaju": "Profil auf diesem Gerät speichern",
-    "Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.": "Das Profil wird nur im Browser dieses Geräts gespeichert; es gibt kein Konto und keine Synchronisierung.",
-    "Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa. Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe ili posebne prehrambene potrebe.": "Die Futterwahl hängt von Alter, Größe, Gesundheit und Aktivität Ihres Hundes ab. Führen Sie Änderungen schrittweise ein und fragen Sie einen Tierarzt, wenn Ihr Hund gesundheitliche Probleme oder besondere Ernährungsbedürfnisse hat.",
-    "Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.": "Geben Sie Ihrem Hund keine Medikamente für Menschen, außer ein Tierarzt hat dies ausdrücklich angewiesen.",
-    "Higijena i njega": "Hygiene und Pflege",
-    "Redovito provjeravaj uši, šape, kožu i dlaku.": "Kontrollieren Sie regelmäßig Ohren, Pfoten, Haut und Fell Ihres Hundes.",
-    "Njegu zubi i noktiju prilagodi psu; pitaj veterinara ako nisi siguran.": "Passen Sie Zahn- und Krallenpflege an Ihren Hund an; fragen Sie einen Tierarzt, wenn Sie unsicher sind.",
-    "Kupanje i četkanje ovise o tipu dlake i potrebama psa.": "Baden und Bürsten hängen von Felltyp und Bedürfnissen Ihres Hundes ab.",
-    "Osnovna oprema": "Grundausstattung",
-    "Ogrlica ili oprsnica odgovarajuće veličine i povodac.": "Ein passend sitzendes Halsband oder Geschirr und eine Leine.",
-    "Posude za vodu i hranu te ležaj.": "Näpfe für Wasser und Futter sowie ein Hundebett.",
-    "Četka primjerena tipu dlake i vrećice za izmet.": "Eine Bürste passend zum Felltyp und Kotbeutel.",
-    "Provjeri da oprema dobro pristaje i da nije oštećena.": "Prüfen Sie, ob die Ausstattung gut sitzt und nicht beschädigt ist.",
-    "Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.": "Ben ist ein Informationsratgeber, kein Tierarzt. Bei ernsten Anzeichen wenden Sie sich sofort an tierärztliche Hilfe.",
-    "Ime psa": "Name des Hundes",
-    "Npr. bostonski terijer": "z. B. Boston Terrier",
-    "Što ste primijetili i kada?": "Was haben Sie bemerkt und wann?",
-    "Profil je spremljen na ovom uređaju.": "Das Profil wurde auf diesem Gerät gespeichert.",
-    "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Kontaktieren Sie sofort einen Tierarzt oder tierärztlichen Notdienst. Dieses Formular kann den Zustand Ihres Hundes nicht beurteilen.",
-        "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "Dieses Formular kann die Ursache der Symptome nicht feststellen. Beobachten Sie Ihren Hund und vereinbaren Sie einen Termin. Wenn sich sein Zustand verschlechtert oder Sie besorgt sind, kontaktieren Sie so bald wie möglich einen Tierarzt.",
-    "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Wählen Sie aus, was Ihnen aufgefallen ist. Wenn Sie sich Sorgen um Ihren Hund machen, rufen Sie einen Tierarzt an."
+  const benTranslations = {
+    en: {
+      "Praktični vodič za brigu o psu": "A practical guide to caring for your dog",
+      "Jezik / Language / Sprache": "Language",
+      "Simptomi": "Symptoms",
+      "Profil psa": "Dog profile",
+      "Prehrana": "Food",
+      "Njega": "Care",
+      "Oprema": "Equipment",
+      "Veterinar u blizini": "Veterinarian nearby",
+      "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Searching for veterinary clinics is not currently available.",
+      "Što primjećujete?": "What have you noticed?",
+      "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben does not diagnose or replace a veterinarian. If your dog is in serious distress, call a veterinarian or emergency veterinary service immediately.",
+      "Otežano disanje ili gušenje": "Difficulty breathing or choking",
+      "Kolaps, gubitak svijesti ili napadaj": "Collapse, loss of consciousness, or seizure",
+      "Jako krvarenje ili ozbiljna ozljeda": "Heavy bleeding or serious injury",
+      "Povraćanje ili proljev": "Vomiting or diarrhea",
+      "Promjena apetita ili žeđi": "Change in appetite or thirst",
+      "Šepanje ili neuobičajena bol": "Limping or unusual pain",
+      "Dodatne napomene (po želji)": "Additional notes (optional)",
+      "Prikaži sljedeći korak": "Show next step",
+      "Ime": "Name",
+      "Pasmina": "Breed",
+      "Dob (godine)": "Age (years)",
+      "Težina (kg)": "Weight (kg)",
+      "Spremi profil na ovom uređaju": "Save profile on this device",
+      "Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.": "The profile is saved only in this device's browser; there is no account or syncing.",
+      "Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa. Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe ili posebne prehrambene potrebe.": "Food choice depends on your dog's age, size, health, and activity. Introduce changes gradually and ask a veterinarian if your dog has health problems or special dietary needs.",
+      "Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.": "Do not give your dog medicines intended for people unless a veterinarian specifically instructs you to.",
+      "Higijena i njega": "Hygiene and care",
+      "Redovito provjeravaj uši, šape, kožu i dlaku.": "Regularly check your dog's ears, paws, skin, and coat.",
+      "Njegu zubi i noktiju prilagodi psu; pitaj veterinara ako nisi siguran.": "Adapt dental and nail care to your dog; ask a veterinarian if you are unsure.",
+      "Kupanje i četkanje ovise o tipu dlake i potrebama psa.": "Bathing and brushing depend on your dog's coat type and needs.",
+      "Osnovna oprema": "Basic equipment",
+      "Trgovine za opremu": "Pet supply stores",
+      "Hrvatska": "Croatia",
+      "Njemačka": "Germany",
+      "Belgija": "Belgium",
+      "Nizozemska": "The Netherlands",
+      "Ogrlica ili oprsnica odgovarajuće veličine i povodac.": "A properly sized collar or harness and a leash.",
+      "Posude za vodu i hranu te ležaj.": "Bowls for water and food, and a bed.",
+      "Četka primjerena tipu dlake i vrećice za izmet.": "A brush suited to the coat type and waste bags.",
+      "Provjeri da oprema dobro pristaje i da nije oštećena.": "Check that the equipment fits well and is not damaged.",
+      "Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.": "Ben is an informational guide, not a veterinarian. For serious signs, contact veterinary help immediately.",
+      "Ime psa": "Dog's name",
+      "Npr. bostonski terijer": "e.g. Boston Terrier",
+      "Što ste primijetili i kada?": "What did you notice, and when?",
+      "Profil je spremljen na ovom uređaju.": "The profile has been saved on this device.",
+      "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Contact a veterinarian or emergency veterinary service immediately. This form cannot assess your dog's condition.",
+      "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "This form cannot determine the cause of symptoms. Monitor your dog and arrange an appointment; if the condition worsens or you are concerned, contact a veterinarian as soon as possible.",
+      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Select what you have noticed. If you are concerned about your dog, call a veterinarian."
+    },
+
+    de: {
+      "Praktični vodič za brigu o psu": "Praktischer Ratgeber zur Hundepflege",
+      "Jezik / Language / Sprache": "Sprache",
+      "Simptomi": "Symptome",
+      "Profil psa": "Hundeprofil",
+      "Prehrana": "Ernährung",
+      "Njega": "Pflege",
+      "Oprema": "Ausstattung",
+      "Veterinar u blizini": "Tierarzt in der Nähe",
+      "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Die Suche nach Tierarztpraxen ist derzeit noch nicht verfügbar.",
+      "Što primjećujete?": "Was ist Ihnen aufgefallen?",
+      "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn Ihr Hund in ernsthafter Not ist, rufen Sie sofort einen Tierarzt oder tierärztlichen Notdienst an.",
+      "Otežano disanje ili gušenje": "Atemnot oder Ersticken",
+      "Kolaps, gubitak svijesti ili napadaj": "Zusammenbruch, Bewusstlosigkeit oder Krampfanfall",
+      "Jako krvarenje ili ozbiljna ozljeda": "Starke Blutung oder schwere Verletzung",
+      "Povraćanje ili proljev": "Erbrechen oder Durchfall",
+      "Promjena apetita ili žeđi": "Veränderung von Appetit oder Durst",
+      "Šepanje ili neuobičajena bol": "Hinken oder ungewöhnliche Schmerzen",
+      "Dodatne napomene (po želji)": "Zusätzliche Hinweise (optional)",
+      "Prikaži sljedeći korak": "Nächsten Schritt anzeigen",
+      "Ime": "Name",
+      "Pasmina": "Rasse",
+      "Dob (godine)": "Alter (Jahre)",
+      "Težina (kg)": "Gewicht (kg)",
+      "Spremi profil na ovom uređaju": "Profil auf diesem Gerät speichern",
+      "Profil se sprema samo u pregledniku ovog uređaja; nema računa ni sinkronizacije.": "Das Profil wird nur im Browser dieses Geräts gespeichert; es gibt kein Konto und keine Synchronisierung.",
+      "Odabir hrane ovisi o dobi, veličini, zdravlju i aktivnosti psa. Uvodi promjene postupno i pitaj veterinara ako pas ima zdravstvene tegobe ili posebne prehrambene potrebe.": "Die Futterwahl hängt von Alter, Größe, Gesundheit und Aktivität Ihres Hundes ab. Führen Sie Änderungen schrittweise ein und fragen Sie einen Tierarzt, wenn Ihr Hund gesundheitliche Probleme oder besondere Ernährungsbedürfnisse hat.",
+      "Ne daj psu lijekove namijenjene ljudima bez izričite upute veterinara.": "Geben Sie Ihrem Hund keine Medikamente für Menschen, außer ein Tierarzt hat dies ausdrücklich angewiesen.",
+      "Higijena i njega": "Hygiene und Pflege",
+      "Redovito provjeravaj uši, šape, kožu i dlaku.": "Kontrollieren Sie regelmäßig Ohren, Pfoten, Haut und Fell Ihres Hundes.",
+      "Njegu zubi i noktiju prilagodi psu; pitaj veterinara ako nisi siguran.": "Passen Sie Zahn- und Krallenpflege an Ihren Hund an; fragen Sie einen Tierarzt, wenn Sie unsicher sind.",
+      "Kupanje i četkanje ovise o tipu dlake i potrebama psa.": "Baden und Bürsten hängen von Felltyp und Bedürfnissen Ihres Hundes ab.",
+      "Osnovna oprema": "Grundausstattung",
+      "Trgovine za opremu": "Geschäfte für Haustierbedarf",
+      "Hrvatska": "Kroatien",
+      "Njemačka": "Deutschland",
+      "Belgija": "Belgien",
+      "Nizozemska": "Niederlande",
+      "Ogrlica ili oprsnica odgovarajuće veličine i povodac.": "Ein passend sitzendes Halsband oder Geschirr und eine Leine.",
+      "Posude za vodu i hranu te ležaj.": "Näpfe für Wasser und Futter sowie ein Hundebett.",
+      "Četka primjerena tipu dlake i vrećice za izmet.": "Eine Bürste passend zum Felltyp und Kotbeutel.",
+      "Provjeri da oprema dobro pristaje i da nije oštećena.": "Prüfen Sie, ob die Ausstattung gut sitzt und nicht beschädigt ist.",
+      "Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.": "Ben ist ein Informationsratgeber, kein Tierarzt. Bei ernsten Anzeichen wenden Sie sich sofort an tierärztliche Hilfe.",
+      "Ime psa": "Name des Hundes",
+      "Npr. bostonski terijer": "z. B. Boston Terrier",
+      "Što ste primijetili i kada?": "Was haben Sie bemerkt und wann?",
+      "Profil je spremljen na ovom uređaju.": "Das Profil wurde auf diesem Gerät gespeichert.",
+      "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Kontaktieren Sie sofort einen Tierarzt oder tierärztlichen Notdienst. Dieses Formular kann den Zustand Ihres Hundes nicht beurteilen.",
+      "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "Dieses Formular kann die Ursache der Symptome nicht feststellen. Beobachten Sie Ihren Hund und vereinbaren Sie einen Termin. Wenn sich sein Zustand verschlechtert oder Sie besorgt sind, kontaktieren Sie so bald wie möglich einen Tierarzt.",
+      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Wählen Sie aus, was Ihnen aufgefallen ist. Wenn Sie sich Sorgen um Ihren Hund machen, rufen Sie einen Tierarzt an."
+    }
+  };
+
   function applyBenLanguage(language) {
     const translations = benTranslations[language] || {};
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
 
     while ((node = walker.nextNode())) {
-      if (node.__benOriginal === undefined) node.__benOriginal = node.nodeValue;
+      if (node.__benOriginal === undefined) {
+        node.__benOriginal = node.nodeValue;
+      }
+
       const original = node.__benOriginal;
       const key = original.trim().replace(/\s+/g, " ");
+
       if (translations[key]) {
         node.nodeValue = original.replace(original.trim(), translations[key]);
       } else {
@@ -298,13 +351,26 @@
     }
 
     const placeholders = {
-      dogName: { hr: "Ime psa", en: "Dog's name", de: "Name des Hundes" },
-      breed: { hr: "Npr. bostonski terijer", en: "e.g. Boston Terrier", de: "z. B. Boston Terrier" },
-      details: { hr: "Što ste primijetili i kada?", en: "What did you notice, and when?", de: "Was haben Sie bemerkt und wann?" }
+      dogName: {
+        hr: "Ime psa",
+        en: "Dog's name",
+        de: "Name des Hundes"
+      },
+      breed: {
+        hr: "Npr. bostonski terijer",
+        en: "e.g. Boston Terrier",
+        de: "z. B. Boston Terrier"
+      },
+      details: {
+        hr: "Što ste primijetili i kada?",
+        en: "What did you notice, and when?",
+        de: "Was haben Sie bemerkt und wann?"
+      }
     };
 
     Object.keys(placeholders).forEach(id => {
-      document.getElementById(id).placeholder = placeholders[id][language] || placeholders[id].hr;
+      document.getElementById(id).placeholder =
+        placeholders[id][language] || placeholders[id].hr;
     });
 
     document.documentElement.lang = language;
@@ -314,12 +380,20 @@
   const languageSelect = document.getElementById("languageSelect");
   const supportedLanguages = ["hr", "en", "de"];
   const savedLanguage = localStorage.getItem("ben-language");
-  const deviceLanguage = (navigator.language || "hr").slice(0, 2).toLowerCase();
+  const deviceLanguage = (navigator.language || "hr")
+    .slice(0, 2)
+    .toLowerCase();
+
   languageSelect.value = supportedLanguages.includes(savedLanguage)
     ? savedLanguage
-    : supportedLanguages.includes(deviceLanguage) ? deviceLanguage : "hr";
+    : supportedLanguages.includes(deviceLanguage)
+      ? deviceLanguage
+      : "hr";
 
-  languageSelect.addEventListener("change", () => applyBenLanguage(languageSelect.value));
+  languageSelect.addEventListener("change", () => {
+    applyBenLanguage(languageSelect.value);
+  });
+
   applyBenLanguage(languageSelect.value);
 </script>
 </body>
