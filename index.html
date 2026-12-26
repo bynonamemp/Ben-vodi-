@@ -22,20 +22,24 @@
       --line: #d9e0d8;
       --red: #9b2c24;
       --red-bg: #fff0ed;
+      --input-bg: #fff;
+      --result-bg: #f8faf6;
       --shadow: 0 12px 36px rgba(32, 52, 44, .08);
     }
 
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #e6eee8;
-      --muted: #b4c2b8;
-      --paper: #17221c;
-      --card: #202e26;
-      --green: #4b956b;
-      --green-dark: #387a55;
-      --line: #405146;
-      --red: #ffb1a6;
-      --red-bg: #462a28;
+      --ink: #e8efe9;
+      --muted: #b1c0b5;
+      --paper: #17211c;
+      --card: #202d26;
+      --green: #76bd91;
+      --green-dark: #91d2a8;
+      --line: #3b4c42;
+      --red: #ffb4a9;
+      --red-bg: #3a2422;
+      --input-bg: #18221c;
+      --result-bg: #1a261f;
       --shadow: 0 12px 36px rgba(0, 0, 0, .2);
     }
 
@@ -47,6 +51,8 @@
       background: var(--paper);
       font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+
+    [hidden] { display: none !important; }
 
     main {
       width: min(760px, calc(100% - 28px));
@@ -80,36 +86,21 @@
     .subtitle, .help, .fine { color: var(--muted); }
     .subtitle { margin-bottom: 0; }
 
-    .language {
-      margin-left: auto;
-      align-self: flex-start;
-      min-width: 105px;
-    }
-
     label {
       display: block;
       font-weight: 650;
       margin-bottom: 6px;
     }
 
-    input, select, textarea, button {
-      font: inherit;
-    }
+    input, select, textarea, button { font: inherit; }
 
     input[type="text"], input[type="number"], select, textarea {
       width: 100%;
-      border: 1px solid #b9c7bd;
+      border: 1px solid var(--line);
       border-radius: 11px;
       padding: 11px 12px;
       color: var(--ink);
-      background: var(--card);
-    }
-
-    :root[data-theme="dark"] input[type="text"],
-    :root[data-theme="dark"] input[type="number"],
-    :root[data-theme="dark"] select,
-    :root[data-theme="dark"] textarea {
-      border-color: var(--line);
+      background: var(--input-bg);
     }
 
     textarea {
@@ -130,6 +121,26 @@
 
     .field { margin-bottom: 14px; }
     .help { font-size: .91rem; margin: 5px 0 0; }
+
+    .welcome {
+      padding: clamp(22px, 6vw, 38px);
+    }
+
+    .welcome h2 {
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .welcome-copy {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .welcome-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
 
     .urgent-list {
       display: grid;
@@ -175,9 +186,7 @@
       gap: 12px;
     }
 
-    input[type="file"] {
-      max-width: 100%;
-    }
+    input[type="file"] { max-width: 100%; }
 
     #preview {
       display: none;
@@ -186,37 +195,42 @@
       object-fit: contain;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: var(--card);
+      background: var(--input-bg);
     }
 
     button {
       border: 0;
       border-radius: 12px;
       padding: 12px 18px;
-      color: white;
-      background: var(--green);
+      color: #fff;
+      background: #286347;
       font-weight: 750;
       cursor: pointer;
     }
 
-    button:hover { background: var(--green-dark); }
+    :root[data-theme="dark"] button {
+      color: #142019;
+      background: #91d2a8;
+    }
+
+    button:hover { background: #1d4c35; }
+
+    :root[data-theme="dark"] button:hover {
+      background: #b0e5bf;
+    }
+
     button:disabled { opacity: .6; cursor: wait; }
 
     .secondary {
       color: var(--green-dark);
-      background: #e8f1e9;
+      background: var(--result-bg);
       padding: 8px 12px;
+      border: 1px solid var(--line);
     }
 
-    .secondary:hover { background: #dcebdd; }
-
-    :root[data-theme="dark"] .secondary {
+    .secondary:hover {
       color: var(--ink);
-      background: #35493b;
-    }
-
-    :root[data-theme="dark"] .secondary:hover {
-      background: #405847;
+      background: var(--line);
     }
 
     .consent {
@@ -246,30 +260,18 @@
       display: none;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: var(--paper);
+      background: var(--result-bg);
       padding: 16px;
     }
 
     #result.visible { display: block; }
     .fine { font-size: .88rem; margin: 14px 0 0; }
 
-    .welcome-copy {
-      max-width: 55ch;
-    }
-
-    .start-button {
-      margin-top: 6px;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
     @media (max-width: 560px) {
       main { margin-top: 14px; }
       header, section { padding: 17px; border-radius: 16px; }
-      .grid { grid-template-columns: 1fr; gap: 0; }
-      .language { min-width: 88px; }
+      .grid, .welcome-controls { grid-template-columns: 1fr; gap: 0; }
+      .welcome-controls { gap: 12px; }
       .logo { width: 52px; height: 52px; flex-basis: 52px; }
     }
   </style>
@@ -283,34 +285,37 @@
       <h1>Ben</h1>
       <p class="subtitle" data-t="subtitle"></p>
     </div>
-    <div class="language">
-      <label for="language" data-t="languageLabel"></label>
-      <select id="language">
-        <option value="hr">Hrvatski</option>
-        <option value="en">English</option>
-        <option value="de">Deutsch</option>
-      </select>
-    </div>
   </header>
 
-  <section id="welcome">
+  <section id="welcome" class="welcome">
     <h2 data-t="welcomeTitle"></h2>
-    <p class="help welcome-copy" data-t="welcomeHelp"></p>
+    <p class="welcome-copy" data-t="welcomeText"></p>
 
-    <div class="field">
-      <label for="theme" data-t="themeLabel"></label>
-      <select id="theme">
-        <option value="light" data-t="themeLight"></option>
-        <option value="dark" data-t="themeDark"></option>
-      </select>
+    <div class="welcome-controls">
+      <div>
+        <label for="language" data-t="languageLabel"></label>
+        <select id="language">
+          <option value="hr">Hrvatski</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="theme" data-t="themeLabel"></label>
+        <select id="theme">
+          <option value="light" data-t="lightTheme"></option>
+          <option value="dark" data-t="darkTheme"></option>
+        </select>
+      </div>
     </div>
 
-    <button id="start" class="start-button" type="button" data-t="startButton"></button>
+    <button id="start" type="button" data-t="startButton"></button>
   </section>
 
   <div id="appContent" hidden>
     <section>
-      <h2 id="profileHeading" tabindex="-1" data-t="profileTitle"></h2>
+      <h2 data-t="profileTitle"></h2>
       <p class="help" data-t="profileHelp"></p>
 
       <div class="grid">
@@ -375,22 +380,21 @@
 (() => {
   "use strict";
 
-  // Worker URL koji je dogovoren za ovaj projekt.
-  const BEN_API_URL = "https://ben-api.bynoname-mp.workers.dev";
+  const BEN_API_URL = "https://ben-api.bynoname-mp.workers.dev/analyze";
 
   const STORAGE_LANG = "ben-language";
-  const STORAGE_PROFILE = "ben-profile";
   const STORAGE_THEME = "ben-theme";
+  const STORAGE_PROFILE = "ben-profile";
 
   const text = {
     hr: {
       subtitle: "Vodič za brigu o psu",
+      welcomeTitle: "Dobro došao u Ben",
+      welcomeText: "Prije nego što počneš, odaberi jezik i izgled aplikacije.",
       languageLabel: "Jezik",
-      welcomeTitle: "Dobro došao u Bena",
-      welcomeHelp: "Prije početka odaberi jezik i izgled aplikacije.",
       themeLabel: "Tema",
-      themeLight: "Svijetla",
-      themeDark: "Tamna",
+      lightTheme: "Svijetla",
+      darkTheme: "Tamna",
       startButton: "Počni",
       profileTitle: "Profil psa",
       profileHelp: "Profil ostaje spremljen samo u ovom pregledniku.",
@@ -433,12 +437,12 @@
     },
     en: {
       subtitle: "A guide to caring for your dog",
-      languageLabel: "Language",
       welcomeTitle: "Welcome to Ben",
-      welcomeHelp: "Choose your language and the app's appearance before you begin.",
+      welcomeText: "Choose your language and app appearance before you begin.",
+      languageLabel: "Language",
       themeLabel: "Theme",
-      themeLight: "Light",
-      themeDark: "Dark",
+      lightTheme: "Light",
+      darkTheme: "Dark",
       startButton: "Start",
       profileTitle: "Dog profile",
       profileHelp: "The profile is saved only in this browser.",
@@ -481,12 +485,12 @@
     },
     de: {
       subtitle: "Ein Ratgeber zur Hundepflege",
-      languageLabel: "Sprache",
       welcomeTitle: "Willkommen bei Ben",
-      welcomeHelp: "Wählen Sie vor dem Start die Sprache und das Erscheinungsbild der App.",
-      themeLabel: "Darstellung",
-      themeLight: "Hell",
-      themeDark: "Dunkel",
+      welcomeText: "Wählen Sie vor dem Start Ihre Sprache und das Erscheinungsbild der App.",
+      languageLabel: "Sprache",
+      themeLabel: "Design",
+      lightTheme: "Hell",
+      darkTheme: "Dunkel",
       startButton: "Starten",
       profileTitle: "Hundeprofil",
       profileHelp: "Das Profil wird nur in diesem Browser gespeichert.",
@@ -538,51 +542,46 @@
   const urgentBox = $("urgentBox");
   const resultBox = $("result");
   const statusBox = $("status");
+
   let selectedImageDataUrl = "";
 
-  function readStorage(key) {
+  function readStorage(key, fallback) {
     try {
-      return localStorage.getItem(key);
+      return localStorage.getItem(key) || fallback;
     } catch (_) {
-      return null;
+      return fallback;
     }
   }
 
-  function getLanguage() {
-    const saved = readStorage(STORAGE_LANG);
-    return text[saved] ? saved : "hr";
+  function saveStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (_) {}
   }
 
-  function getTheme() {
-    const saved = readStorage(STORAGE_THEME);
-    return saved === "dark" ? "dark" : "light";
-  }
+  let language = text[readStorage(STORAGE_LANG, "hr")]
+    ? readStorage(STORAGE_LANG, "hr")
+    : "hr";
 
-  let language = getLanguage();
+  let theme = ["light", "dark"].includes(readStorage(STORAGE_THEME, "light"))
+    ? readStorage(STORAGE_THEME, "light")
+    : "light";
 
   function tr(key) {
     return text[language][key];
   }
 
-  function applyTheme(theme) {
-    const chosenTheme = theme === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = chosenTheme;
-    themeSelect.value = chosenTheme;
+  function applyTheme() {
+    document.documentElement.dataset.theme = theme;
+    themeSelect.value = theme;
 
-    try {
-      localStorage.setItem(STORAGE_THEME, chosenTheme);
-    } catch (_) {
-      // Aplikacija i dalje radi ako je lokalna pohrana onemogućena.
-    }
-
-    const themeColor = chosenTheme === "dark" ? "#17221c" : "#f5f1e8";
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", themeColor);
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    themeColor.content = theme === "dark" ? "#17211c" : "#f5f1e8";
   }
 
   function renderLanguage() {
     document.documentElement.lang = language;
     languageSelect.value = language;
-    languageSelect.setAttribute("aria-label", tr("languageLabel"));
 
     document.querySelectorAll("[data-t]").forEach((element) => {
       const key = element.getAttribute("data-t");
@@ -702,22 +701,21 @@
 
   languageSelect.addEventListener("change", () => {
     language = text[languageSelect.value] ? languageSelect.value : "hr";
-
-    try {
-      localStorage.setItem(STORAGE_LANG, language);
-    } catch (_) {}
-
+    saveStorage(STORAGE_LANG, language);
     renderLanguage();
   });
 
   themeSelect.addEventListener("change", () => {
-    applyTheme(themeSelect.value);
+    theme = themeSelect.value === "dark" ? "dark" : "light";
+    saveStorage(STORAGE_THEME, theme);
+    applyTheme();
   });
 
   $("start").addEventListener("click", () => {
     $("welcome").hidden = true;
     $("appContent").hidden = false;
-    $("profileHeading").focus();
+    $("dogName").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   ["dogName", "breed", "age", "weight"].forEach((id) => {
@@ -802,7 +800,7 @@
     statusBox.textContent = tr("analyzing");
 
     try {
-      const response = await fetch(`${BEN_API_URL}/analyze`, {
+      const response = await fetch(BEN_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -841,8 +839,8 @@
   });
 
   loadProfile();
-  applyTheme(getTheme());
   renderLanguage();
+  applyTheme();
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", () => {
