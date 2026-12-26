@@ -1,6 +1,12 @@
-const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./20200508_142901.jpg"
-].map(path => new URL(path, self.registration.scope).href);
+let saved = {};
+
+try {
+  const parsed = JSON.parse(localStorage.getItem("ben-dog-profile") || "{}");
+  if (parsed && typeof parsed === "object") saved = parsed;
+} catch (error) {
+  console.warn("Spremljeni profil nije valjan; učitavam prazan profil.", error);
+}
+
+fields.forEach(id => {
+  document.getElementById(id).value = saved[id] ?? "";
+});
