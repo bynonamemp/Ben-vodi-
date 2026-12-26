@@ -7,13 +7,14 @@
 
   <style>
     :root {
-      --zelena: #34785b;
-      --zelena-tamna: #24563f;
-      --krem: #f6f3eb;
-      --bijela: #ffffff;
-      --tekst: #26352d;
-      --muted: #64746b;
-      --obrub: #dce5dd;
+      --blue: #78c9f3;
+      --blue-dark: #176b98;
+      --blue-pale: #e8f7ff;
+      --blue-light: #f4fbff;
+      --text: #183747;
+      --muted: #58717e;
+      --white: #fff;
+      --border: #c7e8f7;
     }
 
     * {
@@ -22,94 +23,119 @@
 
     body {
       margin: 0;
-      background: var(--krem);
-      color: var(--tekst);
+      color: var(--text);
+      background: var(--blue-light);
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
 
     header {
-      padding: 32px 20px;
-      background: var(--zelena);
-      color: var(--bijela);
+      padding: 28px 18px;
+      background: var(--blue);
       text-align: center;
     }
 
+    .header-row {
+      width: min(1000px, 100%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
     header h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0;
+      color: #103e58;
     }
 
     header p {
-      margin: 0;
+      margin: 6px 0 0;
+    }
+
+    .language-control {
+      min-width: 150px;
+      text-align: left;
     }
 
     main {
-      width: min(900px, calc(100% - 32px));
-      margin: 28px auto;
+      width: min(1000px, calc(100% - 28px));
+      margin: 24px auto;
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
-    nav button {
-      padding: 11px 15px;
-      border: 2px solid var(--zelena);
-      border-radius: 999px;
-      background: var(--bijela);
-      color: var(--zelena-tamna);
-      font-size: 1rem;
-      font-weight: 700;
+    button,
+    .button-link {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 2px solid var(--blue-dark);
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--blue-dark);
+      font: inherit;
+      font-weight: bold;
+      text-decoration: none;
       cursor: pointer;
     }
 
-    nav button:hover,
-    nav button:focus-visible {
-      background: #e7f1e9;
+    button:hover,
+    button:focus-visible,
+    .button-link:hover,
+    .button-link:focus-visible {
+      background: var(--blue-pale);
     }
 
-    nav button.active {
-      background: var(--zelena);
-      color: var(--bijela);
+    nav button.active,
+    .primary {
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+
+    nav button.active:hover,
+    .primary:hover {
+      background: #105778;
     }
 
     section {
-      padding: 24px;
-      border: 1px solid var(--obrub);
-      border-radius: 18px;
-      background: var(--bijela);
-      box-shadow: 0 6px 20px rgb(25 50 35 / 6%);
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 5px 16px rgb(23 107 152 / 8%);
     }
 
     section[hidden] {
       display: none;
     }
 
+    h2, h3 {
+      color: var(--blue-dark);
+    }
+
     h2 {
       margin-top: 0;
-      color: var(--zelena-tamna);
     }
 
     label {
       display: block;
-      margin: 14px 0 6px;
-      font-weight: 700;
+      margin: 12px 0 5px;
+      font-weight: bold;
     }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
-      max-width: 520px;
-      padding: 11px 12px;
-      border: 1px solid #aebdb1;
+      max-width: 540px;
+      padding: 10px 11px;
+      border: 1px solid #9acfe9;
       border-radius: 8px;
-      background: var(--bijela);
-      color: var(--tekst);
+      background: white;
+      color: var(--text);
       font: inherit;
     }
 
@@ -120,38 +146,38 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 4px 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 4px 16px;
     }
 
-    .action {
-      display: inline-block;
+    .breed-grid, .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
       margin-top: 16px;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--zelena);
-      color: var(--bijela);
-      font: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
     }
 
-    .action:hover,
-    .action:focus-visible {
-      background: var(--zelena-tamna);
+    .breed-card, .shop-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--blue-light);
+    }
+
+    .breed-card h3, .shop-card h3 {
+      margin-top: 0;
     }
 
     .note {
       margin-top: 18px;
-      padding: 14px;
-      border-left: 4px solid #d49b37;
+      padding: 13px;
+      border-left: 4px solid var(--blue);
       border-radius: 6px;
-      background: #fff8e9;
+      background: var(--blue-pale);
     }
 
-    .muted {
+    .status {
+      min-height: 1.5em;
       color: var(--muted);
     }
 
@@ -160,181 +186,419 @@
       color: var(--muted);
       text-align: center;
     }
+
+    @media (max-width: 600px) {
+      .header-row {
+        flex-direction: column;
+      }
+
+      .language-control {
+        width: 100%;
+        text-align: center;
+      }
+
+      .language-control select {
+        max-width: 220px;
+      }
+    }
   </style>
 </head>
 
 <body>
   <header>
-    <h1>🐾 Moj pas</h1>
-    <p>Jednostavno mjesto za informacije i bilješke o tvom psu.</p>
+    <div class="header-row">
+      <div>
+        <h1 data-i18n="title">🐾 Moj pas</h1>
+        <p data-i18n="subtitle">Informacije i korisni alati za tvog psa.</p>
+      </div>
+
+      <div class="language-control">
+        <label for="language" data-i18n="languageLabel">Jezik</label>
+        <select id="language" aria-label="Odaberi jezik">
+          <option value="hr">Hrvatski</option>
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </div>
   </header>
 
   <main>
     <nav aria-label="Glavni izbornik">
-      <button type="button" class="active" data-tab="profil" aria-selected="true">Profil psa</button>
-      <button type="button" data-tab="pasmine" aria-selected="false">Pasmine</button>
-      <button type="button" data-tab="hrana" aria-selected="false">Hrana</button>
-      <button type="button" data-tab="oprema" aria-selected="false">Oprema i igračke</button>
-      <button type="button" data-tab="veterinar" aria-selected="false">Veterinar u blizini</button>
-      <button type="button" data-tab="simptomi" aria-selected="false">Problemi i simptomi</button>
+      <button type="button" class="active" data-tab="profile" data-i18n="navProfile">Profil psa</button>
+      <button type="button" data-tab="breeds" data-i18n="navBreeds">Pasmine</button>
+      <button type="button" data-tab="food" data-i18n="navFood">Hrana</button>
+      <button type="button" data-tab="gear" data-i18n="navGear">Oprema i igračke</button>
+      <button type="button" data-tab="vet" data-i18n="navVet">Veterinar u blizini</button>
+      <button type="button" data-tab="symptoms" data-i18n="navSymptoms">Problemi i simptomi</button>
     </nav>
 
-    <section id="profil" role="tabpanel">
-      <h2>Profil psa</h2>
-      <p>Unesi osnovne podatke o svom psu. Podaci se spremaju u ovom pregledniku.</p>
+    <section id="profile" class="panel">
+      <h2 data-i18n="profileTitle">Profil psa</h2>
+      <p data-i18n="profileIntro">Unesi podatke o svom psu. Spremaju se samo u ovom pregledniku.</p>
 
       <form id="profileForm">
         <div class="form-grid">
           <div>
-            <label for="dogName">Ime psa</label>
-            <input id="dogName" name="dogName" type="text" placeholder="Npr. Luna">
+            <label for="dogName" data-i18n="nameLabel">Ime psa</label>
+            <input id="dogName" type="text" autocomplete="off">
           </div>
-
           <div>
-            <label for="dogBreed">Pasmina</label>
-            <input id="dogBreed" name="dogBreed" type="text" placeholder="Npr. labrador">
+            <label for="dogBreed" data-i18n="breedLabel">Pasmina</label>
+            <input id="dogBreed" type="text" autocomplete="off">
           </div>
-
           <div>
-            <label for="dogAge">Dob</label>
-            <input id="dogAge" name="dogAge" type="text" placeholder="Npr. 3 godine">
+            <label for="dogAge" data-i18n="ageLabel">Dob</label>
+            <input id="dogAge" type="text" autocomplete="off">
           </div>
-
           <div>
-            <label for="dogWeight">Težina</label>
-            <input id="dogWeight" name="dogWeight" type="text" placeholder="Npr. 12 kg">
+            <label for="dogWeight" data-i18n="weightLabel">Težina</label>
+            <input id="dogWeight" type="text" autocomplete="off">
           </div>
         </div>
-
-        <button class="action" type="submit">Spremi profil</button>
-        <p id="profileMessage" class="muted" aria-live="polite"></p>
+        <button class="primary" type="submit" data-i18n="saveProfile">Spremi profil</button>
+        <p id="profileStatus" class="status" aria-live="polite"></p>
       </form>
     </section>
 
-    <section id="pasmine" role="tabpanel" hidden>
-      <h2>Pasmine</h2>
-      <p>Odaberi pasminu za kratki opis. Svaki je pas jedinka, pa se karakter i potrebe mogu razlikovati.</p>
-
-      <label for="breedSelect">Odaberi pasminu</label>
-      <select id="breedSelect">
-        <option value="">Odaberi...</option>
-        <option value="Labrador retriver">Labrador retriver</option>
-        <option value="Zlatni retriver">Zlatni retriver</option>
-        <option value="Njemački ovčar">Njemački ovčar</option>
-        <option value="Pudl">Pudl</option>
-        <option value="Mješanac">Mješanac</option>
-      </select>
-
-      <p id="breedInfo" class="muted" aria-live="polite">Opis će se prikazati ovdje.</p>
+    <section id="breeds" class="panel" hidden>
+      <h2 data-i18n="breedsTitle">Pasmine pasa i osnovna njega</h2>
+      <p data-i18n="breedsIntro">Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.</p>
+      <div id="breedCards" class="breed-grid"></div>
     </section>
 
-    <section id="hrana" role="tabpanel" hidden>
-      <h2>Hrana za pse</h2>
-      <p>Odabir hrane ovisi o dobi, veličini, aktivnosti i individualnim potrebama psa.</p>
+    <section id="food" class="panel" hidden>
+      <h2 data-i18n="foodTitle">Trgovine hranom za pse</h2>
+      <p data-i18n="foodIntro">Otvori pretragu trgovina i hrane za pse.</p>
+      <div class="shop-grid">
+        <article class="shop-card">
+          <h3 data-i18n="foodShopTitle">Trgovine hranom</h3>
+          <p data-i18n="foodShopText">Potraži hranu za pse u trgovinama.</p>
+          <a id="foodShopLink" class="button-link primary" target="_blank" rel="noopener" href="#">
+            <span data-i18n="openSearch">Otvori pretragu</span>
+          </a>
+        </article>
+        <article class="shop-card">
+          <h3 data-i18n="specialFoodTitle">Posebna prehrana</h3>
+          <p data-i18n="specialFoodText">Potraži hranu za štence, starije pse ili pse s posebnim prehrambenim potrebama.</p>
+          <a id="specialFoodLink" class="button-link" target="_blank" rel="noopener" href="#">
+            <span data-i18n="openSearch">Otvori pretragu</span>
+          </a>
+        </article>
+      </div>
+      <p class="note" data-i18n="foodNote">Kod alergija ili zdravstvenih tegoba, o prehrani se savjetuj s veterinarom.</p>
+    </section>
 
-      <label for="foodType">Što želiš istražiti?</label>
-      <select id="foodType">
-        <option value="suha hrana za pse">Suha hrana</option>
-        <option value="mokra hrana za pse">Mokra hrana</option>
-        <option value="hrana za štence">Hrana za štence</option>
-        <option value="hrana za starije pse">Hrana za starije pse</option>
-        <option value="poslastice za pse">Poslastice</option>
-        <option value="hrana za pse s alergijama">Hrana kod alergija</option>
-      </select>
+    <section id="gear" class="panel" hidden>
+      <h2 data-i18n="gearTitle">Trgovine opremom i igračkama</h2>
+      <p data-i18n="gearIntro">Otvori pretragu trgovina s opremom za pse.</p>
+      <div class="shop-grid">
+        <article class="shop-card">
+          <h3 data-i18n="gearShopTitle">Oprema za pse</h3>
+          <p data-i18n="gearShopText">Povodci, oprsnice, ogrlice, ležajevi i zdjelice.</p>
+          <a id="gearShopLink" class="button-link primary" target="_blank" rel="noopener" href="#">
+            <span data-i18n="openSearch">Otvori pretragu</span>
+          </a>
+        </article>
+        <article class="shop-card">
+          <h3 data-i18n="toyShopTitle">Igračke za pse</h3>
+          <p data-i18n="toyShopText">Potraži igračke primjerene veličini i navikama psa.</p>
+          <a id="toyShopLink" class="button-link" target="_blank" rel="noopener" href="#">
+            <span data-i18n="openSearch">Otvori pretragu</span>
+          </a>
+        </article>
+      </div>
+    </section>
 
-      <a id="foodLink" class="action" href="#" target="_blank" rel="noopener">
-        Pronađi informacije
+    <section id="vet" class="panel" hidden>
+      <h2 data-i18n="vetTitle">Veterinar u blizini</h2>
+      <p data-i18n="vetIntro">Dopusti pristup lokaciji ili upiši grad/poštanski broj za pretragu ambulanti na karti.</p>
+
+      <button id="locationButton" class="primary" type="button" data-i18n="useLocation">
+        Pronađi veterinara prema mojoj lokaciji
+      </button>
+
+      <label for="cityInput" data-i18n="cityLabel">Ili upiši grad ili poštanski broj</label>
+      <input id="cityInput" type="text" autocomplete="postal-code">
+      <a id="cityVetLink" class="button-link" target="_blank" rel="noopener" href="#">
+        <span data-i18n="searchCity">Traži prema unesenom mjestu</span>
       </a>
 
-      <p class="note">Ako pas ima alergije, zdravstvene tegobe ili treba posebnu prehranu, zatraži savjet veterinara.</p>
+      <p id="locationStatus" class="status" aria-live="polite"></p>
+      <p class="note" data-i18n="locationNote">Lokacija se koristi za otvaranje pretrage na karti. Preglednik će tražiti tvoje dopuštenje.</p>
     </section>
 
-    <section id="oprema" role="tabpanel" hidden>
-      <h2>Oprema i igračke</h2>
-      <p>Prije kupnje provjeri veličinu, izdržljivost i sigurnost proizvoda za svog psa.</p>
-      <ul>
-        <li>Ogrlica ili dobro prilagođena oprsnica</li>
-        <li>Povodac odgovarajuće duljine</li>
-        <li>Posude za vodu i hranu</li>
-        <li>Ležaj koji odgovara veličini psa</li>
-        <li>Igračke bez lako odvojivih sitnih dijelova</li>
-        <li>Četka prilagođena vrsti dlake</li>
-      </ul>
-      <p class="muted">Redovito pregledaj igračke i ukloni one koje su oštećene.</p>
-    </section>
-
-    <section id="veterinar" role="tabpanel" hidden>
-      <h2>Veterinar u blizini</h2>
-      <p>Upiši grad ili poštanski broj kako bi otvorio/la pretragu veterinarskih ambulanti.</p>
-
-      <label for="location">Grad ili poštanski broj</label>
-      <input id="location" type="text" placeholder="Npr. Split">
-
-      <a id="vetLink" class="action" href="#" target="_blank" rel="noopener">
-        Pronađi veterinara
-      </a>
-    </section>
-
-    <section id="simptomi" role="tabpanel" hidden>
-      <h2>Problemi i simptomi</h2>
-      <p>Ako primijetiš promjenu u ponašanju ili zdravlju psa, zabilježi što se događa i kada je počelo.</p>
-
-      <label for="symptoms">Bilješke o simptomima</label>
-      <textarea id="symptoms" placeholder="Opiši što si primijetio/la..."></textarea>
-
-      <p class="note">
-        Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara.
-        Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.
-        U hitnoj situaciji nemoj čekati odgovor na internetu.
-      </p>
+    <section id="symptoms" class="panel" hidden>
+      <h2 data-i18n="symptomsTitle">Problemi i simptomi</h2>
+      <p data-i18n="symptomsIntro">Zabilježi što primjećuješ i kada su simptomi počeli.</p>
+      <label for="symptomNotes" data-i18n="notesLabel">Bilješke</label>
+      <textarea id="symptomNotes"></textarea>
+      <p class="note" data-i18n="symptomsNote">Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.</p>
     </section>
   </main>
 
-  <footer>
-    Informacije na ovoj stranici služe kao opći vodič.
-  </footer>
+  <footer data-i18n="footer">Ova stranica služi kao opći vodič.</footer>
 
   <script>
-    // Izbornik s karticama
+    const translations = {
+      hr: {
+        title: "🐾 Moj pas",
+        subtitle: "Informacije i korisni alati za tvog psa.",
+        languageLabel: "Jezik",
+        navProfile: "Profil psa",
+        navBreeds: "Pasmine",
+        navFood: "Hrana",
+        navGear: "Oprema i igračke",
+        navVet: "Veterinar u blizini",
+        navSymptoms: "Problemi i simptomi",
+        profileTitle: "Profil psa",
+        profileIntro: "Unesi podatke o svom psu. Spremaju se samo u ovom pregledniku.",
+        nameLabel: "Ime psa",
+        breedLabel: "Pasmina",
+        ageLabel: "Dob",
+        weightLabel: "Težina",
+        saveProfile: "Spremi profil",
+        saved: "Profil je spremljen u ovom pregledniku.",
+        saveError: "Profil nije moguće spremiti u ovom pregledniku.",
+        breedsTitle: "Pasmine pasa i osnovna njega",
+        breedsIntro: "Odaberi pasminu za osnovne napomene o brizi i njezi. Potrebe se razlikuju od psa do psa.",
+        careLabel: "Osnovna briga i njega:",
+        foodTitle: "Trgovine hranom za pse",
+        foodIntro: "Otvori pretragu trgovina i hrane za pse.",
+        foodShopTitle: "Trgovine hranom",
+        foodShopText: "Potraži hranu za pse u trgovinama.",
+        specialFoodTitle: "Posebna prehrana",
+        specialFoodText: "Potraži hranu za štence, starije pse ili pse s posebnim prehrambenim potrebama.",
+        foodNote: "Kod alergija ili zdravstvenih tegoba, o prehrani se savjetuj s veterinarom.",
+        gearTitle: "Trgovine opremom i igračkama",
+        gearIntro: "Otvori pretragu trgovina s opremom za pse.",
+        gearShopTitle: "Oprema za pse",
+        gearShopText: "Povodci, oprsnice, ogrlice, ležajevi i zdjelice.",
+        toyShopTitle: "Igračke za pse",
+        toyShopText: "Potraži igračke primjerene veličini i navikama psa.",
+        openSearch: "Otvori pretragu",
+        vetTitle: "Veterinar u blizini",
+        vetIntro: "Dopusti pristup lokaciji ili upiši grad/poštanski broj za pretragu ambulanti na karti.",
+        useLocation: "Pronađi veterinara prema mojoj lokaciji",
+        cityLabel: "Ili upiši grad ili poštanski broj",
+        searchCity: "Traži prema unesenom mjestu",
+        locationNote: "Lokacija se koristi za otvaranje pretrage na karti. Preglednik će tražiti tvoje dopuštenje.",
+        locationSearching: "Tražim tvoju lokaciju…",
+        locationError: "Nije moguće dohvatiti lokaciju. Provjeri dopuštenje ili upiši grad.",
+        locationUnavailable: "Ovaj preglednik ne podržava lokaciju. Upiši grad ili poštanski broj.",
+        symptomsTitle: "Problemi i simptomi",
+        symptomsIntro: "Zabilježi što primjećuješ i kada su simptomi počeli.",
+        notesLabel: "Bilješke",
+        symptomsNote: "Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.",
+        footer: "Ova stranica služi kao opći vodič."
+      },
+      de: {
+        title: "🐾 Mein Hund",
+        subtitle: "Informationen und nützliche Werkzeuge für deinen Hund.",
+        languageLabel: "Sprache",
+        navProfile: "Hundeprofil",
+        navBreeds: "Rassen",
+        navFood: "Futter",
+        navGear: "Zubehör und Spielzeug",
+        navVet: "Tierarzt in der Nähe",
+        navSymptoms: "Probleme und Symptome",
+        profileTitle: "Hundeprofil",
+        profileIntro: "Gib die Daten deines Hundes ein. Sie werden nur in diesem Browser gespeichert.",
+        nameLabel: "Name des Hundes",
+        breedLabel: "Rasse",
+        ageLabel: "Alter",
+        weightLabel: "Gewicht",
+        saveProfile: "Profil speichern",
+        saved: "Das Profil wurde in diesem Browser gespeichert.",
+        saveError: "Das Profil konnte in diesem Browser nicht gespeichert werden.",
+        breedsTitle: "Hunderassen und grundlegende Pflege",
+        breedsIntro: "Wähle eine Rasse für grundlegende Hinweise zu Pflege und Haltung. Jeder Hund ist individuell.",
+        careLabel: "Grundlegende Pflege:",
+        foodTitle: "Geschäfte für Hundefutter",
+        foodIntro: "Öffne eine Suche nach Geschäften und Hundefutter.",
+        foodShopTitle: "Futtergeschäfte",
+        foodShopText: "Suche nach Hundefutter in Geschäften.",
+        specialFoodTitle: "Spezialfutter",
+        specialFoodText: "Suche Futter für Welpen, ältere Hunde oder Hunde mit besonderen Ernährungsbedürfnissen.",
+        foodNote: "Bei Allergien oder gesundheitlichen Problemen solltest du die Ernährung mit einem Tierarzt besprechen.",
+        gearTitle: "Geschäfte für Zubehör und Spielzeug",
+        gearIntro: "Öffne eine Suche nach Hundezubehör.",
+        gearShopTitle: "Hundezubehör",
+        gearShopText: "Leinen, Geschirre, Halsbänder, Betten und Näpfe.",
+        toyShopTitle: "Hundespielzeug",
+        toyShopText: "Suche Spielzeug passend zu Größe und Gewohnheiten deines Hundes.",
+        openSearch: "Suche öffnen",
+        vetTitle: "Tierarzt in der Nähe",
+        vetIntro: "Erlaube den Standortzugriff oder gib eine Stadt/PLZ ein, um Praxen auf der Karte zu suchen.",
+        useLocation: "Tierarzt anhand meines Standorts finden",
+        cityLabel: "Oder Stadt oder Postleitzahl eingeben",
+        searchCity: "Nach eingegebenem Ort suchen",
+        locationNote: "Der Standort wird verwendet, um eine Kartensuche zu öffnen. Dein Browser fragt nach deiner Zustimmung.",
+        locationSearching: "Standort wird gesucht…",
+        locationError: "Standort nicht verfügbar. Prüfe die Berechtigung oder gib eine Stadt ein.",
+        locationUnavailable: "Dieser Browser unterstützt keine Standortbestimmung. Gib eine Stadt oder Postleitzahl ein.",
+        symptomsTitle: "Probleme und Symptome",
+        symptomsIntro: "Notiere, was dir auffällt und wann die Symptome begonnen haben.",
+        notesLabel: "Notizen",
+        symptomsNote: "Diese Seite stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn du dir Sorgen um deinen Hund machst, wende dich an eine Tierarztpraxis.",
+        footer: "Diese Seite dient als allgemeiner Leitfaden."
+      },
+      en: {
+        title: "🐾 My Dog",
+        subtitle: "Information and useful tools for your dog.",
+        languageLabel: "Language",
+        navProfile: "Dog profile",
+        navBreeds: "Breeds",
+        navFood: "Food",
+        navGear: "Supplies and toys",
+        navVet: "Nearby veterinarian",
+        navSymptoms: "Problems and symptoms",
+        profileTitle: "Dog profile",
+        profileIntro: "Enter your dog's details. They are saved only in this browser.",
+        nameLabel: "Dog's name",
+        breedLabel: "Breed",
+        ageLabel: "Age",
+        weightLabel: "Weight",
+        saveProfile: "Save profile",
+        saved: "The profile was saved in this browser.",
+        saveError: "The profile could not be saved in this browser.",
+        breedsTitle: "Dog breeds and basic care",
+        breedsIntro: "Choose a breed for basic care notes. Every dog's needs can differ.",
+        careLabel: "Basic care:",
+        foodTitle: "Dog food stores",
+        foodIntro: "Open a search for dog food and stores.",
+        foodShopTitle: "Food stores",
+        foodShopText: "Search for dog food in stores.",
+        specialFoodTitle: "Special diets",
+        specialFoodText: "Search for food for puppies, senior dogs, or dogs with special dietary needs.",
+        foodNote: "For allergies or health concerns, discuss your dog's diet with a veterinarian.",
+        gearTitle: "Stores for dog supplies and toys",
+        gearIntro: "Open a search for dog supply stores.",
+        gearShopTitle: "Dog supplies",
+        gearShopText: "Leashes, harnesses, collars, beds, and bowls.",
+        toyShopTitle: "Dog toys",
+        toyShopText: "Look for toys suitable for your dog's size and habits.",
+        openSearch: "Open search",
+        vetTitle: "Nearby veterinarian",
+        vetIntro: "Allow location access or enter a city/ZIP code to search for clinics on a map.",
+        useLocation: "Find a veterinarian using my location",
+        cityLabel: "Or enter a city or ZIP code",
+        searchCity: "Search by entered location",
+        locationNote: "Your location is used to open a map search. Your browser will ask for permission.",
+        locationSearching: "Finding your location…",
+        locationError: "Could not get your location. Check permission or enter a city.",
+        locationUnavailable: "This browser does not support location. Enter a city or ZIP code.",
+        symptomsTitle: "Problems and symptoms",
+        symptomsIntro: "Write down what you notice and when the symptoms started.",
+        notesLabel: "Notes",
+        symptomsNote: "This page does not diagnose conditions or replace a veterinarian. If you are concerned about your dog, contact a veterinary clinic.",
+        footer: "This page is a general guide."
+      }
+    };
+
+    const breedData = {
+      hr: [
+        ["Labrador retriver", "Treba svakodnevno kretanje, druženje i kontrolu prehrane. Kratku dlaku četkaj redovito; provjeravaj uši."],
+        ["Zlatni retriver", "Redovito četkaj gustu dlaku, osobito tijekom linjanja. Potrebni su mu svakodnevno kretanje i društvo."],
+        ["Njemački ovčar", "Omogući mu kretanje i trening. Četkaj poddlaku, osobito tijekom linjanja, i redovito provjeravaj uši i kandže."],
+        ["Pudl", "Dlaku četkaj često kako se ne bi zapetljala; potrebno je redovito šišanje. Osiguraj kretanje i mentalne aktivnosti."],
+        ["Francuski buldog", "Izbjegavaj napor po vrućini. Nježno očisti kožne nabore i prati disanje; veterinar može savjetovati individualnu njegu."],
+        ["Beagle", "Treba mu kretanje i aktivnosti njuškanja. Provjeravaj uši i održavaj ih čistima; pazi na uravnoteženu prehranu."],
+        ["Jazavčar", "Podrži zdravu težinu i izbjegavaj česte skokove s visine. Njega dlake ovisi o tome je li kratka, duga ili oštra."],
+        ["Border collie", "Potrebne su mu svakodnevne aktivnosti i mentalni zadaci. Redovito četkaj dlaku i održavaj kandže."],
+        ["Mješanac", "Njega ovisi o veličini, dlaci, dobi i zdravlju. Prati težinu, zube, uši i kandže te osiguraj primjerenu aktivnost."]
+      ],
+      de: [
+        ["Labrador Retriever", "Braucht tägliche Bewegung, Gesellschaft und eine ausgewogene Ernährung. Regelmäßig bürsten und Ohren kontrollieren."],
+        ["Golden Retriever", "Das dichte Fell regelmäßig bürsten, besonders während des Fellwechsels. Tägliche Bewegung und Gesellschaft sind wichtig."],
+        ["Deutscher Schäferhund", "Bewegung und Training anbieten. Unterwolle bürsten, besonders beim Fellwechsel; Ohren und Krallen kontrollieren."],
+        ["Pudel", "Das Fell häufig bürsten, damit es nicht verfilzt; regelmäßiges Scheren ist nötig. Bewegung und Denkaufgaben anbieten."],
+        ["Französische Bulldogge", "Anstrengung bei Hitze vermeiden. Hautfalten vorsichtig reinigen und die Atmung beobachten; Pflege mit dem Tierarzt besprechen."],
+        ["Beagle", "Braucht Bewegung und Nasenarbeit. Ohren kontrollieren und sauber halten; auf ausgewogene Ernährung achten."],
+        ["Dackel", "Auf gesundes Gewicht achten und häufige Sprünge vermeiden. Die Fellpflege hängt von der Fellvariante ab."],
+        ["Border Collie", "Braucht täglich Bewegung und geistige Beschäftigung. Fell regelmäßig bürsten und Krallen pflegen."],
+        ["Mischling", "Die Pflege hängt von Größe, Fell, Alter und Gesundheit ab. Gewicht, Zähne, Ohren und Krallen kontrollieren."]
+      ],
+      en: [
+        ["Labrador Retriever", "Needs daily exercise, companionship, and a balanced diet. Brush regularly and check the ears."],
+        ["Golden Retriever", "Brush the thick coat regularly, especially during shedding. Provide daily exercise and companionship."],
+        ["German Shepherd", "Provide exercise and training. Brush the undercoat, especially during shedding, and check ears and nails."],
+        ["Poodle", "Brush often to prevent mats; regular clipping is needed. Provide exercise and mental activities."],
+        ["French Bulldog", "Avoid strenuous activity in hot weather. Gently clean skin folds and monitor breathing; ask a vet about individual care."],
+        ["Beagle", "Needs exercise and scent activities. Check and keep ears clean; maintain a balanced diet."],
+        ["Dachshund", "Maintain a healthy weight and avoid frequent high jumps. Grooming depends on the coat type."],
+        ["Border Collie", "Needs daily activity and mental tasks. Brush regularly and keep nails trimmed."],
+        ["Mixed breed", "Care depends on size, coat, age, and health. Monitor weight, teeth, ears, and nails, and provide suitable activity."]
+      ]
+    };
+
+    let currentLanguage = "hr";
+
+    function renderBreeds() {
+      const container = document.getElementById("breedCards");
+      const careLabel = translations[currentLanguage].careLabel;
+      container.replaceChildren();
+
+      breedData[currentLanguage].forEach(([name, care]) => {
+        const card = document.createElement("article");
+        card.className = "breed-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = name;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = care;
+
+        card.append(heading, paragraph);
+        container.append(card);
+      });
+    }
+
+    function setLanguage(language) {
+      currentLanguage = translations[language] ? language : "hr";
+      document.documentElement.lang = currentLanguage;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (translations[currentLanguage][key]) {
+          element.textContent = translations[currentLanguage][key];
+        }
+      });
+
+      renderBreeds();
+    }
+
+    document.getElementById("language").addEventListener("change", (event) => {
+      setLanguage(event.target.value);
+    });
+
+    // Glavni izbornik
     const tabButtons = document.querySelectorAll("[data-tab]");
-    const panels = document.querySelectorAll('[role="tabpanel"]');
+    const panels = document.querySelectorAll(".panel");
 
     tabButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const selectedId = button.dataset.tab;
-
-        tabButtons.forEach((item) => {
-          const isActive = item === button;
-          item.classList.toggle("active", isActive);
-          item.setAttribute("aria-selected", String(isActive));
-        });
-
+        tabButtons.forEach((item) => item.classList.toggle("active", item === button));
         panels.forEach((panel) => {
-          panel.hidden = panel.id !== selectedId;
+          panel.hidden = panel.id !== button.dataset.tab;
         });
       });
     });
 
-    // Spremanje profila u preglednik
+    // Profil psa sprema se lokalno u pregledniku
     const profileForm = document.getElementById("profileForm");
-    const profileMessage = document.getElementById("profileMessage");
+    const profileStatus = document.getElementById("profileStatus");
     const profileFields = ["dogName", "dogBreed", "dogAge", "dogWeight"];
 
     try {
-      const savedProfile = JSON.parse(localStorage.getItem("dogProfile") || "{}");
-
+      const saved = JSON.parse(localStorage.getItem("dogProfile") || "{}");
       profileFields.forEach((id) => {
-        if (savedProfile[id]) {
-          document.getElementById(id).value = savedProfile[id];
-        }
+        document.getElementById(id).value = saved[id] || "";
       });
-    } catch (error) {
-      // Stranica će i dalje raditi ako preglednik ne dopušta lokalnu pohranu.
-    }
+    } catch {}
 
     profileForm.addEventListener("submit", (event) => {
       event.preventDefault();
-
       const profile = {};
       profileFields.forEach((id) => {
         profile[id] = document.getElementById(id).value.trim();
@@ -342,55 +606,93 @@
 
       try {
         localStorage.setItem("dogProfile", JSON.stringify(profile));
-        profileMessage.textContent = "Profil je spremljen u ovom pregledniku.";
-      } catch (error) {
-        profileMessage.textContent = "Profil nije moguće spremiti u ovom pregledniku.";
+        profileStatus.textContent = translations[currentLanguage].saved;
+      } catch {
+        profileStatus.textContent = translations[currentLanguage].saveError;
       }
     });
 
-    // Kratki opisi pasmina
-    const breedDescriptions = {
-      "Labrador retriver": "Često je druželjubiv i aktivan; treba mu redovito kretanje i druženje.",
-      "Zlatni retriver": "Često je prijateljski raspoložen i voli aktivnosti s ljudima.",
-      "Njemački ovčar": "Obično je inteligentan i aktivan; važni su mu trening, kretanje i mentalne aktivnosti.",
-      "Pudl": "Dolazi u više veličina; dlaka obično traži redovitu njegu.",
-      "Mješanac": "Mješanci se mogu znatno razlikovati izgledom, karakterom i potrebama."
-    };
+    // Linkovi za pretragu trgovina
+    function googleSearch(query) {
+      return "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(query);
+    }
 
-    const breedSelect = document.getElementById("breedSelect");
-    const breedInfo = document.getElementById("breedInfo");
+    function updateShopLinks() {
+      const queries = {
+        hr: [
+          "trgovina hrana za pse",
+          "hrana za štence i starije pse",
+          "oprema za pse trgovina",
+          "igračke za pse trgovina"
+        ],
+        de: [
+          "Hundegeschäft Hundefutter",
+          "Futter für Welpen und ältere Hunde",
+          "Hundezubehör Geschäft",
+          "Hundespielzeug Geschäft"
+        ],
+        en: [
+          "dog food store",
+          "puppy food and senior dog food",
+          "dog supplies store",
+          "dog toys store"
+        ]
+      }[currentLanguage];
 
-    breedSelect.addEventListener("change", () => {
-      breedInfo.textContent = breedDescriptions[breedSelect.value] || "Opis će se prikazati ovdje.";
+      ["foodShopLink", "specialFoodLink", "gearShopLink", "toyShopLink"]
+        .forEach((id, index) => {
+          document.getElementById(id).href = googleSearch(queries[index]);
+        });
+    }
+
+    // Traženje veterinara po unesenom mjestu
+    const cityInput = document.getElementById("cityInput");
+    const cityVetLink = document.getElementById("cityVetLink");
+
+    function updateCityVetLink() {
+      const place = cityInput.value.trim();
+      const query = place ? `veterinarian near ${place}` : "veterinarian near me";
+      cityVetLink.href =
+        "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    cityInput.addEventListener("input", updateCityVetLink);
+
+    // Traženje veterinara uz dopuštenje za lokaciju
+    const locationButton = document.getElementById("locationButton");
+    const locationStatus = document.getElementById("locationStatus");
+
+    locationButton.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locationStatus.textContent = translations[currentLanguage].locationUnavailable;
+        return;
+      }
+
+      locationStatus.textContent = translations[currentLanguage].locationSearching;
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const latitude = position.coords.latitude;
+          const longitude = position.coords.longitude;
+          const query = `veterinarian near ${latitude},${longitude}`;
+          const mapsUrl =
+            "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+
+          window.open(mapsUrl, "_blank", "noopener");
+          locationStatus.textContent = "";
+        },
+        () => {
+          locationStatus.textContent = translations[currentLanguage].locationError;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      );
     });
 
-    // Poveznica za pretragu hrane
-    const foodType = document.getElementById("foodType");
-    const foodLink = document.getElementById("foodLink");
+    setLanguage("hr");
+    updateShopLinks();
+    updateCityVetLink();
 
-    function updateFoodLink() {
-      const query = encodeURIComponent(foodType.value);
-      foodLink.href = `https://www.google.com/search?q=${query}`;
-    }
-
-    foodType.addEventListener("change", updateFoodLink);
-    updateFoodLink();
-
-    // Poveznica za pretragu veterinara
-    const locationInput = document.getElementById("location");
-    const vetLink = document.getElementById("vetLink");
-
-    function updateVetLink() {
-      const location = locationInput.value.trim();
-      const query = location
-        ? `veterinar ${location}`
-        : "veterinar u blizini";
-
-      vetLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-    }
-
-    locationInput.addEventListener("input", updateVetLink);
-    updateVetLink();
+    document.getElementById("language").addEventListener("change", updateShopLinks);
   </script>
 </body>
 </html>
