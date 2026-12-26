@@ -19,6 +19,7 @@
     nav button, .action { border:0; border-radius:12px; padding:11px 14px; cursor:pointer }
     nav button { background:#e5eee8; color:var(--ink) }
     nav button[aria-selected="true"], .action { background:var(--green); color:white }
+    a.action { display:inline-block; text-decoration:none }
     section.panel {
       display:none;
       background:var(--card);
@@ -38,6 +39,8 @@
     .notice { padding:12px; border-radius:10px; background:#fff3d6 }
     .result { margin-top:14px; padding:14px; border-radius:10px; background:#e5eee8 }
     .urgent { background:#ffe1dc; color:#702219 }
+    .vet-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
+    .vet-actions button { font:inherit }
     small, footer { color:#52635b }
     footer { margin:18px 0; font-size:.9rem }
   </style>
@@ -56,12 +59,12 @@
 
 <main>
   <nav aria-label="Glavni izbornik">
-    <button aria-selected="true" data-tab="simptomi">Simptomi</button>
-    <button aria-selected="false" data-tab="profil">Profil psa</button>
-    <button aria-selected="false" data-tab="prehrana">Prehrana</button>
-    <button aria-selected="false" data-tab="njega">Njega</button>
-    <button aria-selected="false" data-tab="oprema">Oprema</button>
-    <button aria-selected="false" data-tab="veterinar">Veterinar u blizini</button>
+    <button type="button" aria-selected="true" data-tab="simptomi">Simptomi</button>
+    <button type="button" aria-selected="false" data-tab="profil">Profil psa</button>
+    <button type="button" aria-selected="false" data-tab="prehrana">Prehrana</button>
+    <button type="button" aria-selected="false" data-tab="njega">Njega</button>
+    <button type="button" aria-selected="false" data-tab="oprema">Oprema</button>
+    <button type="button" aria-selected="false" data-tab="veterinar">Veterinar u blizini</button>
   </nav>
 
   <section id="simptomi" class="panel active">
@@ -150,7 +153,35 @@
 
   <section id="veterinar" class="panel">
     <h2>Veterinar u blizini</h2>
-    <p>Pretraživanje veterinarskih ambulanti zasad nije uključeno.</p>
+    <p>
+      Ben ne sprema tvoju lokaciju. Ako je dopustiš, upotrijebit će je za pripremu
+      pretrage u kartama. Lokacija se uključuje u link koji otvoriš.
+    </p>
+
+    <div class="vet-actions">
+      <button class="action" id="vetLocationButton" type="button">
+        Pronađi veterinara uz moju lokaciju
+      </button>
+
+      <a
+        class="action"
+        id="vetMapLink"
+        href="https://www.google.com/maps/search/?api=1&amp;query=veterinarian+near+me"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Pretraži veterinare bez dijeljenja lokacije</a>
+
+      <a
+        class="action"
+        id="vetLocationResult"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >Otvori pretragu veterinara u kartama</a>
+    </div>
+
+    <p id="vetStatus" class="result" aria-live="polite"></p>
   </section>
 
   <footer>
@@ -216,6 +247,96 @@
       "Profil je spremljen na ovom uređaju.";
   });
 
+  const vetStatusMessages = {
+    hr: {
+      idle: "Odaberi jednu od mogućnosti. Za korištenje lokacije stranica mora biti otvorena preko HTTPS-a.",
+      loading: "Tražim dopuštenje za lokaciju…",
+      ready: "Pretraga je spremna. Otvori link da vidiš veterinare u kartama.",
+      denied: "Pristup lokaciji nije dopušten. Možeš upotrijebiti pretragu bez dijeljenja lokacije.",
+      unavailable: "Lokacija trenutačno nije dostupna. Možeš upotrijebiti pretragu bez dijeljenja lokacije.",
+      timeout: "Zahtjev za lokaciju je predugo trajao. Pokušaj ponovno ili upotrijebi pretragu bez dijeljenja lokacije.",
+      unsupported: "Ovaj preglednik ne podržava dohvat lokacije. Možeš upotrijebiti pretragu bez dijeljenja lokacije.",
+      error: "Lokaciju nije bilo moguće dohvatiti. Možeš upotrijebiti pretragu bez dijeljenja lokacije."
+    },
+    en: {
+      idle: "Choose an option. To use your location, this page must be opened over HTTPS.",
+      loading: "Waiting for location permission…",
+      ready: "Your search is ready. Open the link to see veterinarians on the map.",
+      denied: "Location access was denied. You can search without sharing your location.",
+      unavailable: "Your location is currently unavailable. You can search without sharing your location.",
+      timeout: "The location request took too long. Try again or search without sharing your location.",
+      unsupported: "This browser does not support location access. You can search without sharing your location.",
+      error: "Your location could not be retrieved. You can search without sharing your location."
+    },
+    de: {
+      idle: "Wählen Sie eine Möglichkeit. Für die Standortsuche muss diese Seite über HTTPS geöffnet sein.",
+      loading: "Warte auf die Standortfreigabe…",
+      ready: "Die Suche ist bereit. Öffnen Sie den Link, um Tierärzte auf der Karte zu sehen.",
+      denied: "Der Zugriff auf den Standort wurde abgelehnt. Sie können ohne Standortfreigabe suchen.",
+      unavailable: "Ihr Standort ist derzeit nicht verfügbar. Sie können ohne Standortfreigabe suchen.",
+      timeout: "Die Standortanfrage hat zu lange gedauert. Versuchen Sie es erneut oder suchen Sie ohne Standortfreigabe.",
+      unsupported: "Dieser Browser unterstützt keinen Standortzugriff. Sie können ohne Standortfreigabe suchen.",
+      error: "Ihr Standort konnte nicht ermittelt werden. Sie können ohne Standortfreigabe suchen."
+    }
+  };
+
+  let vetStatusKey = "idle";
+
+  function updateVetStatus(key) {
+    vetStatusKey = key;
+    const language = document.getElementById("languageSelect").value;
+    const messages = vetStatusMessages[language] || vetStatusMessages.hr;
+    document.getElementById("vetStatus").textContent =
+      messages[key] || messages.error;
+  }
+
+  document.getElementById("vetLocationButton").addEventListener("click", () => {
+    const resultLink = document.getElementById("vetLocationResult");
+    resultLink.hidden = true;
+    resultLink.removeAttribute("href");
+
+    if (!navigator.geolocation) {
+      updateVetStatus("unsupported");
+      return;
+    }
+
+    updateVetStatus("loading");
+
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const latitude = position.coords.latitude.toFixed(5);
+        const longitude = position.coords.longitude.toFixed(5);
+        const mapUrl = new URL("https://www.google.com/maps/search/");
+
+        mapUrl.searchParams.set("api", "1");
+        mapUrl.searchParams.set(
+          "query",
+          `veterinarian near ${latitude},${longitude}`
+        );
+
+        resultLink.href = mapUrl.toString();
+        resultLink.hidden = false;
+        updateVetStatus("ready");
+      },
+      error => {
+        if (error.code === error.PERMISSION_DENIED) {
+          updateVetStatus("denied");
+        } else if (error.code === error.POSITION_UNAVAILABLE) {
+          updateVetStatus("unavailable");
+        } else if (error.code === error.TIMEOUT) {
+          updateVetStatus("timeout");
+        } else {
+          updateVetStatus("error");
+        }
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 12000,
+        maximumAge: 300000
+      }
+    );
+  });
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker
@@ -234,7 +355,6 @@
       "Njega": "Care",
       "Oprema": "Equipment",
       "Veterinar u blizini": "Veterinarian nearby",
-      "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Searching for veterinary clinics is not currently available.",
       "Što primjećujete?": "What have you noticed?",
       "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben does not diagnose or replace a veterinarian. If your dog is in serious distress, call a veterinarian or emergency veterinary service immediately.",
       "Otežano disanje ili gušenje": "Difficulty breathing or choking",
@@ -274,7 +394,11 @@
       "Profil je spremljen na ovom uređaju.": "The profile has been saved on this device.",
       "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Contact a veterinarian or emergency veterinary service immediately. This form cannot assess your dog's condition.",
       "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "This form cannot determine the cause of symptoms. Monitor your dog and arrange an appointment; if the condition worsens or you are concerned, contact a veterinarian as soon as possible.",
-      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Select what you have noticed. If you are concerned about your dog, call a veterinarian."
+      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Select what you have noticed. If you are concerned about your dog, call a veterinarian.",
+      "Ben ne sprema tvoju lokaciju. Ako je dopustiš, upotrijebit će je za pripremu pretrage u kartama. Lokacija se uključuje u link koji otvoriš.": "Ben does not store your location. If you allow access, it uses it to prepare a map search. Your location is included in the link you open.",
+      "Pronađi veterinara uz moju lokaciju": "Find a veterinarian using my location",
+      "Pretraži veterinare bez dijeljenja lokacije": "Search for veterinarians without sharing my location",
+      "Otvori pretragu veterinara u kartama": "Open the veterinarian search in Maps"
     },
 
     de: {
@@ -286,7 +410,6 @@
       "Njega": "Pflege",
       "Oprema": "Ausstattung",
       "Veterinar u blizini": "Tierarzt in der Nähe",
-      "Pretraživanje veterinarskih ambulanti zasad nije uključeno.": "Die Suche nach Tierarztpraxen ist derzeit noch nicht verfügbar.",
       "Što primjećujete?": "Was ist Ihnen aufgefallen?",
       "Ben ne postavlja dijagnozu i ne zamjenjuje veterinara. Ako je pas u ozbiljnoj nevolji, odmah nazovite veterinara ili dežurnu veterinarsku službu.": "Ben stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn Ihr Hund in ernsthafter Not ist, rufen Sie sofort einen Tierarzt oder tierärztlichen Notdienst an.",
       "Otežano disanje ili gušenje": "Atemnot oder Ersticken",
@@ -326,7 +449,11 @@
       "Profil je spremljen na ovom uređaju.": "Das Profil wurde auf diesem Gerät gespeichert.",
       "Odmah kontaktirajte veterinara ili dežurnu veterinarsku službu. Ovaj obrazac ne može procijeniti stanje psa.": "Kontaktieren Sie sofort einen Tierarzt oder tierärztlichen Notdienst. Dieses Formular kann den Zustand Ihres Hundes nicht beurteilen.",
       "Ovaj obrazac ne može utvrditi uzrok simptoma. Pratite stanje i dogovorite pregled; ako se stanje pogorša ili ste zabrinuti, kontaktirajte veterinara što prije.": "Dieses Formular kann die Ursache der Symptome nicht feststellen. Beobachten Sie Ihren Hund und vereinbaren Sie einen Termin. Wenn sich sein Zustand verschlechtert oder Sie besorgt sind, kontaktieren Sie so bald wie möglich einen Tierarzt.",
-      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Wählen Sie aus, was Ihnen aufgefallen ist. Wenn Sie sich Sorgen um Ihren Hund machen, rufen Sie einen Tierarzt an."
+      "Označite što ste primijetili. Ako ste zabrinuti za psa, nazovite veterinara.": "Wählen Sie aus, was Ihnen aufgefallen ist. Wenn Sie sich Sorgen um Ihren Hund machen, rufen Sie einen Tierarzt an.",
+      "Ben ne sprema tvoju lokaciju. Ako je dopustiš, upotrijebit će je za pripremu pretrage u kartama. Lokacija se uključuje u link koji otvoriš.": "Ben speichert Ihren Standort nicht. Wenn Sie den Zugriff erlauben, wird er verwendet, um eine Kartensuche vorzubereiten. Ihr Standort wird in den Link aufgenommen, den Sie öffnen.",
+      "Pronađi veterinara uz moju lokaciju": "Tierarzt mithilfe meines Standorts finden",
+      "Pretraži veterinare bez dijeljenja lokacije": "Tierärzte suchen, ohne meinen Standort freizugeben",
+      "Otvori pretragu veterinara u kartama": "Tierarztsuche in Karten öffnen"
     }
   };
 
@@ -375,6 +502,7 @@
 
     document.documentElement.lang = language;
     localStorage.setItem("ben-language", language);
+    updateVetStatus(vetStatusKey);
   }
 
   const languageSelect = document.getElementById("languageSelect");
