@@ -6,16 +6,27 @@
   <title>Ben — briga o psu</title>
 
   <style>
+    :root {
+      --app-blue: #eaf6ff;
+      --blue: #4a90c2;
+      --blue-dark: #3277a8;
+      --blue-soft: #d7edfc;
+      --border: #bfd8e8;
+      --text: #263746;
+      --muted: #536b7b;
+      --white: #ffffff;
+    }
+
     body {
       font-family: Arial, sans-serif;
       max-width: 800px;
       margin: 0 auto;
       padding: 20px;
-      background: #fffaf5;
-      color: #302820;
+      background: var(--app-blue);
+      color: var(--text);
     }
 
-    h1 { color: #70452b; }
+    h1 { color: var(--blue-dark); }
 
     nav {
       display: flex;
@@ -27,28 +38,35 @@
     button, select, input, textarea {
       font: inherit;
       padding: 10px;
-      border: 1px solid #cbb9a8;
+      border: 1px solid var(--border);
       border-radius: 8px;
     }
 
     button {
       cursor: pointer;
-      background: #805536;
+      background: var(--blue);
       color: white;
       border: none;
     }
 
-    button:hover { background: #624027; }
+    button:hover { background: var(--blue-dark); }
 
-    nav button { background: #e8d7c6; color: #302820; }
-    nav button.active { background: #805536; color: white; }
+    nav button {
+      background: var(--blue-soft);
+      color: var(--text);
+    }
+
+    nav button.active {
+      background: var(--blue);
+      color: white;
+    }
 
     section {
       display: none;
       padding: 18px;
-      border: 1px solid #e1d3c6;
+      border: 1px solid var(--border);
       border-radius: 12px;
-      background: white;
+      background: var(--white);
     }
 
     section.active { display: block; }
@@ -58,12 +76,36 @@
       margin: 12px 0 5px;
     }
 
-    input, select, textarea { width: 100%; box-sizing: border-box; }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
     textarea { min-height: 100px; }
-    .result { margin-top: 15px; line-height: 1.5; }
-    .note { color: #6a625b; font-size: 0.95em; }
-    .links a { display: inline-block; margin: 8px 8px 0 0; }
-    img { max-width: 220px; display: block; margin-top: 12px; }
+
+    .result {
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 8px 8px 0 0;
+    }
+
+    img {
+      max-width: 220px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    .loading { color: var(--muted); }
+    .error { color: #a12d2d; }
   </style>
 </head>
 
@@ -71,7 +113,7 @@
   <h1>🐾 Ben</h1>
   <p>Informacije i alati za brigu o vašem psu.</p>
 
-  <nav>
+  <nav aria-label="Glavni izbornik">
     <button type="button" class="active" data-tab="profil">Profil psa</button>
     <button type="button" data-tab="pasmine">Pasmine</button>
     <button type="button" data-tab="oprema">Oprema i igračke</button>
@@ -81,6 +123,7 @@
 
   <section id="profil" class="active">
     <h2>Profil psa</h2>
+
     <label for="dogName">Ime psa</label>
     <input id="dogName" placeholder="Ime">
 
@@ -102,41 +145,46 @@
 
   <section id="pasmine">
     <h2>Pasmine pasa</h2>
+
     <label for="breedSelect">Odaberi pasminu</label>
     <select id="breedSelect">
-      <option value="">Odaberi pasminu</option>
-      <option>Labrador retriver</option>
-      <option>Njemački ovčar</option>
-      <option>Zlatni retriver</option>
-      <option>Pudlica</option>
-      <option>Francuski buldog</option>
-      <option>Bigl</option>
-      <option>Border collie</option>
-      <option>Jazavčar</option>
-      <option>Chihuahua</option>
-      <option>Mješanka</option>
+      <option value="">Učitavam službeni FCI popis…</option>
     </select>
+
+    <p id="breedLoadMessage" class="note" aria-live="polite">
+      Učitavam konačno priznate pasmine sa službenog FCI kataloga.
+    </p>
+
     <div id="breedInfo" class="result" aria-live="polite"></div>
+
     <p class="note">
-      Popis je informativan i nije potpuni službeni FCI katalog.
+      Popis se učitava s interneta. Ako se ne učita, možeš i dalje ručno
+      upisati pasminu u profilu psa.
+      <a href="https://www.fci.be/en/Nomenclature/Default.aspx"
+         target="_blank" rel="noopener">
+        Otvori službeni FCI katalog
+      </a>.
     </p>
   </section>
 
   <section id="oprema">
     <h2>Oprema i igračke za pse</h2>
+
     <label for="countrySelect">Odaberi državu</label>
     <select id="countrySelect">
       <option value="HR">Hrvatska</option>
       <option value="DE">Njemačka</option>
-      <option value="BE">Belgija</option>
+      <option value="BE" selected>Belgija</option>
       <option value="NL">Nizozemska</option>
     </select>
+
     <div id="shopLinks" class="links result"></div>
   </section>
 
   <section id="veterinar">
     <h2>Veterinar u blizini</h2>
     <p>Dozvoli pristup lokaciji kako bi se otvorile ambulante u blizini.</p>
+
     <button type="button" id="findVet">Pronađi veterinare</button>
     <p id="vetMessage" class="result" aria-live="polite"></p>
   </section>
@@ -190,6 +238,7 @@
 
     try {
       savedProfile = JSON.parse(localStorage.getItem("benDogProfile") || "{}");
+
       if (!savedProfile || typeof savedProfile !== "object") {
         savedProfile = {};
       }
@@ -217,8 +266,114 @@
       }
     });
 
+    // Učitavanje pasmina iz službenog FCI kataloga.
+    // Proxy služi samo za dohvat javnih stranica iz preglednika.
+    const FCI_INDEX =
+      "https://www.fci.be/en/Nomenclature/Default.aspx";
+
+    const breedSelect = document.getElementById("breedSelect");
+    const breedLoadMessage = document.getElementById("breedLoadMessage");
+
+    async function fetchFciPage(url) {
+      const proxyUrl =
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+
+      const response = await fetch(proxyUrl);
+
+      if (!response.ok) {
+        throw new Error("FCI stranica se nije mogla učitati.");
+      }
+
+      return await response.text();
+    }
+
+    async function loadFciBreeds() {
+      try {
+        const indexHtml = await fetchFciPage(FCI_INDEX);
+        const indexDoc = new DOMParser().parseFromString(
+          indexHtml,
+          "text/html"
+        );
+
+        const groupLinks = [...indexDoc.querySelectorAll("a")]
+          .filter(link => /^Group\s+\d+$/i.test(link.textContent.trim()))
+          .slice(0, 10);
+
+        if (groupLinks.length !== 10) {
+          throw new Error("Nije pronađeno svih 10 FCI skupina.");
+        }
+
+        const breedsByNumber = new Map();
+
+        for (const groupLink of groupLinks) {
+          const groupUrl = new URL(groupLink.getAttribute("href"), FCI_INDEX);
+          const groupHtml = await fetchFciPage(groupUrl.href);
+          const groupDoc = new DOMParser().parseFromString(
+            groupHtml,
+            "text/html"
+          );
+
+          for (const link of groupDoc.querySelectorAll("a")) {
+            const name = link.textContent
+              .replace(/\s+/g, " ")
+              .trim();
+
+            const match = name.match(/\((\d{1,3})\)\s*$/);
+
+            if (!match || name.length < 4) continue;
+
+            const number = match[1];
+            const breedName = name.replace(/\s*\(\d{1,3}\)\s*$/, "").trim();
+
+            if (breedName) {
+              breedsByNumber.set(number, {
+                number,
+                name: breedName
+              });
+            }
+          }
+        }
+
+        const breeds = [...breedsByNumber.values()]
+          .sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+        if (breeds.length < 100) {
+          throw new Error(
+            "FCI stranice nisu vratile očekivani potpuni popis."
+          );
+        }
+
+        breedSelect.replaceChildren(new Option("Odaberi pasminu", ""));
+
+        breeds.forEach(breed => {
+          const option = new Option(
+            `${breed.name} (FCI ${breed.number})`,
+            breed.name
+          );
+          breedSelect.add(option);
+        });
+
+        breedLoadMessage.textContent =
+          `Učitano ${breeds.length} pasmina iz FCI skupina.`;
+        breedLoadMessage.classList.remove("error");
+      } catch (error) {
+        breedSelect.replaceChildren(
+          new Option("FCI popis nije dostupan", "")
+        );
+
+        breedLoadMessage.textContent =
+          "Popis pasmina nije se mogao učitati. Provjeri internetsku vezu " +
+          "ili otvori službeni FCI katalog putem poveznice iznad.";
+        breedLoadMessage.classList.add("error");
+
+        console.error("Učitavanje FCI pasmina nije uspjelo:", error);
+      }
+    }
+
+    loadFciBreeds();
+
     // Kratka informacija za odabranu pasminu
-    document.getElementById("breedSelect").addEventListener("change", event => {
+    breedSelect.addEventListener("change", event => {
       const breed = event.target.value;
       const breedInfo = document.getElementById("breedInfo");
 
@@ -245,12 +400,12 @@
       link.rel = "noopener";
       link.textContent = "Pronađi trgovine u odabranoj državi";
 
-      const container = document.getElementById("shopLinks");
-      container.replaceChildren(link);
+      document.getElementById("shopLinks").replaceChildren(link);
     }
 
     document.getElementById("countrySelect")
       .addEventListener("change", updateShopLinks);
+
     updateShopLinks();
 
     // Veterinari: koristi lokaciju ili ponudi opću Google Maps pretragu
@@ -260,11 +415,13 @@
       function showGeneralSearch() {
         message.replaceChildren();
         message.append("Lokacija nije dostupna. ");
+
         const link = document.createElement("a");
         link.href = "https://www.google.com/maps/search/veterinar/";
         link.target = "_blank";
         link.rel = "noopener";
         link.textContent = "Pretraži veterinare na Google Mapsu";
+
         message.appendChild(link);
       }
 
@@ -282,11 +439,13 @@
             `https://www.google.com/maps/search/veterinar/@${latitude},${longitude},14z`;
 
           message.replaceChildren();
+
           const link = document.createElement("a");
           link.href = mapsUrl;
           link.target = "_blank";
           link.rel = "noopener";
           link.textContent = "Otvori veterinare u blizini na Google Mapsu";
+
           message.appendChild(link);
         },
         showGeneralSearch,
@@ -301,6 +460,7 @@
 
     symptomPhoto.addEventListener("change", event => {
       const file = event.target.files[0];
+      const symptomResult = document.getElementById("symptomResult");
 
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
@@ -316,8 +476,7 @@
       if (!file.type.startsWith("image/")) {
         photoPreview.hidden = true;
         photoPreview.removeAttribute("src");
-        document.getElementById("symptomResult").textContent =
-          "Odabrana datoteka nije fotografija.";
+        symptomResult.textContent = "Odabrana datoteka nije fotografija.";
         symptomPhoto.value = "";
         return;
       }
@@ -329,12 +488,14 @@
 
     // Provjera unosa; aplikacija ne analizira fotografije niti postavlja dijagnozu
     document.getElementById("checkSymptoms").addEventListener("click", () => {
-      const description = document.getElementById("symptomText").value.trim();
+      const description =
+        document.getElementById("symptomText").value.trim();
       const hasPhoto = symptomPhoto.files.length > 0;
       const result = document.getElementById("symptomResult");
 
       if (!description && !hasPhoto) {
-        result.textContent = "Dodaj fotografiju ili opiši što primjećuješ.";
+        result.textContent =
+          "Dodaj fotografiju ili opiši što primjećuješ.";
         return;
       }
 
