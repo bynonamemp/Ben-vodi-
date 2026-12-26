@@ -342,7 +342,7 @@
       <div class="assistant-box">
         <h3 data-i18n="aiTitle">AI pomoćnik</h3>
         <p data-i18n="aiIntro">
-          Opiši što primjećuješ. Pomoćnik može pomoći organizirati bilješke, ali ne postavlja dijagnozu.
+          Opiši simptome. Pomoćnik može navesti moguće uzroke i procjenu hitnosti, ali ne može potvrditi dijagnozu. Uvijek preporučuje kontakt s veterinarom.
         </p>
         <button id="askAiButton" class="primary" type="button" data-i18n="askAi">
           Pitaj pomoćnika
@@ -352,7 +352,7 @@
       </div>
 
       <p class="note" data-i18n="symptomsNote">
-        Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.
+        Pomoćnik može navesti samo moguće uzroke; ne može potvrditi dijagnozu niti zamijeniti pregled. Obrati se veterinaru radi procjene psa.
       </p>
     </section>
   </main>
@@ -415,13 +415,15 @@
         symptomsIntro: "Zabilježi što primjećuješ i kada su simptomi počeli.",
         notesLabel: "Bilješke",
         aiTitle: "AI pomoćnik",
-        aiIntro: "Opiši što primjećuješ. Pomoćnik može pomoći organizirati bilješke, ali ne postavlja dijagnozu.",
+        aiIntro: "Opiši simptome. Pomoćnik može navesti moguće uzroke i procjenu hitnosti, ali ne može potvrditi dijagnozu. Uvijek preporučuje kontakt s veterinarom.",
         askAi: "Pitaj pomoćnika",
-        aiWorking: "Pripremam odgovor…",
+        aiWorking: "Procjenjujem opisane simptome…",
         aiNoNotes: "Najprije upiši bilješke o tome što primjećuješ.",
-        aiFallback: "Ovo je samo zapis tvojih opažanja, ne dijagnoza. Ako si zabrinut/a za psa ili se stanje pogoršava, nazovi veterinara. Za stvarne AI odgovore potrebno je povezati siguran poslužiteljski API.",
-        aiError: "AI usluga trenutačno nije dostupna. Kontaktiraj veterinara ako si zabrinut/a za stanje psa.",
-        symptomsNote: "Ova stranica ne postavlja dijagnoze i ne zamjenjuje veterinara. Ako si zabrinut/a za stanje psa, kontaktiraj veterinarsku ambulantu.",
+        aiAssessmentPrefix: "Mogući uzroci (ovo nije potvrđena dijagnoza):\n",
+        aiVetRecommendation: "Obavezno se obrati veterinaru radi procjene psa. Ako su simptomi jaki, naglo se pogoršavaju ili te stanje psa ozbiljno zabrinjava, kontaktiraj veterinarsku ambulantu odmah.",
+        aiFallback: "AI usluga nije povezana, pa ne mogu procijeniti moguće uzroke simptoma. Za stvarnu procjenu potrebno je povezati siguran poslužiteljski API. Obavezno se obrati veterinaru radi procjene psa.",
+        aiError: "AI usluga trenutačno nije dostupna.",
+        symptomsNote: "Pomoćnik može navesti samo moguće uzroke; ne može potvrditi dijagnozu niti zamijeniti pregled. Obrati se veterinaru radi procjene psa.",
         footer: "Ova stranica služi kao opći vodič."
       },
       de: {
@@ -478,13 +480,15 @@
         symptomsIntro: "Notiere, was dir auffällt und wann die Symptome begonnen haben.",
         notesLabel: "Notizen",
         aiTitle: "KI-Assistent",
-        aiIntro: "Beschreibe deine Beobachtungen. Der Assistent kann beim Ordnen der Notizen helfen, stellt aber keine Diagnose.",
+        aiIntro: "Beschreibe die Symptome. Der Assistent kann mögliche Ursachen und die Dringlichkeit einschätzen, aber keine Diagnose bestätigen. Er empfiehlt immer, einen Tierarzt zu kontaktieren.",
         askAi: "Assistent fragen",
-        aiWorking: "Antwort wird vorbereitet…",
+        aiWorking: "Beschriebene Symptome werden eingeschätzt…",
         aiNoNotes: "Gib zuerst Notizen zu deinen Beobachtungen ein.",
-        aiFallback: "Dies ist nur eine Zusammenfassung deiner Beobachtungen, keine Diagnose. Wenn du dir Sorgen machst oder sich der Zustand verschlechtert, ruf einen Tierarzt an. Für echte KI-Antworten muss eine sichere Server-API verbunden werden.",
-        aiError: "Der KI-Dienst ist derzeit nicht verfügbar. Wende dich bei Sorgen um deinen Hund an einen Tierarzt.",
-        symptomsNote: "Diese Seite stellt keine Diagnose und ersetzt keinen Tierarzt. Wenn du dir Sorgen um deinen Hund machst, wende dich an eine Tierarztpraxis.",
+        aiAssessmentPrefix: "Mögliche Ursachen (keine bestätigte Diagnose):\n",
+        aiVetRecommendation: "Wende dich unbedingt an einen Tierarzt, damit dein Hund untersucht werden kann. Bei starken oder plötzlich schlimmer werdenden Symptomen oder wenn du sehr besorgt bist, kontaktiere sofort eine Tierarztpraxis.",
+        aiFallback: "Der KI-Dienst ist nicht verbunden, daher kann ich mögliche Ursachen nicht einschätzen. Für eine echte Einschätzung muss eine sichere Server-API verbunden werden. Wende dich unbedingt an einen Tierarzt, damit dein Hund untersucht werden kann.",
+        aiError: "Der KI-Dienst ist derzeit nicht verfügbar.",
+        symptomsNote: "Der Assistent kann nur mögliche Ursachen nennen; er kann keine Diagnose bestätigen und ersetzt keine Untersuchung. Lass deinen Hund von einem Tierarzt beurteilen.",
         footer: "Diese Seite dient als allgemeiner Leitfaden."
       },
       en: {
@@ -541,13 +545,15 @@
         symptomsIntro: "Write down what you notice and when the symptoms started.",
         notesLabel: "Notes",
         aiTitle: "AI assistant",
-        aiIntro: "Describe what you notice. The assistant can help organize notes, but it does not diagnose.",
+        aiIntro: "Describe the symptoms. The assistant can suggest possible causes and assess urgency, but cannot confirm a diagnosis. It always recommends contacting a veterinarian.",
         askAi: "Ask assistant",
-        aiWorking: "Preparing a response…",
+        aiWorking: "Assessing the symptoms you described…",
         aiNoNotes: "Enter notes about what you have observed first.",
-        aiFallback: "This is only a record of your observations, not a diagnosis. If you are concerned or your dog's condition is worsening, call a veterinarian. A secure server API must be connected for real AI responses.",
-        aiError: "The AI service is currently unavailable. Contact a veterinarian if you are concerned about your dog.",
-        symptomsNote: "This page does not diagnose conditions or replace a veterinarian. If you are concerned about your dog, contact a veterinary clinic.",
+        aiAssessmentPrefix: "Possible causes (not a confirmed diagnosis):\n",
+        aiVetRecommendation: "Be sure to contact a veterinarian to have your dog assessed. If symptoms are severe, suddenly worsening, or you are very concerned, contact a veterinary clinic immediately.",
+        aiFallback: "The AI service is not connected, so I cannot assess possible causes. A secure server API must be connected for an actual assessment. Be sure to contact a veterinarian to have your dog assessed.",
+        aiError: "The AI service is currently unavailable.",
+        symptomsNote: "The assistant can only suggest possible causes; it cannot confirm a diagnosis or replace an examination. Have a veterinarian assess your dog.",
         footer: "This page is a general guide."
       }
     };
@@ -764,7 +770,7 @@
 
       if (!AI_ENDPOINT) {
         status.textContent = "";
-        answer.textContent = t.aiFallback + "\n\n" + notes;
+        answer.textContent = t.aiFallback;
         return;
       }
 
@@ -777,18 +783,30 @@
             notes,
             dogProfile: Object.fromEntries(
               profileFields.map((id) => [id, document.getElementById(id).value.trim()])
-            )
+            ),
+            assistantInstructions:
+              "Give possible causes and a cautious urgency assessment based only on the supplied observations. Do not claim or present a definitive diagnosis. Do not prescribe medication or treatment. Always recommend contacting a veterinarian for an assessment. If the reported signs may be urgent, clearly advise contacting a veterinary clinic immediately."
           })
         });
 
         if (!response.ok) throw new Error("AI endpoint error");
 
         const data = await response.json();
-        answer.textContent = data.reply || data.answer || t.aiError;
+        const reply = data.reply || data.answer;
+
+        if (!reply) {
+          throw new Error("Empty AI response");
+        }
+
+        answer.textContent =
+          t.aiAssessmentPrefix +
+          reply +
+          "\n\n" +
+          t.aiVetRecommendation;
         status.textContent = "";
       } catch {
-        status.textContent = t.aiError;
-        answer.textContent = "";
+        status.textContent = "";
+        answer.textContent = t.aiError + "\n\n" + t.aiVetRecommendation;
       }
     });
 
