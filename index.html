@@ -1,586 +1,397 @@
-<script>
 (() => {
   "use strict";
 
   const API_URL = "https://ben-api.bynoname-mp.workers.dev/analyze";
   const KEYS = {
-    language: "ben-language",
-    theme: "ben-theme",
-    profile: "ben-profile"
+    language: "ben_language",
+    theme: "ben_theme",
+    profile: "ben_profile"
   };
-  const emptyProfile = { name: "", breed: "", age: "", weight: "" };
 
   const text = {
     hr: {
-      app: "Ben — vodič za pse", welcome: "Dobro došli u Ben",
-      welcomeTitle: "Praktični vodič za brigu o psu.",
-      welcomeCopy: "Odaberi jezik i temu. Postavke poslije možeš promijeniti.",
-      language: "Jezik", theme: "Tema", light: "Svijetla", dark: "Tamna",
-      start: "Kreni", home: "Početna", equipment: "Oprema", food: "Hrana",
-      breed: "Pasmina", symptoms: "Problemi / simptomi", toys: "Igračke",
-      stores: "Trgovine", profile: "Profil psa", greeting: "Bok",
-      homeIntro: "Odaberi temu za praktične smjernice prilagođene podacima o psu.",
-      explore: "Istraži kategorije", back: "Natrag",
-      emergencyTitle: "Kada ne čekati", emergencyShort: "Kod hitnih znakova odmah nazovi veterinara.",
-      emergency: [
-        "otežano disanje ili plave / vrlo blijede desni",
-        "kolaps, gubitak svijesti ili napadaj",
-        "napuhnut i bolan trbuh ili neuspješno pokušavanje povraćanja",
-        "sumnja na otrov ili progutani predmet",
-        "obilno krvarenje ili ozbiljna ozljeda"
-      ],
-      emergencyAdvice: "Kod bilo kojeg od ovih znakova odmah nazovi veterinara ili dežurnu ambulantu. Ne čekaj odgovor aplikacije.",
-      general: "Opće smjernice", select: "Odaberi", choose: "Odaberi područje",
-      dogSize: "Veličina psa", small: "Mali", medium: "Srednji", large: "Veliki",
-      item: "Odaberi što te zanima", guidance: "Smjernice za odabir",
-      buy: "Pretraži gdje kupiti", searchProduct: "Naziv proizvoda za pretragu",
-      productPlaceholder: "npr. oprsnica za psa", storesNote: "Poveznice otvaraju vanjsku pretragu. Ne potvrđuju cijenu, dostupnost ni kvalitetu proizvoda.",
-      vet: "Pronađi veterinara u blizini", location: "Koristi moju lokaciju",
-      locationNote: "Lokacija se zatraži samo nakon pritiska gumba. Ako odbiješ, karta će pretražiti veterinare bez tvoje lokacije.",
-      locationError: "Lokacija nije dostupna. Otvaram opću pretragu veterinara.",
-      breedSearch: "Odaberi ili upiši pasminu", breedPlaceholder: "npr. labrador ili mješanac",
-      breedGuide: "Vodič za pasminu", unknownBreed: "Za ovu pasminu nemamo poseban profil. Prikazujemo opće smjernice; napiši točan naziv ili provjeri podatke s veterinarom ili pouzdanim kinološkim izvorom.",
-      breedCaveat: "Opis pasmine navodi samo česte tendencije, ne jamči karakter, ponašanje ni zdravstveno stanje tvog psa.",
-      activity: "Aktivnost", grooming: "Njega", training: "Trening i mentalna aktivnost",
-      daily: "Svakodnevna briga", watch: "Na što obratiti pozornost",
-      foodChoice: "Odaberi temu prehrane", ageStage: "Životna faza",
-      puppy: "Štene", adult: "Odrastao pas", senior: "Stariji pas",
-      foodGuide: "Smjernice prehrane", foodCaveat: "Ne propisujemo dijetu ni količinu hrane. Kod bolesti, alergija ili promjene težine dogovori plan s veterinarom.",
-      toyChoice: "Odaberi vrstu igre", toyGuide: "Kako odabrati igračku",
-      symptomHeading: "Opiši što primjećuješ", symptomCopy: "Dodaj simptome, koliko traju i mijenja li se stanje. Kod hitnih znakova odmah nazovi veterinara.",
-      description: "Opis problema ili simptoma", descriptionPlaceholder: "Kada je počelo? Što primjećuješ? Koliko često? Je li se pogoršalo?",
-      photo: "Fotografija (neobavezno)", consent: "Razumijem da rezultat nije potvrđena dijagnoza i ne zamjenjuje pregled veterinara.",
-      analyze: "Zatraži procjenu", analyzing: "Analiziram…", result: "Procjena API-ja",
-      analysisError: "Analiza nije uspjela. Provjeri vezu ili kontaktiraj veterinara.",
-      notDiagnosis: "Procjena može navesti moguće uzroke, ali ne potvrđuje dijagnozu. Veterinar procjenjuje psa pregledom i po potrebi pretragama.",
-      searchExamples: "Dodaj primjer u opis", profileHint: "Profil se sprema samo u ovom pregledniku i šalje se API-ju zajedno s opisom simptoma.",
-      name: "Ime psa", breedField: "Pasmina", age: "Dob (godine)", weight: "Težina (kg)",
-      optional: "neobavezno", save: "Spremi profil", saved: "Profil spremljen.",
-      clear: "Obriši profil", clearConfirm: "Obrisati spremljeni profil psa?",
-      noProfile: "Profil još nije ispunjen.", profileSummary: "Profil",
-      years: "god.", kg: "kg", footer: "Ben daje opće smjernice i ne zamjenjuje veterinara."
+      title: "Ben — pomoć za vašeg psa",
+      subtitle: "Opišite što primjećujete ili dodajte fotografiju.",
+      language: "Jezik",
+      theme: "Tema",
+      light: "Svijetla",
+      dark: "Tamna",
+      profile: "Profil psa",
+      name: "Ime psa",
+      breed: "Pasmina",
+      age: "Dob",
+      location: "Grad ili mjesto",
+      description: "Što vas brine?",
+      descriptionPlaceholder: "Opišite simptome, kada su počeli i što ste primijetili…",
+      photo: "Odaberi fotografiju",
+      noPhoto: "Fotografija nije odabrana",
+      analyze: "Pošalji na analizu",
+      analyzing: "Analiziram…",
+      result: "Odgovor",
+      disclaimer: "Ovo je informativna procjena, ne dijagnoza. Ako je pas ozbiljno loše, odmah kontaktirajte veterinara.",
+      vet: "Pronađi veterinara",
+      shop: "Pronađi trgovinu za kućne ljubimce",
+      error: "Nešto nije uspjelo. Provjerite internetsku vezu i pokušajte ponovno.",
+      needInput: "Upišite opis ili odaberite fotografiju.",
+      photoError: "Fotografiju nije moguće učitati.",
+      saved: "Profil se sprema automatski."
     },
     en: {
-      app: "Ben — dog guide", welcome: "Welcome to Ben",
-      welcomeTitle: "A practical guide to caring for your dog.",
-      welcomeCopy: "Choose a language and theme. You can change these settings later.",
-      language: "Language", theme: "Theme", light: "Light", dark: "Dark",
-      start: "Get started", home: "Home", equipment: "Equipment", food: "Food",
-      breed: "Breed", symptoms: "Problems / symptoms", toys: "Toys",
-      stores: "Stores", profile: "Dog profile", greeting: "Hello",
-      homeIntro: "Choose a topic for practical guidance using your dog's details.",
-      explore: "Explore categories", back: "Back",
-      emergencyTitle: "When not to wait", emergencyShort: "Call a veterinarian immediately for emergency signs.",
-      emergency: [
-        "difficulty breathing or blue / very pale gums",
-        "collapse, loss of consciousness, or a seizure",
-        "a swollen painful belly or repeated unsuccessful retching",
-        "possible poisoning or swallowed object",
-        "heavy bleeding or a serious injury"
-      ],
-      emergencyAdvice: "For any of these signs, call a veterinarian or emergency clinic now. Do not wait for an app response.",
-      general: "General guidance", select: "Choose", choose: "Choose a topic",
-      dogSize: "Dog size", small: "Small", medium: "Medium", large: "Large",
-      item: "Choose what you need", guidance: "Selection guidance",
-      buy: "Search where to buy", searchProduct: "Product name to search",
-      productPlaceholder: "e.g. dog harness", storesNote: "Links open an external search. They do not confirm price, availability, or product quality.",
-      vet: "Find a nearby veterinarian", location: "Use my location",
-      locationNote: "Your location is requested only after you press the button. If you decline, the map searches without your location.",
-      locationError: "Location unavailable. Opening a general veterinarian search.",
-      breedSearch: "Choose or type a breed", breedPlaceholder: "e.g. Labrador or mixed breed",
-      breedGuide: "Breed guide", unknownBreed: "We do not have a dedicated profile for this breed. General guidance is shown; verify breed-specific details with a veterinarian or reliable kennel source.",
-      breedCaveat: "Breed descriptions indicate common tendencies only; they do not guarantee your dog's personality, behavior, or health.",
-      activity: "Activity", grooming: "Grooming", training: "Training and mental enrichment",
-      daily: "Everyday care", watch: "Things to watch",
-      foodChoice: "Choose a nutrition topic", ageStage: "Life stage",
-      puppy: "Puppy", adult: "Adult", senior: "Senior",
-      foodGuide: "Nutrition guidance", foodCaveat: "We do not prescribe a diet or portion size. Discuss a plan with a veterinarian for illness, allergies, or weight changes.",
-      toyChoice: "Choose a type of play", toyGuide: "How to choose a toy",
-      symptomHeading: "Describe what you notice", symptomCopy: "Add symptoms, how long they have lasted, and whether they are changing. Call a veterinarian immediately for emergency signs.",
-      description: "Problem or symptom description", descriptionPlaceholder: "When did it start? What do you notice? How often? Is it getting worse?",
-      photo: "Photo (optional)", consent: "I understand the result is not a confirmed diagnosis and does not replace a veterinary examination.",
-      analyze: "Request an assessment", analyzing: "Analyzing…", result: "API assessment",
-      analysisError: "Analysis failed. Check your connection or contact a veterinarian.",
-      notDiagnosis: "An assessment may suggest possible causes, but cannot confirm a diagnosis. A veterinarian assesses the dog through an examination and, if needed, tests.",
-      searchExamples: "Add an example", profileHint: "The profile is saved only in this browser and sent to the API with the symptom description.",
-      name: "Dog's name", breedField: "Breed", age: "Age (years)", weight: "Weight (kg)",
-      optional: "optional", save: "Save profile", saved: "Profile saved.",
-      clear: "Delete profile", clearConfirm: "Delete the saved dog profile?",
-      noProfile: "Profile not filled in yet.", profileSummary: "Profile",
-      years: "yrs", kg: "kg", footer: "Ben provides general guidance and does not replace a veterinarian."
+      title: "Ben — help for your dog",
+      subtitle: "Describe what you’ve noticed or add a photo.",
+      language: "Language",
+      theme: "Theme",
+      light: "Light",
+      dark: "Dark",
+      profile: "Dog profile",
+      name: "Dog’s name",
+      breed: "Breed",
+      age: "Age",
+      location: "City or town",
+      description: "What’s worrying you?",
+      descriptionPlaceholder: "Describe the symptoms, when they started, and what you noticed…",
+      photo: "Choose a photo",
+      noPhoto: "No photo selected",
+      analyze: "Analyze",
+      analyzing: "Analyzing…",
+      result: "Response",
+      disclaimer: "This is informational guidance, not a diagnosis. If your dog is seriously unwell, contact a veterinarian immediately.",
+      vet: "Find a veterinarian",
+      shop: "Find a pet store",
+      error: "Something went wrong. Check your internet connection and try again.",
+      needInput: "Enter a description or choose a photo.",
+      photoError: "The photo could not be loaded.",
+      saved: "Your profile is saved automatically."
     },
     de: {
-      app: "Ben — Hunderatgeber", welcome: "Willkommen bei Ben",
-      welcomeTitle: "Ein praktischer Ratgeber für die Hundepflege.",
-      welcomeCopy: "Wähle Sprache und Darstellung. Du kannst die Einstellungen später ändern.",
-      language: "Sprache", theme: "Darstellung", light: "Hell", dark: "Dunkel",
-      start: "Los geht's", home: "Start", equipment: "Ausrüstung", food: "Futter",
-      breed: "Rasse", symptoms: "Probleme / Symptome", toys: "Spielzeug",
-      stores: "Geschäfte", profile: "Hundeprofil", greeting: "Hallo",
-      homeIntro: "Wähle ein Thema für praktische Hinweise anhand der Angaben zu deinem Hund.",
-      explore: "Themen entdecken", back: "Zurück",
-      emergencyTitle: "Wann du nicht warten solltest", emergencyShort: "Bei Notfallzeichen sofort eine Tierarztpraxis anrufen.",
-      emergency: [
-        "Atemnot oder blaue / sehr blasse Schleimhäute",
-        "Zusammenbruch, Bewusstlosigkeit oder Krampfanfall",
-        "aufgeblähter schmerzhafter Bauch oder erfolgloses Würgen",
-        "mögliche Vergiftung oder verschluckter Gegenstand",
-        "starke Blutung oder schwere Verletzung"
-      ],
-      emergencyAdvice: "Bei einem dieser Anzeichen sofort eine Tierarztpraxis oder den Notdienst anrufen. Nicht auf eine App-Antwort warten.",
-      general: "Allgemeine Hinweise", select: "Auswählen", choose: "Thema wählen",
-      dogSize: "Größe des Hundes", small: "Klein", medium: "Mittel", large: "Groß",
-      item: "Wähle ein Thema", guidance: "Hinweise zur Auswahl",
-      buy: "Kaufen suchen", searchProduct: "Produktname für die Suche",
-      productPlaceholder: "z. B. Hundegeschirr", storesNote: "Die Links öffnen eine externe Suche. Preis, Verfügbarkeit und Qualität werden nicht bestätigt.",
-      vet: "Tierarztpraxis in der Nähe finden", location: "Meinen Standort verwenden",
-      locationNote: "Der Standort wird erst nach einem Klick angefragt. Wenn du ablehnst, sucht die Karte ohne deinen Standort.",
-      locationError: "Standort nicht verfügbar. Allgemeine Tierarztsuche wird geöffnet.",
-      breedSearch: "Rasse auswählen oder eingeben", breedPlaceholder: "z. B. Labrador oder Mischling",
-      breedGuide: "Ratgeber zur Rasse", unknownBreed: "Für diese Rasse haben wir kein eigenes Profil. Es werden allgemeine Hinweise angezeigt; rassespezifische Angaben bitte bei einer Tierarztpraxis oder zuverlässigen kynologischen Quelle prüfen.",
-      breedCaveat: "Rassebeschreibungen zeigen nur häufige Tendenzen und garantieren weder Charakter noch Verhalten oder Gesundheit deines Hundes.",
-      activity: "Aktivität", grooming: "Pflege", training: "Training und geistige Beschäftigung",
-      daily: "Alltagspflege", watch: "Worauf achten",
-      foodChoice: "Ernährungsthema wählen", ageStage: "Lebensphase",
-      puppy: "Welpe", adult: "Erwachsen", senior: "Senior",
-      foodGuide: "Ernährungshinweise", foodCaveat: "Wir verordnen weder Diät noch Futtermenge. Bei Krankheit, Allergien oder Gewichtsänderung bitte den Plan tierärztlich besprechen.",
-      toyChoice: "Spielart wählen", toyGuide: "Spielzeug auswählen",
-      symptomHeading: "Beschreibe deine Beobachtungen", symptomCopy: "Nenne Symptome, Dauer und Veränderungen. Bei Notfallzeichen sofort eine Tierarztpraxis anrufen.",
-      description: "Beschreibung des Problems oder Symptoms", descriptionPlaceholder: "Wann begann es? Was fällt dir auf? Wie oft? Wird es schlimmer?",
-      photo: "Foto (freiwillig)", consent: "Ich verstehe, dass das Ergebnis keine bestätigte Diagnose ist und eine tierärztliche Untersuchung nicht ersetzt.",
-      analyze: "Einschätzung anfordern", analyzing: "Analyse läuft…", result: "API-Einschätzung",
-      analysisError: "Analyse fehlgeschlagen. Prüfe die Verbindung oder kontaktiere eine Tierarztpraxis.",
-      notDiagnosis: "Eine Einschätzung kann mögliche Ursachen nennen, aber keine Diagnose bestätigen. Dafür sind eine tierärztliche Untersuchung und gegebenenfalls Tests nötig.",
-      searchExamples: "Beispiel hinzufügen", profileHint: "Das Profil wird nur in diesem Browser gespeichert und zusammen mit der Symptombeschreibung an die API gesendet.",
-      name: "Name des Hundes", breedField: "Rasse", age: "Alter (Jahre)", weight: "Gewicht (kg)",
-      optional: "freiwillig", save: "Profil speichern", saved: "Profil gespeichert.",
-      clear: "Profil löschen", clearConfirm: "Gespeichertes Hundeprofil löschen?",
-      noProfile: "Profil noch nicht ausgefüllt.", profileSummary: "Profil",
-      years: "J.", kg: "kg", footer: "Ben bietet allgemeine Hinweise und ersetzt keine Tierarztpraxis."
+      title: "Ben — Hilfe für Ihren Hund",
+      subtitle: "Beschreiben Sie Ihre Beobachtungen oder fügen Sie ein Foto hinzu.",
+      language: "Sprache",
+      theme: "Design",
+      light: "Hell",
+      dark: "Dunkel",
+      profile: "Hundeprofil",
+      name: "Name des Hundes",
+      breed: "Rasse",
+      age: "Alter",
+      location: "Stadt oder Ort",
+      description: "Was macht Ihnen Sorgen?",
+      descriptionPlaceholder: "Beschreiben Sie die Symptome, ihren Beginn und Ihre Beobachtungen …",
+      photo: "Foto auswählen",
+      noPhoto: "Kein Foto ausgewählt",
+      analyze: "Analyse starten",
+      analyzing: "Analyse läuft …",
+      result: "Antwort",
+      disclaimer: "Dies ist eine unverbindliche Einschätzung, keine Diagnose. Wenn es Ihrem Hund ernsthaft schlecht geht, wenden Sie sich sofort an einen Tierarzt.",
+      vet: "Tierarzt finden",
+      shop: "Tierhandlung finden",
+      error: "Etwas ist schiefgelaufen. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.",
+      needInput: "Geben Sie eine Beschreibung ein oder wählen Sie ein Foto aus.",
+      photoError: "Das Foto konnte nicht geladen werden.",
+      saved: "Ihr Profil wird automatisch gespeichert."
     }
   };
 
-  const breedProfiles = {
-    "labrador retriever": {
-      source: "https://www.akc.org/dog-breeds/labrador-retriever/",
-      hr: ["Srednje velik do velik, snažan pas. Aktivnost prilagodi kondiciji; mnogi uživaju u donošenju i plivanju uz siguran nadzor.", "Gusta dvostruka dlaka: redovito četkanje, osobito tijekom linjanja; prati nokte i zube.", "Kratki treninzi, nagrađivanje i rana socijalizacija pomažu usmjeriti energiju.", "Prati tjelesnu kondiciju i mjeri obroke; kod promjene težine pitaj veterinara."],
-      en: ["A medium-to-large, strong dog. Match activity to fitness; many enjoy retrieving and supervised swimming.", "Dense double coat: brush regularly, especially during shedding; maintain nails and teeth.", "Short reward-based sessions and early socialization help channel energy.", "Monitor body condition and measure meals; ask a veterinarian about weight changes."],
-      de: ["Mittelgroßer bis großer, kräftiger Hund. Aktivität an die Kondition anpassen; viele apportieren gern und schwimmen unter Aufsicht.", "Dichtes Doppelfell: regelmäßig bürsten, besonders während des Fellwechsels; Krallen und Zähne pflegen.", "Kurze, belohnungsbasierte Übungen und frühe Sozialisierung helfen, Energie zu lenken.", "Körperzustand beobachten und Portionen abmessen; bei Gewichtsänderungen Tierarzt fragen."]
-    },
-    "border collie": {
-      source: "https://www.akc.org/dog-breeds/border-collie/",
-      hr: ["Atletičan pas kojem obično trebaju svakodnevno kretanje i smislen zadatak; sama kratka šetnja možda neće biti dovoljna.", "Dlaku četkaj redovito, češće kad se linja; pregledaj kožu i raščešljaj čvorove.", "Uključi njuškanje, učenje trikova i kratke treninge. Povećavaj opterećenje postupno.", "Prati umor i uzbuđenost; svaka jedinka nema iste potrebe."],
-      en: ["An athletic dog that generally needs daily activity and a purposeful task; a short walk alone may not be enough.", "Brush regularly and more often during shedding; check the skin and remove tangles.", "Include scent games, trick training, and short sessions. Increase workload gradually.", "Watch for fatigue and over-arousal; individual needs vary."],
-      de: ["Ein sportlicher Hund, der meist tägliche Bewegung und eine Aufgabe braucht; ein kurzer Spaziergang allein reicht eventuell nicht.", "Regelmäßig und während des Fellwechsels häufiger bürsten; Haut kontrollieren und Verfilzungen lösen.", "Suchspiele, Tricktraining und kurze Einheiten einbauen. Belastung schrittweise steigern.", "Auf Müdigkeit und Übererregung achten; Bedürfnisse sind individuell."]
-    },
-    "francuski buldog": {
-      source: "https://www.akc.org/dog-breeds/french-bulldog/",
-      hr: ["Kratke šetnje i mirnija igra mogu biti prikladnije od napornog vježbanja; izbjegavaj napor po vrućini i vlazi.", "Kratku dlaku četkaj redovito. Kožne nabore održavaj čistima i suhima.", "Koristi kratke, pozitivne treninge i nagrađivanje.", "Otežano disanje nije nešto što treba pripisati samo pasmini — kontaktiraj veterinara, osobito kod pogoršanja."],
-      en: ["Short walks and gentle play may suit better than strenuous exercise; avoid exertion in hot or humid weather.", "Brush the short coat regularly. Keep skin folds clean and dry.", "Use short, positive training sessions and rewards.", "Do not dismiss breathing difficulty as simply breed-related—contact a veterinarian, especially if it worsens."],
-      de: ["Kurze Spaziergänge und ruhiges Spiel können besser geeignet sein als anstrengende Bewegung; Belastung bei Hitze und Feuchtigkeit vermeiden.", "Kurzes Fell regelmäßig bürsten. Hautfalten sauber und trocken halten.", "Kurze, positive Trainingseinheiten mit Belohnung verwenden.", "Atemnot nicht einfach der Rasse zuschreiben—besonders bei Verschlechterung eine Tierarztpraxis kontaktieren."]
-    },
-    "jazavčar": {
-      source: "https://www.akc.org/dog-breeds/dachshund/",
-      hr: ["Redovite šetnje i igra održavaju kondiciju; izbjegavaj forsirane skokove i naporne aktivnosti koje pas teško podnosi.", "Njega ovisi o tipu dlake: kratkodlaku, dugodlaku i oštrodlaku treba njegovati različito.", "Treniraj kratko, strpljivo i uz nagrade; osiguraj njuškanje i istraživanje.", "Kod boli u leđima, slabosti nogu ili nagle promjene kretanja odmah nazovi veterinara."],
-      en: ["Regular walks and play support fitness; avoid forced jumping and strenuous activity the dog cannot comfortably manage.", "Grooming depends on coat type: smooth, longhaired, and wirehaired coats need different care.", "Train in short, patient, reward-based sessions; provide sniffing and exploration.", "For back pain, leg weakness, or a sudden change in movement, contact a veterinarian promptly."],
-      de: ["Regelmäßige Spaziergänge und Spiel fördern die Fitness; erzwungene Sprünge und schlecht verträgliche Belastung vermeiden.", "Die Pflege hängt vom Felltyp ab: Kurzhaar, Langhaar und Rauhaar benötigen unterschiedliche Pflege.", "Kurz, geduldig und belohnungsbasiert trainieren; Schnüffeln und Erkunden ermöglichen.", "Bei Rückenschmerzen, Beinschwäche oder plötzlicher Bewegungsänderung zeitnah eine Tierarztpraxis kontaktieren."]
+  let app = document.getElementById("app");
+
+  if (!app) {
+    app = document.createElement("div");
+    app.id = "app";
+    document.body.appendChild(app);
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value === null ? fallback : value;
+    } catch {
+      return fallback;
     }
-  };
-
-  const categories = {
-    equipment: {
-      hr: ["Oprsnica", "Ogrlica", "Povodac", "Dugački povodac", "Ležaj", "Putna oprema", "Četka", "Posuda"],
-      en: ["Harness", "Collar", "Leash", "Long line", "Bed", "Travel gear", "Brush", "Bowl"],
-      de: ["Geschirr", "Halsband", "Leine", "Schleppleine", "Hundebett", "Reisezubehör", "Bürste", "Napf"]
-    },
-    food: {
-      hr: ["Odabir potpune hrane", "Promjena hrane", "Poslastice", "Voda", "Posebne potrebe"],
-      en: ["Choosing complete food", "Changing food", "Treats", "Water", "Special needs"],
-      de: ["Alleinfutter wählen", "Futterumstellung", "Leckerlis", "Wasser", "Besondere Bedürfnisse"]
-    },
-    toys: {
-      hr: ["Donošenje", "Njuškanje", "Traženje hrane", "Žvakanje", "Interaktivna igra"],
-      en: ["Fetch", "Sniffing", "Food search", "Chewing", "Interactive play"],
-      de: ["Apportieren", "Schnüffeln", "Futtersuche", "Kauen", "Interaktives Spiel"]
-    },
-    stores: {
-      hr: ["Trgovina za kućne ljubimce", "Veterinarska ljekarna", "Veterinar", "Salon za njegu pasa"],
-      en: ["Pet supply store", "Veterinary pharmacy", "Veterinarian", "Dog groomer"],
-      de: ["Zoofachgeschäft", "Tierapotheke", "Tierarztpraxis", "Hundesalon"]
-    }
-  };
-
-  const symptomExamples = {
-    hr: ["Povraćanje", "Proljev", "Kašalj", "Svrbež", "Šepanje", "Slab apetit"],
-    en: ["Vomiting", "Diarrhea", "Coughing", "Itching", "Limping", "Poor appetite"],
-    de: ["Erbrechen", "Durchfall", "Husten", "Juckreiz", "Hinken", "Wenig Appetit"]
-  };
-
-  const nav = [
-    ["equipment", "🎒"], ["food", "🥣"], ["breed", "🐕"],
-    ["symptoms", "🩺"], ["toys", "🧸"], ["stores", "📍"], ["profile", "🐾"]
-  ];
-
-  let language = localStorage.getItem(KEYS.language) || "";
-  let theme = localStorage.getItem(KEYS.theme) || "";
-  let profile = readProfile();
-  let active = "home";
+  }
 
   function readProfile() {
-    try { return { ...emptyProfile, ...JSON.parse(localStorage.getItem(KEYS.profile) || "{}") }; }
-    catch { return { ...emptyProfile }; }
-  }
-  function tr(key) { return (text[language] || text.hr)[key] || key; }
-  function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g, c =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  }
-  function setTheme() {
-    document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
-    document.documentElement.lang = language || "hr";
-  }
-  function mapsUrl(query, coords = "") {
-    const q = coords ? `${query} near ${coords}` : query;
-    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  }
-  function shoppingUrl(query) {
-    return "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(query);
-  }
-  function emergency() {
-    return `<div class="alert-box"><strong>${tr("emergencyAdvice")}</strong><ul>${tr("emergency").map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
-  }
-  function profileSummary() {
-    const parts = [profile.name, profile.breed,
-      profile.age && `${profile.age} ${tr("years")}`,
-      profile.weight && `${profile.weight} ${tr("kg")}`].filter(Boolean);
-    return `<p class="profile-note">${parts.length ? `${tr("profileSummary")}: ${parts.map(esc).join(" · ")}` : tr("noProfile")}</p>`;
+    try {
+      return JSON.parse(localStorage.getItem(KEYS.profile) || "{}");
+    } catch {
+      return {};
+    }
   }
 
-  function renderWelcome() {
-    const lang = text[language] || text.hr;
-    document.getElementById("app").innerHTML = `
-      <main class="screen"><section class="welcome-card">
-        <div class="brand"><span class="brand-mark">🐾</span><span>${esc(lang.app)}</span></div>
-        <p class="eyebrow" style="margin-top:30px">${esc(lang.welcome)}</p>
-        <h1>${esc(lang.welcomeTitle)}</h1><p class="welcome-copy">${esc(lang.welcomeCopy)}</p>
-        <form id="welcome-form"><div class="form-grid">
-          <div class="field"><label for="welcome-language">${esc(lang.language)}</label>
-            <select id="welcome-language"><option value="hr">Hrvatski</option><option value="en">English</option><option value="de">Deutsch</option></select></div>
-          <div class="field"><label for="welcome-theme">${esc(lang.theme)}</label>
-            <select id="welcome-theme"><option value="light">${esc(lang.light)}</option><option value="dark">${esc(lang.dark)}</option></select></div>
-        </div><button class="button full-width">${esc(lang.start)} →</button></form>
-      </section></main>`;
-    document.getElementById("welcome-language").value = language || "hr";
-    document.getElementById("welcome-theme").value = theme || "light";
-    document.getElementById("welcome-language").onchange = e => { language = e.target.value; renderWelcome(); };
-    document.getElementById("welcome-form").onsubmit = e => {
-      e.preventDefault();
-      language = document.getElementById("welcome-language").value;
-      theme = document.getElementById("welcome-theme").value;
-      localStorage.setItem(KEYS.language, language);
-      localStorage.setItem(KEYS.theme, theme);
-      renderApp();
+  let language = readStorage(KEYS.language, "hr");
+  if (!text[language]) language = "hr";
+
+  let theme = readStorage(KEYS.theme, "light");
+  let profile = readProfile();
+  let imageDataUrl = "";
+  let imageName = "";
+
+  const style = document.createElement("style");
+  style.textContent = `
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    body.ben-light { background: #f4f7f3; color: #17231c; }
+    body.ben-dark { background: #141b17; color: #eef5ef; }
+    .ben-wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    .ben-card { padding: 22px; margin: 16px 0; border-radius: 18px; background: #fff; box-shadow: 0 5px 22px #10201012; }
+    .ben-dark .ben-card { background: #202a24; box-shadow: 0 5px 22px #0004; }
+    .ben-top, .ben-row, .ben-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .ben-top { justify-content: space-between; }
+    .ben-row > label { flex: 1 1 180px; }
+    .ben-actions { margin-top: 16px; }
+    .ben-wrap h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 5vw, 2.3rem); }
+    .ben-wrap h2 { margin: 0 0 14px; font-size: 1.2rem; }
+    .ben-wrap p { line-height: 1.5; }
+    .ben-wrap label { display: block; margin: 12px 0; font-weight: 600; }
+    .ben-wrap input, .ben-wrap textarea, .ben-wrap select {
+      display: block; width: 100%; margin-top: 6px; padding: 11px 12px;
+      border: 1px solid #aab8ad; border-radius: 10px; font: inherit;
+      background: #fff; color: #17231c;
+    }
+    .ben-dark input, .ben-dark textarea, .ben-dark select {
+      background: #17201a; color: #eef5ef; border-color: #64756a;
+    }
+    .ben-wrap textarea { min-height: 130px; resize: vertical; }
+    .ben-wrap button, .ben-wrap .ben-file {
+      display: inline-block; border: 0; border-radius: 10px; padding: 11px 15px;
+      background: #256b43; color: #fff; font: inherit; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+    }
+    .ben-wrap button:hover, .ben-wrap .ben-file:hover { filter: brightness(1.08); }
+    .ben-wrap button:disabled { opacity: .6; cursor: wait; }
+    .ben-wrap .ben-secondary { background: #52635a; }
+    .ben-wrap .ben-small { min-width: 135px; }
+    .ben-photo-preview { display: block; max-width: 100%; max-height: 300px; margin-top: 12px; border-radius: 12px; }
+    .ben-result { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+    .ben-note { font-size: .92rem; opacity: .85; }
+    .ben-error { color: #b42318; font-weight: 700; }
+    .ben-hidden { display: none !important; }
+  `;
+  document.head.appendChild(style);
+
+  function saveProfile() {
+    profile = {
+      name: document.getElementById("ben-name").value.trim(),
+      breed: document.getElementById("ben-breed").value.trim(),
+      age: document.getElementById("ben-age").value.trim(),
+      location: document.getElementById("ben-location").value.trim()
     };
+
+    try {
+      localStorage.setItem(KEYS.profile, JSON.stringify(profile));
+    } catch {}
   }
 
-  function header() {
-    return `<header class="app-header"><div class="container header-inner">
-      <div class="brand"><span class="brand-mark">🐾</span><span>${esc(tr("app"))}</span></div>
-      <div class="header-actions"><label class="small muted" for="language-select">${esc(tr("language"))}</label>
-      <select class="compact-select" id="language-select"><option value="hr">🇭🇷 Hrvatski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option></select>
-      <button class="button secondary" id="theme-toggle" type="button" aria-label="${esc(tr("theme"))}">${theme === "dark" ? "☀️" : "🌙"}</button></div>
-    </div></header>`;
-  }
+  function render() {
+    const t = text[language];
+    document.body.classList.toggle("ben-dark", theme === "dark");
+    document.body.classList.toggle("ben-light", theme !== "dark");
 
-  function home() {
-    const cards = nav.map(([key, icon]) => `<button class="category-card" data-view="${key}">
-      <span class="big-icon">${icon}</span><strong>${esc(tr(key))}</strong>
-      <span>${esc(key === "breed" ? tr("breedSearch") : key === "symptoms" ? tr("symptomHeading") : tr("general"))}</span>
-    </button>`).join("");
-    return `<section class="hero"><p class="eyebrow">${esc(tr("home"))}</p>
-      <h1>${esc(tr("greeting"))}${profile.name ? ", " + esc(profile.name) : ""} 👋</h1>
-      <p>${esc(tr("homeIntro"))}</p>${profileSummary()}</section>
-      <div class="section-heading"><div><h2>${esc(tr("explore"))}</h2><p>${esc(tr("general"))}</p></div></div>
-      <div class="card-grid">${cards}</div>
-      <section class="panel" style="margin-top:18px"><h2>🚨 ${esc(tr("emergencyTitle"))}</h2>
-      <p class="muted">${esc(tr("emergencyShort"))}</p>${emergency()}</section>`;
-  }
+    app.innerHTML = `
+      <main class="ben-wrap">
+        <header class="ben-top">
+          <div>
+            <h1>${t.title}</h1>
+            <p>${t.subtitle}</p>
+          </div>
+          <div class="ben-row">
+            <label class="ben-small">${t.language}
+              <select id="ben-language">
+                <option value="hr">Hrvatski</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+              </select>
+            </label>
+            <label class="ben-small">${t.theme}
+              <select id="ben-theme">
+                <option value="light">${t.light}</option>
+                <option value="dark">${t.dark}</option>
+              </select>
+            </label>
+          </div>
+        </header>
 
-  function backButton() {
-    return `<div class="back-row"><button class="button ghost" data-view="home">← ${esc(tr("back"))}</button></div>`;
-  }
+        <section class="ben-card">
+          <h2>${t.profile}</h2>
+          <div class="ben-row">
+            <label>${t.name}<input id="ben-name" autocomplete="off"></label>
+            <label>${t.breed}<input id="ben-breed" autocomplete="off"></label>
+          </div>
+          <div class="ben-row">
+            <label>${t.age}<input id="ben-age" autocomplete="off"></label>
+            <label>${t.location}<input id="ben-location" autocomplete="off"></label>
+          </div>
+          <p class="ben-note">${t.saved}</p>
+        </section>
 
-  function categoryView(key) {
-    const heading = tr(key);
-    let content = "";
-    if (key === "equipment") content = equipmentView();
-    if (key === "food") content = foodView();
-    if (key === "breed") content = breedView();
-    if (key === "toys") content = toysView();
-    if (key === "stores") content = storesView();
-    if (key === "symptoms") content = symptomsView();
-    return `${backButton()}<section class="hero"><p class="eyebrow">${esc(tr("explore"))}</p>
-      <h1>${esc(heading)}</h1><p>${esc(tr("general"))}</p>${profileSummary()}</section>${content}`;
-  }
+        <form id="ben-form" class="ben-card">
+          <label>${t.description}
+            <textarea id="ben-description" placeholder="${t.descriptionPlaceholder}"></textarea>
+          </label>
 
-  function selectOptions(id, items) {
-    return `<select id="${id}"><option value="">${esc(tr("select"))}</option>${items.map((item, i) =>
-      `<option value="${i}">${esc(item)}</option>`).join("")}</select>`;
-  }
+          <label class="ben-file" for="ben-image">${t.photo}</label>
+          <input class="ben-hidden" id="ben-image" type="file" accept="image/*">
+          <span id="ben-filename" class="ben-note">${t.noPhoto}</span>
+          <img id="ben-preview" class="ben-photo-preview ben-hidden" alt="Selected dog photo">
 
-  function equipmentView() {
-    return `<section class="panel"><h2>${esc(tr("choose"))}</h2>
-      <div class="form-grid"><div class="field"><label>${esc(tr("item"))}</label>${selectOptions("equipment-type", categories.equipment[language])}</div>
-      <div class="field"><label>${esc(tr("dogSize"))}</label><select id="dog-size"><option>${esc(tr("small"))}</option><option>${esc(tr("medium"))}</option><option>${esc(tr("large"))}</option></select></div></div>
-      <div id="equipment-guidance" class="notice">${esc(tr("guidance"))}: ${esc(profile.weight ? `${profile.weight} ${tr("kg")}` : tr("general"))}</div>
-      <div class="field" style="margin-top:15px"><label for="product-query">${esc(tr("searchProduct"))}</label>
-      <input id="product-query" placeholder="${esc(tr("productPlaceholder"))}" value="${esc(profile.breed ? "" : "")}"></div>
-      <a class="button" id="buy-link" target="_blank" rel="noopener noreferrer" href="${shoppingUrl(tr("productPlaceholder"))}">${esc(tr("buy"))}</a>
-      <p class="notice" style="margin-top:14px">${esc(tr("storesNote"))}</p></section>`;
-  }
+          <div class="ben-actions">
+            <button id="ben-submit" type="submit">${t.analyze}</button>
+          </div>
+          <p class="ben-note">${t.disclaimer}</p>
+        </form>
 
-  function foodView() {
-    const choices = categories.food[language];
-    return `<section class="panel"><h2>${esc(tr("foodChoice"))}</h2>
-      <div class="form-grid"><div class="field"><label>${esc(tr("ageStage"))}</label>
-      <select id="life-stage"><option value="puppy">${esc(tr("puppy"))}</option><option value="adult">${esc(tr("adult"))}</option><option value="senior">${esc(tr("senior"))}</option></select></div>
-      <div class="field"><label>${esc(tr("item"))}</label>${selectOptions("food-type", choices)}</div></div>
-      <div id="food-guidance" class="notice">${esc(tr("foodCaveat"))}</div></section>`;
-  }
+        <section id="ben-result-card" class="ben-card ben-hidden" aria-live="polite">
+          <h2>${t.result}</h2>
+          <div id="ben-result" class="ben-result"></div>
+          <div class="ben-actions">
+            <button id="ben-vet" type="button" class="ben-secondary">${t.vet}</button>
+            <button id="ben-shop" type="button" class="ben-secondary">${t.shop}</button>
+          </div>
+        </section>
+      </main>
+    `;
 
-  function breedView() {
-    const names = Object.keys(breedProfiles);
-    return `<section class="panel"><h2>${esc(tr("breedSearch"))}</h2>
-      <div class="field"><label for="breed-input">${esc(tr("breedSearch"))}</label>
-      <input id="breed-input" list="breed-list" placeholder="${esc(tr("breedPlaceholder"))}" value="${esc(profile.breed)}">
-      <datalist id="breed-list">${names.map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>
-      <div id="breed-result" class="notice">${esc(tr("breedCaveat"))}</div></section>`;
-  }
+    document.getElementById("ben-language").value = language;
+    document.getElementById("ben-theme").value = theme;
+    document.getElementById("ben-name").value = profile.name || "";
+    document.getElementById("ben-breed").value = profile.breed || "";
+    document.getElementById("ben-age").value = profile.age || "";
+    document.getElementById("ben-location").value = profile.location || "";
 
-  function toysView() {
-    return `<section class="panel"><h2>${esc(tr("toyChoice"))}</h2>
-      <div class="field"><label>${esc(tr("item"))}</label>${selectOptions("toy-type", categories.toys[language])}</div>
-      <div id="toy-guidance" class="notice">${esc(tr("toyGuide"))}</div>
-      <div class="field" style="margin-top:15px"><label for="toy-query">${esc(tr("searchProduct"))}</label><input id="toy-query" placeholder="${esc(tr("productPlaceholder"))}"></div>
-      <a class="button" id="toy-buy" target="_blank" rel="noopener noreferrer" href="${shoppingUrl("dog toy")}">${esc(tr("buy"))}</a>
-      <p class="notice" style="margin-top:14px">${esc(tr("storesNote"))}</p></section>`;
-  }
+    if (imageName) document.getElementById("ben-filename").textContent = imageName;
 
-  function storesView() {
-    return `<section class="panel"><h2>${esc(tr("stores"))}</h2>
-      <div class="field"><label>${esc(tr("item"))}</label>${selectOptions("store-type", categories.stores[language])}</div>
-      <button class="button secondary" id="store-search" type="button">${esc(tr("buy"))}</button>
-      <p class="notice" style="margin-top:14px">${esc(tr("storesNote"))}</p></section>
-      <section class="panel"><h2>📍 ${esc(tr("vet"))}</h2><p class="muted">${esc(tr("locationNote"))}</p>
-      <button class="button" id="vet-search" type="button">${esc(tr("location"))}</button></section>`;
-  }
-
-  function symptomsView() {
-    return `<section class="panel">${emergency()}<div class="notice">${esc(tr("notDiagnosis"))}</div></section>
-      <section class="panel"><h2>${esc(tr("symptomHeading"))}</h2><p class="muted">${esc(tr("symptomCopy"))}</p>
-      <p class="field-label">${esc(tr("searchExamples"))}</p><div class="chip-row">${symptomExamples[language].map((x, i) =>
-        `<button class="chip symptom-chip" type="button" data-index="${i}">+ ${esc(x)}</button>`).join("")}</div>
-      <form id="analysis-form"><div class="field"><label for="description">${esc(tr("description"))}</label>
-      <textarea id="description" required maxlength="5000" placeholder="${esc(tr("descriptionPlaceholder"))}"></textarea></div>
-      <div class="field"><label for="image">${esc(tr("photo"))}</label><input id="image" type="file" accept="image/*">
-      <img id="image-preview" class="image-preview" alt=""></div>
-      <label class="check-row"><input id="consent" type="checkbox" required><span>${esc(tr("consent"))}</span></label>
-      <button class="button" id="analyze-button" type="submit">🩺 ${esc(tr("analyze"))}</button>
-      <p id="analysis-status" class="muted small" role="status"></p><h3 id="analysis-heading" style="display:none">${esc(tr("result"))}</h3>
-      <pre id="analysis-result" class="result"></pre></form></section>`;
-  }
-
-  function profileView() {
-    return `${backButton()}<section class="hero"><h1>🐾 ${esc(tr("profile"))}</h1><p>${esc(tr("profileHint"))}</p></section>
-      <section class="panel"><form id="profile-form"><div class="form-grid">
-      ${[
-        ["name", tr("name"), "text", 80],
-        ["breed", tr("breedField"), "text", 100],
-        ["age", tr("age"), "number", 40],
-        ["weight", tr("weight"), "number", 200]
-      ].map(([id, label, type, max]) => `<div class="field"><label for="p-${id}">${esc(label)} (${esc(tr("optional"))})</label>
-      <input id="p-${id}" name="${id}" type="${type}" ${type === "number" ? `min="0" max="${max}" step="0.1"` : `maxlength="${max}"`} value="${esc(profile[id])}"></div>`).join("")}
-      </div><button class="button">${esc(tr("save"))}</button>
-      <button class="button danger" id="clear-profile" type="button">${esc(tr("clear"))}</button>
-      <p id="profile-status" class="muted small" role="status"></p></form></section>`;
-  }
-
-  function renderMain() {
-    if (active === "home") return home();
-    if (active === "profile") return profileView();
-    return categoryView(active);
-  }
-
-  function renderApp() {
-    if (!language || !theme) return renderWelcome();
-    setTheme();
-    document.getElementById("app").innerHTML = `${header()}
-      <div class="container app-layout"><nav class="sidebar" aria-label="${esc(tr("explore"))}">
-      ${nav.map(([key, icon]) => `<button class="nav-button ${active === key ? "active" : ""}" data-view="${key}">
-      <span class="nav-icon">${icon}</span><span class="nav-text">${esc(tr(key))}</span></button>`).join("")}
-      </nav><main class="main-content">${renderMain()}</main></div>
-      <footer class="container footer">${esc(tr("footer"))}</footer>`;
-
-    document.getElementById("language-select").value = language;
-    document.getElementById("language-select").onchange = e => {
-      language = e.target.value; localStorage.setItem(KEYS.language, language); renderApp();
-    };
-    document.getElementById("theme-toggle").onclick = () => {
-      theme = theme === "dark" ? "light" : "dark";
-      localStorage.setItem(KEYS.theme, theme); renderApp();
-    };
-    document.querySelectorAll("[data-view]").forEach(el => el.onclick = () => {
-      active = el.dataset.view; renderApp();
+    document.getElementById("ben-language").addEventListener("change", event => {
+      language = event.target.value;
+      try { localStorage.setItem(KEYS.language, language); } catch {}
+      render();
     });
-    bindPage();
-  }
 
-  function bindPage() {
-    const form = document.getElementById("profile-form");
-    if (form) {
-      form.onsubmit = e => {
-        e.preventDefault();
-        profile = Object.fromEntries(["name", "breed", "age", "weight"].map(k =>
-          [k, String(new FormData(form).get(k) || "").trim()]));
-        localStorage.setItem(KEYS.profile, JSON.stringify(profile));
-        document.getElementById("profile-status").textContent = tr("saved");
-      };
-      document.getElementById("clear-profile").onclick = () => {
-        if (confirm(tr("clearConfirm"))) {
-          profile = { ...emptyProfile }; localStorage.removeItem(KEYS.profile); renderApp();
-        }
-      };
-    }
-
-    const breedInput = document.getElementById("breed-input");
-    if (breedInput) {
-      const showBreed = () => {
-        const key = breedInput.value.trim().toLocaleLowerCase("hr");
-        const found = breedProfiles[key];
-        const box = document.getElementById("breed-result");
-        if (!found) {
-          box.innerHTML = `<p>${esc(tr("unknownBreed"))}</p><p>${esc(tr("breedCaveat"))}</p>`;
-          return;
-        }
-        const labels = [tr("activity"), tr("grooming"), tr("training"), tr("daily")];
-        box.innerHTML = `<h3>${esc(tr("breedGuide"))}: ${esc(breedInput.value)}</h3><ul>${found[language].map((line, i) =>
-          `<li><strong>${esc(labels[i])}:</strong> ${esc(line)}</li>`).join("")}</ul>
-          <p>${esc(tr("breedCaveat"))}</p><a target="_blank" rel="noopener noreferrer" href="${found.source}">Izvor: AKC</a>`;
-      };
-      breedInput.addEventListener("input", showBreed);
-      if (breedInput.value) showBreed();
-    }
-
-    const equip = document.getElementById("equipment-type");
-    if (equip) {
-      equip.onchange = () => {
-        const size = document.getElementById("dog-size").selectedOptions[0].textContent;
-        const item = equip.selectedOptions[0].textContent;
-        document.getElementById("equipment-guidance").textContent =
-          `${tr("guidance")}: ${item} — ${size}. Provjeri pristajanje, čvrstoću, sigurne kopče i odgovarajuću veličinu prema proizvođačevim mjerama. Pas mora moći normalno disati i kretati se.`;
-      };
-      const query = document.getElementById("product-query");
-      query.oninput = () => document.getElementById("buy-link").href = shoppingUrl(query.value || tr("productPlaceholder"));
-    }
-
-    const food = document.getElementById("food-type");
-    if (food) food.onchange = () => {
-      const stage = document.getElementById("life-stage").selectedOptions[0].textContent;
-      const topic = food.selectedOptions[0].textContent;
-      document.getElementById("food-guidance").textContent =
-        `${tr("foodGuide")}: ${topic}. Odabir uskladi s dobi (${stage}), kondicijom i uputama na deklaraciji. Svježa voda treba biti dostupna. ${tr("foodCaveat")}`;
-    };
-
-    const toy = document.getElementById("toy-type");
-    if (toy) {
-      toy.onchange = () => {
-        const item = toy.selectedOptions[0].textContent;
-        document.getElementById("toy-guidance").textContent =
-          `${tr("toyGuide")}: ${item}. Odaberi veličinu koju pas ne može progutati; nadziraj igru i makni oštećenu igračku ili dijelove koji se odvajaju.`;
-      };
-      document.getElementById("toy-query").oninput = e =>
-        document.getElementById("toy-buy").href = shoppingUrl(e.target.value || "dog toy");
-    }
-
-    const storeType = document.getElementById("store-type");
-    if (storeType) {
-      document.getElementById("store-search").onclick = () => {
-        const q = storeType.value === "" ? tr("stores") : storeType.selectedOptions[0].textContent;
-        window.open(mapsUrl(q), "_blank", "noopener");
-      };
-      document.getElementById("vet-search").onclick = () => {
-        const open = coords => window.open(mapsUrl("veterinarian", coords), "_blank", "noopener");
-        if (!navigator.geolocation) { open(""); return; }
-        navigator.geolocation.getCurrentPosition(
-          pos => open(`${pos.coords.latitude},${pos.coords.longitude}`),
-          () => { alert(tr("locationError")); open(""); },
-          { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
-        );
-      };
-    }
-
-    const analysisForm = document.getElementById("analysis-form");
-    if (analysisForm) bindSymptoms(analysisForm);
-  }
-
-  function bindSymptoms(form) {
-    const description = document.getElementById("description");
-    let imageDataUrl = "";
-    document.querySelectorAll(".symptom-chip").forEach(button => button.onclick = () => {
-      const symptom = symptomExamples[language][Number(button.dataset.index)];
-      description.value += (description.value.trim() ? ", " : "") + symptom;
-      description.focus();
+    document.getElementById("ben-theme").addEventListener("change", event => {
+      theme = event.target.value;
+      try { localStorage.setItem(KEYS.theme, theme); } catch {}
+      render();
     });
-    document.getElementById("image").onchange = e => {
-      const file = e.target.files && e.target.files[0];
-      imageDataUrl = "";
-      const preview = document.getElementById("image-preview");
-      preview.style.display = "none";
-      if (!file || !file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        imageDataUrl = String(reader.result || "");
-        preview.src = imageDataUrl; preview.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    };
-    form.onsubmit = async e => {
-      e.preventDefault();
-      if (!document.getElementById("consent").checked) return;
-      const button = document.getElementById("analyze-button");
-      const status = document.getElementById("analysis-status");
-      const result = document.getElementById("analysis-result");
-      const heading = document.getElementById("analysis-heading");
-      button.disabled = true; button.textContent = tr("analyzing");
-      result.style.display = "none"; heading.style.display = "none"; status.textContent = "";
-      try {
-        const response = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            language,
-            description: description.value.trim(),
-            profile: { ...profile },
-            imageDataUrl
-          })
-        });
-        const raw = await response.text();
-        let body;
-        try { body = raw ? JSON.parse(raw) : {}; } catch { body = raw; }
-        if (!response.ok) throw new Error(typeof body === "string" ? body : JSON.stringify(body));
-        result.textContent = typeof body === "string" ? body : JSON.stringify(body, null, 2);
-        result.style.display = "block"; heading.style.display = "block";
-      } catch (err) {
-        console.error("Ben analysis error:", err);
-        status.textContent = tr("analysisError");
-      } finally {
-        button.disabled = false; button.textContent = "🩺 " + tr("analyze");
+
+    ["ben-name", "ben-breed", "ben-age", "ben-location"].forEach(id => {
+      document.getElementById(id).addEventListener("input", saveProfile);
+    });
+
+    document.getElementById("ben-image").addEventListener("change", handleImage);
+    document.getElementById("ben-form").addEventListener("submit", analyze);
+    document.getElementById("ben-vet").addEventListener("click", () => openSearch("veterinarian"));
+    document.getElementById("ben-shop").addEventListener("click", () => openSearch("pet store"));
+  }
+
+  function handleImage(event) {
+    const file = event.target.files && event.target.files[0];
+    imageDataUrl = "";
+    imageName = "";
+
+    const filename = document.getElementById("ben-filename");
+    const preview = document.getElementById("ben-preview");
+
+    if (!file) {
+      filename.textContent = text[language].noPhoto;
+      preview.classList.add("ben-hidden");
+      return;
+    }
+
+    imageName = file.name;
+    filename.textContent = file.name;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      imageDataUrl = typeof reader.result === "string" ? reader.result : "";
+      if (imageDataUrl) {
+        preview.src = imageDataUrl;
+        preview.classList.remove("ben-hidden");
       }
     };
+    reader.onerror = () => {
+      filename.textContent = text[language].photoError;
+    };
+    reader.readAsDataURL(file);
   }
 
-  setTheme();
-  if (language && theme) renderApp();
-  else renderWelcome();
+  async function analyze(event) {
+    event.preventDefault();
+
+    const t = text[language];
+    const description = document.getElementById("ben-description").value.trim();
+    const resultCard = document.getElementById("ben-result-card");
+    const result = document.getElementById("ben-result");
+    const button = document.getElementById("ben-submit");
+
+    saveProfile();
+
+    if (!description && !imageDataUrl) {
+      resultCard.classList.remove("ben-hidden");
+      result.textContent = t.needInput;
+      result.classList.add("ben-error");
+      return;
+    }
+
+    resultCard.classList.remove("ben-hidden");
+    result.classList.remove("ben-error");
+    result.textContent = t.analyzing;
+    button.disabled = true;
+    button.textContent = t.analyzing;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          language,
+          description,
+          profile,
+          imageDataUrl
+        })
+      });
+
+      const raw = await response.text();
+      let data;
+
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = raw;
+      }
+
+      if (!response.ok) {
+        throw new Error(typeof data === "string" ? data : JSON.stringify(data));
+      }
+
+      result.textContent = formatResponse(data);
+    } catch (error) {
+      result.classList.add("ben-error");
+      result.textContent = `${t.error}\n${error && error.message ? error.message : ""}`;
+    } finally {
+      button.disabled = false;
+      button.textContent = t.analyze;
+    }
+  }
+
+  function formatResponse(data) {
+    if (typeof data === "string") return data;
+    if (data === null || data === undefined) return "";
+
+    if (typeof data === "object") {
+      for (const key of ["analysis", "result", "message", "answer", "advice", "text"]) {
+        if (typeof data[key] === "string") return data[key];
+      }
+      return JSON.stringify(data, null, 2);
+    }
+
+    return String(data);
+  }
+
+  function openSearch(kind) {
+    const t = text[language];
+    const place = document.getElementById("ben-location").value.trim();
+    const query = `${kind} ${place}`.trim();
+    const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  render();
 })();
-</script>
