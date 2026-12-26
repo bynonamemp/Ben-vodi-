@@ -141,7 +141,15 @@
 </section>
   <footer>Ben je informativni vodič, nije veterinar. Kod ozbiljnih znakova odmah kontaktiraj veterinarsku pomoć.</footer>
 </main>
+<script>
+  window.addEventListener("error", function (e) {
+    alert("JavaScript greška: " + e.message + "\nRedak: " + e.lineno);
+  });
 
+  window.addEventListener("unhandledrejection", function (e) {
+    alert("Greška: " + (e.reason?.message || e.reason));
+  });
+</script>
 <script>
   document.querySelectorAll("nav button").forEach(button => {
     button.addEventListener("click", () => {
