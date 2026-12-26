@@ -749,9 +749,8 @@
       );
     });
 
-    // AI API: postavi URL svog sigurnog poslužiteljskog endpointa ako ga imaš.
-    // Nemoj stavljati API ključ izravno u ovaj HTML.
-    const AI_ENDPOINT = "";
+    // AI API: koristi sigurni poslužiteljski endpoint; API ključ nije u HTML-u.
+    const AI_ENDPOINT = "https://ben-api.bynoname-mp.workers.dev";
 
     document.getElementById("askAiButton").addEventListener("click", async () => {
       const notes = document.getElementById("symptomNotes").value.trim();
