@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Šapica — briga o psu</title>
+  <title>Ben — briga o psu</title>
 
   <style>
     body {
@@ -68,15 +68,15 @@
 </head>
 
 <body>
-  <h1>🐾 Šapica</h1>
+  <h1>🐾 Ben</h1>
   <p>Informacije i alati za brigu o vašem psu.</p>
 
   <nav>
-    <button class="active" data-tab="profil">Profil psa</button>
-    <button data-tab="pasmine">Pasmine</button>
-    <button data-tab="oprema">Oprema i igračke</button>
-    <button data-tab="veterinar">Veterinar u blizini</button>
-    <button data-tab="simptomi">Problemi i simptomi</button>
+    <button type="button" class="active" data-tab="profil">Profil psa</button>
+    <button type="button" data-tab="pasmine">Pasmine</button>
+    <button type="button" data-tab="oprema">Oprema i igračke</button>
+    <button type="button" data-tab="veterinar">Veterinar u blizini</button>
+    <button type="button" data-tab="simptomi">Problemi i simptomi</button>
   </nav>
 
   <section id="profil" class="active">
@@ -96,19 +96,29 @@
     <label for="dogNotes">Alergije i važne napomene</label>
     <textarea id="dogNotes" placeholder="Zdravstvene napomene..."></textarea>
 
-    <button id="saveProfile">Spremi profil</button>
-    <p id="profileMessage" class="result"></p>
+    <button type="button" id="saveProfile">Spremi profil</button>
+    <p id="profileMessage" class="result" aria-live="polite"></p>
   </section>
 
   <section id="pasmine">
     <h2>Pasmine pasa</h2>
     <label for="breedSelect">Odaberi pasminu</label>
     <select id="breedSelect">
-      <option value="">Učitavanje pasmina…</option>
+      <option value="">Odaberi pasminu</option>
+      <option>Labrador retriver</option>
+      <option>Njemački ovčar</option>
+      <option>Zlatni retriver</option>
+      <option>Pudlica</option>
+      <option>Francuski buldog</option>
+      <option>Bigl</option>
+      <option>Border collie</option>
+      <option>Jazavčar</option>
+      <option>Chihuahua</option>
+      <option>Mješanka</option>
     </select>
-    <div id="breedInfo" class="result"></div>
+    <div id="breedInfo" class="result" aria-live="polite"></div>
     <p class="note">
-      Popis treba povezati s aktualnim FCI popisom pasmina.
+      Popis je informativan i nije potpuni službeni FCI katalog.
     </p>
   </section>
 
@@ -127,8 +137,8 @@
   <section id="veterinar">
     <h2>Veterinar u blizini</h2>
     <p>Dozvoli pristup lokaciji kako bi se otvorile ambulante u blizini.</p>
-    <button id="findVet">Pronađi veterinare</button>
-    <p id="vetMessage" class="result"></p>
+    <button type="button" id="findVet">Pronađi veterinare</button>
+    <p id="vetMessage" class="result" aria-live="polite"></p>
   </section>
 
   <section id="simptomi">
@@ -142,8 +152,8 @@
     <textarea id="symptomText"
       placeholder="Npr. od jutros povraća i ne želi piti..."></textarea>
 
-    <button id="checkSymptoms">Prikaži upute</button>
-    <div id="symptomResult" class="result"></div>
+    <button type="button" id="checkSymptoms">Prikaži upute</button>
+    <div id="symptomResult" class="result" aria-live="polite"></div>
 
     <p class="note">
       Ovaj obrazac ne postavlja dijagnozu. Za hitne ili ozbiljne simptome
@@ -153,23 +163,39 @@
 
   <script>
     // Izbornik odjeljaka
-    document.querySelectorAll("nav button").forEach(button => {
+    const navButtons = document.querySelectorAll("nav button");
+    const sections = document.querySelectorAll("section");
+
+    navButtons.forEach(button => {
       button.addEventListener("click", () => {
-        document.querySelectorAll("nav button").forEach(item =>
-          item.classList.remove("active")
-        );
-        document.querySelectorAll("section").forEach(section =>
-          section.classList.remove("active")
-        );
+        navButtons.forEach(item => item.classList.remove("active"));
+        sections.forEach(section => section.classList.remove("active"));
 
         button.classList.add("active");
         document.getElementById(button.dataset.tab).classList.add("active");
       });
     });
 
-    // Profil psa sprema se u preglednik ovog uređaja
-    const profileFields = ["dogName", "dogBreed", "dogAge", "dogWeight", "dogNotes"];
-    const savedProfile = JSON.parse(localStorage.getItem("shapicaProfile") || "{}");
+    // Profil psa: spremanje i učitavanje na ovom uređaju
+    const profileFields = [
+      "dogName",
+      "dogBreed",
+      "dogAge",
+      "dogWeight",
+      "dogNotes"
+    ];
+
+    const profileMessage = document.getElementById("profileMessage");
+    let savedProfile = {};
+
+    try {
+      savedProfile = JSON.parse(localStorage.getItem("benDogProfile") || "{}");
+      if (!savedProfile || typeof savedProfile !== "object") {
+        savedProfile = {};
+      }
+    } catch {
+      savedProfile = {};
+    }
 
     profileFields.forEach(id => {
       document.getElementById(id).value = savedProfile[id] || "";
@@ -177,53 +203,29 @@
 
     document.getElementById("saveProfile").addEventListener("click", () => {
       const profile = {};
+
       profileFields.forEach(id => {
         profile[id] = document.getElementById(id).value.trim();
       });
 
-      localStorage.setItem("shapicaProfile", JSON.stringify(profile));
-      document.getElementById("profileMessage").textContent = "Profil je spremljen.";
+      try {
+        localStorage.setItem("benDogProfile", JSON.stringify(profile));
+        profileMessage.textContent = "Profil je spremljen na ovom uređaju.";
+      } catch {
+        profileMessage.textContent =
+          "Profil nije spremljen. Provjeri postavke preglednika.";
+      }
     });
 
-    // Pasminama se puni iz breeds.json
-    // Primjer zapisa:
-    // [{"name":"Pudlica","status":"konačno priznata","care":"Redovito četkanje i šišanje."}]
-    fetch("breeds.json")
-      .then(response => {
-        if (!response.ok) throw new Error("Datoteka nije pronađena.");
-        return response.json();
-      })
-      .then(breeds => {
-        const select = document.getElementById("breedSelect");
-        select.innerHTML = '<option value="">Odaberi pasminu</option>';
+    // Kratka informacija za odabranu pasminu
+    document.getElementById("breedSelect").addEventListener("change", event => {
+      const breed = event.target.value;
+      const breedInfo = document.getElementById("breedInfo");
 
-        breeds.forEach((breed, index) => {
-          const option = document.createElement("option");
-          option.value = index;
-          option.textContent = breed.name;
-          select.appendChild(option);
-        });
-
-        select.addEventListener("change", () => {
-          const breed = breeds[select.value];
-          document.getElementById("breedInfo").innerHTML = breed
-            ? `<h3>${escapeHTML(breed.name)}</h3>
-               <p><b>Status:</b> ${escapeHTML(breed.status || "Nije naveden")}</p>
-               <p><b>Briga:</b> ${escapeHTML(breed.care || "Podaci nisu uneseni.")}</p>`
-            : "";
-        });
-      })
-      .catch(() => {
-        document.getElementById("breedSelect").innerHTML =
-          '<option value="">Dodaj datoteku breeds.json</option>';
-      });
-
-    function escapeHTML(text) {
-      return String(text).replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#39;"
-      })[character]);
-    }
+      breedInfo.textContent = breed
+        ? `${breed}: potrebe za njegom i aktivnošću ovise o dobi, zdravlju i pojedinom psu. Za savjet prilagođen psu obrati se veterinaru.`
+        : "";
+    });
 
     // Veze za pretraživanje trgovina po državi
     const shopSearch = {
@@ -236,22 +238,38 @@
     function updateShopLinks() {
       const country = document.getElementById("countrySelect").value;
       const query = encodeURIComponent(shopSearch[country]);
-      document.getElementById("shopLinks").innerHTML =
-        `<a target="_blank" rel="noopener"
-          href="https://www.google.com/search?q=${query}">
-          Pronađi trgovine u odabranoj državi</a>`;
+      const link = document.createElement("a");
+
+      link.href = `https://www.google.com/search?q=${query}`;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Pronađi trgovine u odabranoj državi";
+
+      const container = document.getElementById("shopLinks");
+      container.replaceChildren(link);
     }
 
     document.getElementById("countrySelect")
       .addEventListener("change", updateShopLinks);
     updateShopLinks();
 
-    // Otvara Google Maps s veterinarima u blizini trenutačne lokacije
+    // Veterinari: koristi lokaciju ili ponudi opću Google Maps pretragu
     document.getElementById("findVet").addEventListener("click", () => {
       const message = document.getElementById("vetMessage");
 
+      function showGeneralSearch() {
+        message.replaceChildren();
+        message.append("Lokacija nije dostupna. ");
+        const link = document.createElement("a");
+        link.href = "https://www.google.com/maps/search/veterinar/";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Pretraži veterinare na Google Mapsu";
+        message.appendChild(link);
+      }
+
       if (!navigator.geolocation) {
-        message.textContent = "Ovaj preglednik ne podržava lokaciju.";
+        showGeneralSearch();
         return;
       }
 
@@ -260,38 +278,59 @@
       navigator.geolocation.getCurrentPosition(
         position => {
           const { latitude, longitude } = position.coords;
-          const query = encodeURIComponent("veterinar");
           const mapsUrl =
-            `https://www.google.com/maps/search/${query}/@${latitude},${longitude},14z`;
+            `https://www.google.com/maps/search/veterinar/@${latitude},${longitude},14z`;
 
-          message.innerHTML =
-            `<a href="${mapsUrl}" target="_blank" rel="noopener">
-              Otvori veterinare u blizini na Google Mapsu</a>`;
+          message.replaceChildren();
+          const link = document.createElement("a");
+          link.href = mapsUrl;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Otvori veterinare u blizini na Google Mapsu";
+          message.appendChild(link);
         },
-        () => {
-          message.textContent =
-            "Lokacija nije dostupna. Provjeri dopuštenje za lokaciju i pokušaj ponovno.";
-        }
+        showGeneralSearch,
+        { timeout: 10000 }
       );
     });
 
-    // Fotografija se može pregledati; procjena simptoma zahtijeva AI uslugu.
-    document.getElementById("symptomPhoto").addEventListener("change", event => {
+    // Pregled odabrane fotografije
+    const symptomPhoto = document.getElementById("symptomPhoto");
+    const photoPreview = document.getElementById("photoPreview");
+    let previewUrl = null;
+
+    symptomPhoto.addEventListener("change", event => {
       const file = event.target.files[0];
-      const preview = document.getElementById("photoPreview");
+
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+      }
 
       if (!file) {
-        preview.hidden = true;
+        photoPreview.hidden = true;
+        photoPreview.removeAttribute("src");
         return;
       }
 
-      preview.src = URL.createObjectURL(file);
-      preview.hidden = false;
+      if (!file.type.startsWith("image/")) {
+        photoPreview.hidden = true;
+        photoPreview.removeAttribute("src");
+        document.getElementById("symptomResult").textContent =
+          "Odabrana datoteka nije fotografija.";
+        symptomPhoto.value = "";
+        return;
+      }
+
+      previewUrl = URL.createObjectURL(file);
+      photoPreview.src = previewUrl;
+      photoPreview.hidden = false;
     });
 
+    // Provjera unosa; aplikacija ne analizira fotografije niti postavlja dijagnozu
     document.getElementById("checkSymptoms").addEventListener("click", () => {
       const description = document.getElementById("symptomText").value.trim();
-      const hasPhoto = document.getElementById("symptomPhoto").files.length > 0;
+      const hasPhoto = symptomPhoto.files.length > 0;
       const result = document.getElementById("symptomResult");
 
       if (!description && !hasPhoto) {
@@ -300,9 +339,9 @@
       }
 
       result.textContent =
-        "Unos je zaprimljen, ali aplikacija još nema povezanu AI uslugu za analizu. " +
-        "Nemoj odgađati kontakt s veterinarom ako je pas u bolovima, teško diše, " +
-        "ne može stajati ili mu se stanje brzo pogoršava.";
+        "Unos je zaprimljen. Ova verzija aplikacije ne može analizirati " +
+        "simptome ni fotografije niti postaviti dijagnozu. Obrati se veterinaru; " +
+        "ako je stanje hitno ili se brzo pogoršava, odmah nazovi veterinarsku ambulantu.";
     });
   </script>
 </body>
